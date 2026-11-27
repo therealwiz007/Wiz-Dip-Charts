@@ -315,9 +315,9 @@ internal fun MiniTank(fill: Float, color: Color) {
 internal fun Wordmark(product: String = "Dip Charts", size: TextUnit = 20.sp) {
     val pal = LocalPal.current
     Row(verticalAlignment = Alignment.Bottom) {
-        Text("Wiz", color = pal.primaryInk, style = DipType.h1.copy(fontSize = size, lineHeight = size * 1.2f))
+        Text("Wiz", color = pal.primaryInk, style = DipType.h1.copy(fontSize = size, lineHeight = size * 1.2f), maxLines = 1, softWrap = false)
         Spacer(Modifier.width(5.dp))
-        Text(product, color = pal.text, style = DipType.h2.copy(fontSize = size, lineHeight = size * 1.2f))
+        Text(product, color = pal.text, style = DipType.h2.copy(fontSize = size, lineHeight = size * 1.2f), maxLines = 1, softWrap = false)
     }
 }
 

@@ -261,10 +261,11 @@ internal fun tankLine(state: DipState, t: Tank): String {
 private fun TopBar(a: MainActions, big: Boolean, state: DipState) {
     val pal = LocalPal.current
     var menuOpen by remember { mutableStateOf(false) }
-    Row(Modifier.fillMaxWidth().height(64.dp).enterStagger(0), verticalAlignment = Alignment.CenterVertically) {
-        AppMark()
-        Spacer(Modifier.width(10.dp))
-        Box(Modifier.weight(1f)) { Wordmark() }
+    // At very large font scales the bar gives up the logo tile and shrinks the wordmark so nothing clips.
+    val bigFont = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.4f
+    Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).enterStagger(0), verticalAlignment = Alignment.CenterVertically) {
+        if (!bigFont) { AppMark(); Spacer(Modifier.width(10.dp)) }
+        Box(Modifier.weight(1f)) { Wordmark(size = if (bigFont) 13.sp else 20.sp) }
         Row(
             Modifier.heightIn(min = 48.dp).clip(CircleShape).border(1.dp, pal.line, CircleShape).pressClick(onClick = a.onOpenStock).padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,

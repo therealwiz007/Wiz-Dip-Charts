@@ -1,4 +1,4 @@
-package com.wizlabs.wizdipcharts
+package com.wizlabs.wizdipcharts.ui.motion
 
 import androidx.activity.BackEventCompat
 import androidx.activity.compose.PredictiveBackHandler

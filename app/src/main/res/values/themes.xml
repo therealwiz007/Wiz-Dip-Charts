@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Edge to edge is applied in code (enableEdgeToEdge); no bar colour, cutout or opt-out items here. -->
     <style name="Theme.TankDip" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowBackground">@color/wiz_window_background</item>
     </style>
 </resources>

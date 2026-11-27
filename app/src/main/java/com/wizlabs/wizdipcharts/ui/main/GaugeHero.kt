@@ -1,4 +1,4 @@
-package com.wizlabs.wizdipcharts
+package com.wizlabs.wizdipcharts.ui.main
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -23,24 +23,24 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.unit.dp
+import com.wizlabs.wizdipcharts.ui.motion.motionAllowed
+import com.wizlabs.wizdipcharts.ui.theme.Pal
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.sin
 
-private val Amber = Color(0xFFFF9F0A)
-private const val TICK_MS = 36L          // ~26 fps cap for the ripple loop
-private const val SETTLE_AFTER_MS = 7000L // ripple calms to a still surface after this
+private const val TICK_MS = 40L           // ~25 fps cap for the ripple
+private const val SETTLE_AFTER_MS = 6000L // ripple calms to a still surface after this
 
 /**
- * Side view of a horizontal capsule tank. The fuel rises to [level] (dip / max dip) with a
- * spring, the surface ripples for a few seconds after every change, then settles to a still
- * frame so an idle screen costs nothing. All paths and brushes are built once per size and
- * reused; the animation only invalidates the draw phase, never recomposition.
+ * Capsule tank in steel. The fuel (in the product colour) rises to [level] with a spring and a signal-orange
+ * surface line; the ripple settles to a still frame a few seconds after each change, so an idle screen costs
+ * nothing. Paths and brushes are built once per size; animation only invalidates the draw phase.
  */
 @Composable
-internal fun TankGauge(level: Float, pal: Pal, error: Boolean, modifier: Modifier = Modifier) {
+internal fun GaugeHero(level: Float, fuel: Color, pal: Pal, error: Boolean, modifier: Modifier = Modifier) {
     val target = level.coerceIn(0f, 1f)
     val lv = remember { Animatable(0f) }
     val amp = remember { Animatable(0f) }
@@ -48,8 +48,8 @@ internal fun TankGauge(level: Float, pal: Pal, error: Boolean, modifier: Modifie
     val errorState = rememberUpdatedState(error)
     val allowed = motionAllowed()
 
-    LaunchedEffect(target) {
-        lv.animateTo(target, spring(dampingRatio = 0.62f, stiffness = 60f))
+    LaunchedEffect(target, allowed) {
+        if (allowed) lv.animateTo(target, spring(dampingRatio = 0.7f, stiffness = 80f)) else lv.snapTo(target)
     }
     LaunchedEffect(target, allowed) {
         if (!allowed) { amp.snapTo(0f); return@LaunchedEffect }
@@ -57,40 +57,41 @@ internal fun TankGauge(level: Float, pal: Pal, error: Boolean, modifier: Modifie
             val start = System.nanoTime()
             while (isActive) {
                 androidx.compose.runtime.withFrameNanos { now -> phase.floatValue = ((now - start) / 1_000_000L).toFloat() / 1000f }
-                delay(TICK_MS - 8L) // + vsync wait ≈ TICK_MS
+                delay(TICK_MS - 8L)
             }
         }
-        amp.animateTo(1f, tween(450))
+        amp.animateTo(1f, tween(400))
         delay(SETTLE_AFTER_MS)
-        amp.animateTo(0f, tween(2200, easing = LinearEasing))
+        amp.animateTo(0f, tween(1800, easing = LinearEasing))
         ticker.cancel()
     }
 
     Spacer(
         modifier.drawWithCache {
             val w = size.width
-            val top = 14.dp.toPx()          // room for the dip hatch + rod above the shell
+            val top = 14.dp.toPx()
             val h = size.height - top
-            val wall = 2.dp.toPx()
+            val wall = 3.dp.toPx()
             val r = h / 2f
             val shell = Path().apply { addRoundRect(RoundRect(0f, top, w, top + h, CornerRadius(r))) }
-            val fuel = Brush.verticalGradient(listOf(Yellow, Amber), startY = top, endY = top + h)
-            val sheen = Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.22f), Color.Transparent), startY = top, endY = top + h * 0.45f)
-            val front = Path()
-            val back = Path()
-            val maxAmp = 4.5.dp.toPx()
+            val fillBrush = Brush.verticalGradient(listOf(fuel, fuel.copy(alpha = 0.78f)), startY = top, endY = top + h)
+            val sheen = Brush.verticalGradient(listOf(Color.White.copy(alpha = if (pal.dark) 0.10f else 0.22f), Color.Transparent), startY = top, endY = top + h * 0.45f)
+            val front = Path(); val back = Path(); val line = Path()
+            val maxAmp = 4.dp.toPx()
             val rodX = w * 0.5f
             val hatchW = 26.dp.toPx()
             val tick = 6.dp.toPx()
             val dot = 5.dp.toPx()
 
-            fun wave(p: Path, surface: Float, a: Float, ph: Float, k: Float) {
-                p.reset()
+            fun wave(p: Path, surface: Float, a: Float, ph: Float, k: Float, ln: Path? = null) {
+                p.reset(); ln?.reset()
                 p.moveTo(0f, top + h)
                 val n = 28
                 for (i in 0..n) {
                     val x = w * i / n
-                    p.lineTo(x, surface + a * sin((x / w) * k * 2f * PI.toFloat() + ph))
+                    val y = surface + a * sin((x / w) * k * 2f * PI.toFloat() + ph)
+                    p.lineTo(x, y)
+                    if (ln != null) { if (i == 0) ln.moveTo(x, y) else ln.lineTo(x, y) }
                 }
                 p.lineTo(w, top + h)
                 p.close()
@@ -103,41 +104,29 @@ internal fun TankGauge(level: Float, pal: Pal, error: Boolean, modifier: Modifie
                 val a = maxAmp * amp.value * edge
                 val surface = top + h * (1f - l)
 
-                // Dip hatch on top and its rod.
-                drawRoundRect(pal.raised, Offset(rodX - hatchW / 2, top - 7.dp.toPx()), Size(hatchW, 9.dp.toPx()), CornerRadius(3.dp.toPx()))
+                drawRoundRect(pal.steel, Offset(rodX - hatchW / 2, top - 7.dp.toPx()), Size(hatchW, 9.dp.toPx()), CornerRadius(3.dp.toPx()))
                 clipPath(shell) {
-                    drawRect(pal.field)
+                    drawRect(pal.surfaceHi)
                     if (l > 0.001f) {
                         wave(back, surface - a * 0.4f, a * 0.8f, -t * 2.1f + 1.7f, 1.15f)
-                        drawPath(back, Yellow.copy(alpha = 0.38f))
-                        wave(front, surface, a, t * 2.6f, 1.6f)
-                        drawPath(front, fuel)
-                        // Rising bubbles while the surface is alive.
-                        if (amp.value > 0.02f) {
-                            for (i in 0 until 4) {
-                                val speed = 0.18f + i * 0.05f
-                                val prog = ((t * speed + i * 0.27f) % 1f)
-                                val by = top + h - prog * (top + h - surface)
-                                val bx = w * (0.18f + i * 0.21f) + sin(t * 3f + i) * 3.dp.toPx()
-                                drawCircle(Color.White.copy(alpha = 0.35f * amp.value * (1f - prog)), (1.6f + i % 2).dp.toPx(), Offset(bx, by))
-                            }
-                        }
+                        drawPath(back, fuel.copy(alpha = 0.35f))
+                        wave(front, surface, a, t * 2.6f, 1.6f, line)
+                        drawPath(front, fillBrush)
+                        drawPath(line, pal.primary, style = Stroke(2.dp.toPx(), cap = StrokeCap.Round))
                     }
                     drawRect(sheen)
-                    // Scale ticks every 10 % of the dip height.
                     for (i in 1..9) {
                         val y = top + h * i / 10f
                         val len = if (i == 5) tick * 1.8f else tick
-                        drawLine(pal.label.copy(alpha = 0.22f), Offset(w - r * 0.35f - len, y), Offset(w - r * 0.35f, y), 1.dp.toPx())
+                        drawLine(pal.text.copy(alpha = 0.22f), Offset(w - r * 0.35f - len, y), Offset(w - r * 0.35f, y), 1.dp.toPx())
                     }
                 }
-                drawPath(shell, if (errorState.value) pal.error else pal.separator, style = Stroke(wall))
-                // Rod with the dip marker riding the surface.
-                drawLine(pal.secondary.copy(alpha = 0.55f), Offset(rodX, top - 10.dp.toPx()), Offset(rodX, top + h - wall), 2.dp.toPx(), cap = StrokeCap.Round)
+                drawPath(shell, if (errorState.value) pal.bad else pal.steel, style = Stroke(wall))
+                drawLine(pal.steel, Offset(rodX, top - 10.dp.toPx()), Offset(rodX, top + h - wall), 2.dp.toPx(), cap = StrokeCap.Round)
                 if (l > 0.001f) {
                     val my = surface + a * sin((rodX / w) * 1.6f * 2f * PI.toFloat() + t * 2.6f)
-                    drawCircle(pal.onAccent, dot + 1.5.dp.toPx(), Offset(rodX, my))
-                    drawCircle(Yellow, dot, Offset(rodX, my))
+                    drawCircle(pal.surface, dot + 1.5.dp.toPx(), Offset(rodX, my))
+                    drawCircle(pal.primary, dot, Offset(rodX, my))
                 }
             }
         },

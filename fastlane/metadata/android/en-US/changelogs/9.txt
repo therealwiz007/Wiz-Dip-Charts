@@ -1,0 +1,4 @@
+Wiz Dip Charts 1.11:
+• Better display on Android 15 and newer
+• Updated app libraries
+• Small fixes and stability improvements

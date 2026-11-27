@@ -21,8 +21,8 @@ android {
         applicationId = "com.wizlabs.wizdipcharts"
         minSdk = 24
         targetSdk = 36
-        versionCode = 8
-        versionName = "1.10"
+        versionCode = 9
+        versionName = "1.11"
         // Ship only English resources (drops dozens of unused library translations).
         resourceConfigurations += listOf("en")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -75,6 +75,8 @@ dependencies {
     // Installs bundled baseline profiles on sideloaded installs too: faster start, smoother first scrolls.
     implementation("androidx.profileinstaller:profileinstaller:1.4.0")
     implementation("androidx.activity:activity-compose:1.10.1")
+    // Play vitals: transitive fragment 1.1.0 is flagged outdated; pin a current one.
+    implementation("androidx.fragment:fragment:1.8.6")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.material3:material3")

@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FF2A3340" android:pathData="M38,57.5 H70 A10.5,10.5 0 0 1 70,78.5 H38 A10.5,10.5 0 0 1 38,57.5 Z"/>
+    <group>
+        <clip-path android:pathData="M38,57.5 H70 A10.5,10.5 0 0 1 70,78.5 H38 A10.5,10.5 0 0 1 38,57.5 Z"/>
+        <group android:name="liquid" android:translateY="14">
+            <path android:fillColor="#FFFF8A00" android:pathData="M22,65.9h64v14h-64z"/>
+        </group>
+    </group>
+    <path android:pathData="M38,52 H70 A16,16 0 0 1 70,84 H38 A16,16 0 0 1 38,52 Z" android:strokeColor="#FFFF8A00" android:strokeWidth="3.4"/>
+    <path android:pathData="M54,22 a4,4 0 0 1 4,4 v37 a4,4 0 0 1 -8,0 v-37 a4,4 0 0 1 4,-4z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="50" android:startY="0" android:endX="58" android:endY="0">
+                <item android:offset="0" android:color="#FFE2B35A"/>
+                <item android:offset="1" android:color="#FFA8782A"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M58,29h-4M58,35h-3M58,41h-4M58,47h-3M58,53h-4" android:strokeColor="#FFFF8A00" android:strokeWidth="1.6" android:strokeLineCap="round"/>
+</vector>

@@ -57,6 +57,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
@@ -300,10 +301,11 @@ internal fun MiniTank(fill: Float, color: Color) {
     Box(
         Modifier.size(width = 32.dp, height = 18.dp).drawBehind {
             val r = CornerRadius(size.height / 2f)
-            drawRoundRect(pal.surfaceHi, cornerRadius = r)
+            val capsule = androidx.compose.ui.graphics.Path().apply { addRoundRect(androidx.compose.ui.geometry.RoundRect(0f, 0f, size.width, size.height, r)) }
+            drawPath(capsule, pal.surfaceHi)
             val fw = size.width * f.value
-            if (fw > 0f) drawRoundRect(color, Offset.Zero, Size(fw, size.height), r)
-            drawRoundRect(pal.steel, cornerRadius = r, style = Stroke(1.2.dp.toPx()))
+            if (fw > 0f) clipPath(capsule) { drawRect(color, Offset.Zero, Size(fw, size.height)) }
+            drawPath(capsule, pal.steel, style = Stroke(1.5.dp.toPx()))
         },
     )
 }

@@ -22,6 +22,7 @@ internal object DebugSeed {
         val picks = listOf(petrol, diesel, third, tanks.first { it.kl == 50 }).distinctBy { it.id }
         val names = listOf("Petrol", "Diesel", "Premium", "Diesel 2")
         val now = System.currentTimeMillis()
+        val morning = Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY, 9); set(Calendar.MINUTE, 50) }.timeInMillis
         val e = prefs.edit().clear()
             .putStringSet("my_chart_ids", picks.map { it.id }.toSet()).putBoolean("my_charts_configured", true).putBoolean("first_run_done", true)
             .putString("last_chart_id", petrol.id)
@@ -29,7 +30,7 @@ internal object DebugSeed {
             .putString("last_seen_day", history.dayKey(now))
         val dips = listOf("142.5", "118", "96.5", "134")
         picks.forEachIndexed { i, t ->
-            e.putString("product_name_${t.id}", names[i]).putString("dip_${t.id}", dips[i]).putLong("dip_at_${t.id}", now - (i + 1) * 45 * 60_000L)
+            e.putString("product_name_${t.id}", names[i]).putString("dip_${t.id}", dips[i]).putLong("dip_at_${t.id}", morning - i * 40 * 60_000L)
         }
         e.commit()
         // 7 days of history (not today: today's report is written from the live dips).

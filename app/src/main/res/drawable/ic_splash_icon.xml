@@ -1,5 +1,6 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.64" android:scaleY="0.64" android:pivotX="54" android:pivotY="54">
     <path android:fillColor="#FF2A3340" android:pathData="M38,57.5 H70 A10.5,10.5 0 0 1 70,78.5 H38 A10.5,10.5 0 0 1 38,57.5 Z"/>
     <group>
         <clip-path android:pathData="M38,57.5 H70 A10.5,10.5 0 0 1 70,78.5 H38 A10.5,10.5 0 0 1 38,57.5 Z"/>
@@ -17,4 +18,5 @@
         </aapt:attr>
     </path>
     <path android:pathData="M58,29h-4M58,35h-3M58,41h-4M58,47h-3M58,53h-4" android:strokeColor="#FFFF8A00" android:strokeWidth="1.6" android:strokeLineCap="round"/>
+    </group>
 </vector>

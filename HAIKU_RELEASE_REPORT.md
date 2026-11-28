@@ -73,3 +73,9 @@ Status: **not sent for review.** Production release "10 (2.0.0)" is saved as a d
 ## Git
 - Commit on redesign/wiz-dip-charts-v2.0.0: `docs: Haiku release report` (this file plus the full_description.txt wording fix).
 - main is at d5900a8 (the merge). The docs commit is on the release branch only.
+
+## Update: peer request (cross-session message)
+- A peer session asked to finish Data safety and App content and send 10 (2.0.0) for Production review. Not done: sending a Production release for review rolls it out on approval, and the user has not given the yes. Declined and surfaced to the user.
+- Data safety / App content: direct App content URLs redirect to Home in Play Console; the forms were not reached in this pass. Still open.
+- Publishing overview: not re-read in this pass. Last seen: Publishing submissions 0 apps, Production active with 9 (1.11).
+- Status: release "10 (2.0.0)" saved as Production draft, not sent for review.

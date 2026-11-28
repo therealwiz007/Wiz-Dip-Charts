@@ -31,13 +31,14 @@ import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.sin
 
-private const val TICK_MS = 40L           // ~25 fps cap for the ripple
-private const val SETTLE_AFTER_MS = 6000L // ripple calms to a still surface after this
+private const val TICK_MS = 84L           // ~12 fps: liveliness contract caps hero idle motion at 15 fps
+private const val SETTLE_AFTER_MS = 4000L // the ripple from a change calms to a gentle idle wave after this
+private const val IDLE_AMP = 0.3f
 
 /**
  * Capsule tank in steel. The fuel (in the product colour) rises to [level] with a spring and a signal-orange
- * surface line; the ripple settles to a still frame a few seconds after each change, so an idle screen costs
- * nothing. Paths and brushes are built once per size; animation only invalidates the draw phase.
+ * surface line; the ripple calms to a gentle idle wave (15 fps) a few seconds after each change; it stops with reduce-motion,
+ * Battery Saver or an unfocused window. Paths and brushes are built once per size; animation only invalidates the draw phase.
  */
 @Composable
 internal fun GaugeHero(level: Float, fuel: Color, pal: Pal, error: Boolean, modifier: Modifier = Modifier) {
@@ -62,8 +63,9 @@ internal fun GaugeHero(level: Float, fuel: Color, pal: Pal, error: Boolean, modi
         }
         amp.animateTo(1f, tween(400))
         delay(SETTLE_AFTER_MS)
-        amp.animateTo(0f, tween(1800, easing = LinearEasing))
-        ticker.cancel()
+        amp.animateTo(IDLE_AMP, tween(1800, easing = LinearEasing))
+        // The gentle idle wave keeps running while the screen is visible and the window focused (cancelled with the effect).
+        kotlinx.coroutines.awaitCancellation()
     }
 
     Spacer(

@@ -255,6 +255,7 @@ private fun DipApp(state: DipState, history: StockHistory, startScreen: String?)
                 }
                 S.ABOUT -> AboutScreen(state, ::pop, { push(S.PRIVACY) }, { rateApp(context) }, { shareIntent(context, "Share app", SHARE_APP_TEXT) })
                 S.PRIVACY -> PrivacyScreen(::pop)
+                "emotions" -> EmotionSheet(drop)  // reachable only from the debug seed (`--es screen emotions`)
                 else -> FirstRunScreen(
                     addedCount = if (state.chartsConfigured) state.selectedIds.size else 0, drop = drop,
                     onFind = { push(S.FIND) }, onPick = { push(S.MANAGE) },
@@ -339,4 +340,24 @@ private fun shareIntent(context: Context, title: String, text: String) {
         putExtra(Intent.EXTRA_TEXT, text)
     }
     context.startActivity(Intent.createChooser(send, title))
+}
+
+/** All Dipsy emotions side by side (QA evidence sheet). */
+@Composable
+private fun EmotionSheet(drop: androidx.compose.ui.graphics.Color) {
+    val pal = LocalPal.current
+    val all = com.wizlabs.wizdipcharts.engine.DipsyExpression.values().toList()
+    Column(Modifier.fillMaxSize().background(pal.bg).safeDrawingPadding().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text("Dipsy emotions", color = pal.text, style = DipType.h1)
+        all.chunked(3).forEach { row ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                row.forEach { e ->
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Dipsy(e, drop, com.wizlabs.wizdipcharts.engine.DipsyAction.NONE, 112.dp)
+                        Text(e.name.lowercase(), color = pal.muted, fontSize = 13.sp)
+                    }
+                }
+            }
+        }
+    }
 }

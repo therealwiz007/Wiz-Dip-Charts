@@ -51,7 +51,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -76,12 +78,14 @@ import com.wizlabs.wizdipcharts.Tank
 import com.wizlabs.wizdipcharts.data.StockEntry
 import com.wizlabs.wizdipcharts.engine.DipsyAction
 import com.wizlabs.wizdipcharts.engine.DipsyBrain
+import com.wizlabs.wizdipcharts.engine.DipsyMood
 import com.wizlabs.wizdipcharts.engine.DipsyEvent
 import com.wizlabs.wizdipcharts.ui.mascot.Dipsy
 import com.wizlabs.wizdipcharts.ui.motion.enterStagger
 import com.wizlabs.wizdipcharts.ui.motion.pressClick
 import com.wizlabs.wizdipcharts.ui.theme.DipType
 import com.wizlabs.wizdipcharts.ui.theme.LocalPal
+import kotlinx.coroutines.delay
 import java.text.DecimalFormat
 
 internal val volFmt = DecimalFormat("#,##0.0")
@@ -138,11 +142,35 @@ internal fun MainScreen(
         gaugeError = back is DipForVolumeResult.Invalid || back is DipForVolumeResult.OutOfRange
     }
 
+    // Dipsy lives beside the tank details (72 dp): dips into the tank on every calculation, reacts to the result,
+    // and plays a different reaction on each tap. Decorative; never covers numbers, gauge or input.
+    val event: DipsyEvent = if (!reverse) when (forward) {
+        is DipResult.Ok -> DipsyEvent.ResultCalculated((forward.netVolume / capacity(tank)).toFloat())
+        is DipResult.OutOfRange -> DipsyEvent.DipOutOfRange
+        DipResult.Invalid -> DipsyEvent.InvalidInput
+        DipResult.Empty -> DipsyEvent.Waiting
+    } else when (back) {
+        is DipForVolumeResult.Ok -> DipsyEvent.ResultCalculated((back.chartVolume / capacity(tank)).toFloat())
+        is DipForVolumeResult.OutOfRange -> DipsyEvent.DipOutOfRange
+        DipForVolumeResult.Invalid -> DipsyEvent.InvalidInput
+        DipForVolumeResult.Empty -> DipsyEvent.Waiting
+    }
+    var tapCount by remember { mutableIntStateOf(0) }
+    var tapMood by remember { mutableStateOf<DipsyMood?>(null) }
+    LaunchedEffect(tapCount) { if (tapCount > 0) { delay(900); tapMood = null } }
+    val mood = tapMood ?: DipsyBrain.react(event)
+    val valueKey = if (reverse) volumeText else dipText
+    val dipsy: @Composable () -> Unit = {
+        Dipsy(
+            mood.expression, fuel, mood.action, 72.dp, playKey = Triple(event::class, tank.id + reverse + valueKey, tapCount),
+            onTap = { tapCount++; tapMood = DipsyBrain.tapReaction(tapCount); actions.onHaptic() },
+        )
+    }
     val header: @Composable () -> Unit = {
         TopBar(actions, state.bigNumbers, state)
         if (yesterdayBanner) YesterdayBanner(onDismissBanner, actions.onOpenHistory, fuel)
         TankChipRow(state, stock, actions)
-        TankDetails(tank, state, actions)
+        TankDetails(tank, actions, dipsy)
     }
     val gauge: @Composable () -> Unit = {
         Column(
@@ -342,7 +370,7 @@ private fun TankChipRow(state: DipState, stock: List<StockEntry>, a: MainActions
 }
 
 @Composable
-private fun TankDetails(tank: Tank, state: DipState, a: MainActions) {
+private fun TankDetails(tank: Tank, a: MainActions, dipsy: @Composable () -> Unit) {
     val pal = LocalPal.current
     AnimatedContent(
         targetState = tank,
@@ -360,6 +388,7 @@ private fun TankDetails(tank: Tank, state: DipState, a: MainActions) {
             IconButton(onClick = { a.onRename(t) }, modifier = Modifier.size(48.dp)) {
                 Icon(Icons.Default.Edit, "Edit product name", tint = pal.muted, modifier = Modifier.size(18.dp))
             }
+            dipsy()
         }
     }
 }

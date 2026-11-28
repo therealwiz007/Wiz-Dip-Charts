@@ -1,6 +1,7 @@
 # Wiz Dip Charts: screenshot captions and feature graphic text (2.0.0)
 
 8 real emulator captures (debug demo seed), framed 1080 x 1920 by `tools/store-art/make_shots.py` (`store-assets/shot-frame.html`).
+Shots 1, 2, 7 and 8 show Dipsy on the main screen (liveliness contract).
 No ranking, price, "free" or "offline" words. Caption 8 avoids "works offline" on purpose (house rules 7 and 9).
 
 | # | Screen | Caption |

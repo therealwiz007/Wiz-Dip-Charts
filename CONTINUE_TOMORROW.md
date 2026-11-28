@@ -1,6 +1,6 @@
-# Wiz Dip Charts 2.0.0 (10): where we stopped (2026-11-28)
+# Wiz Dip Charts 2.0.0 (10): status (2026-11-28)
 
-Branch `redesign/wiz-dip-charts-v2.0.0` (from `main` @ 6a97eba). Handoff: `../wiz-labs-handoff/wiz-dip-charts/SONNET_HANDOFF_WIZ_DIP_CHARTS.md`.
+Everything in the old TODO list is done except real-phone checks and the items listed as NOT TESTED / FAIL in STATUS.md. Handoff update of 2026-11-28 07:56 (Dipsy liveliness + emotions, on main) is implemented. Next: Haiku publishes (HAIKU_COPY_PASTE_PROMPT.md).
 User instruction: ask no questions; **Haiku publishes automatically after Sonnet finishes** (start a Haiku session with `HAIKU_COPY_PASTE_PROMPT.md` once it exists). Production rollout still needs the user's yes.
 
 ## DONE

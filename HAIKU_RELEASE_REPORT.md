@@ -79,3 +79,10 @@ Status: **not sent for review.** Production release "10 (2.0.0)" is saved as a d
 - Data safety / App content: direct App content URLs redirect to Home in Play Console; the forms were not reached in this pass. Still open.
 - Publishing overview: not re-read in this pass. Last seen: Publishing submissions 0 apps, Production active with 9 (1.11).
 - Status: release "10 (2.0.0)" saved as Production draft, not sent for review.
+
+## Update: sent for review (user said "send it")
+- Data safety (existing declaration, actioned Oct 30 2026): reviewed in Play Console. Data collection: No. Preview shows "No data collection declared" and "No data shared with third parties". Privacy policy URL shown: https://therealwiz007.github.io/Wiz-Dip-Charts/privacy-policy.html. Not re-edited.
+- App content: "Need attention" empty ("You're all caught up"). 10 actioned declarations (Health apps, Advertising ID, Financial features, Government apps, Data safety, Target audience and content, Content ratings, Ads, and 2 more), all last edited Oct 30 2026. Not re-edited in this pass.
+- Release 10 (2.0.0) on Production: preview showed 1 warning only: "App Bundle contains native code ... not uploaded debug symbols" (non-blocking, same as 1.10). Saved, then submitted.
+- Publishing overview as seen right after submit: "Changes in review" for Production, item "10 (2.0.0)", description **"Start full rollout"**, quick checks running ("up to 14 minutes remaining"). Last published on November 27, 2026 (1.11).
+- Note: Play treats this as full rollout on approval (all production users). Reviews typically up to 7 days.

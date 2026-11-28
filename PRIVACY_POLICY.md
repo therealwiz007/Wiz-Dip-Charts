@@ -3,9 +3,9 @@
 **Developer:** Wiz Labs  
 **Application ID:** `com.wizlabs.wizdipcharts`
 
-Wiz Dip Charts is an offline calculator. The app does not require an account and does not show ads and has no analytics or remote data-collection service.
+Wiz Dip Charts is a dip chart calculator that keeps your readings on your phone. The app does not require an account and does not show ads and has no analytics or remote data-collection service.
 
-**Effective date:** 16 November 2026
+**Effective date:** 27 November 2026
 
 ## Internet permission
 The app has the Internet permission. This version uses it only to let Google Play check for and deliver app updates and to show Google Play's rating card. This version does not show ads and does not send your readings, locations or any identifier to us or to an advertising service. A future version may show ads from Google AdMob; this policy will be updated before that happens.
@@ -24,4 +24,4 @@ This policy may be updated if app functionality changes. For privacy questions, 
 
 **Important:** Re-check this policy if analytics, crash reporting, advertising, cloud sync, or any other network service is added in a future version.
 
-_Change log: 16 November 2026 (1.8): Internet permission for Google Play updates, no ads; Android backup of the app's settings. Previous version: 30 October 2026._
+_Change log: 27 November 2026 (2.0.0): local stock history (saved only on the phone for 30 days); the unused advertising library was removed; no ads, no new data leaves the phone. Previous: 16 November 2026 (1.8): Internet permission for Google Play updates, no ads; Android backup of the app's settings. Previous version: 30 October 2026._

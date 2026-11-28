@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512">
+<defs>
+<radialGradient id="bg" cx="54" cy="41" r="81" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#232A35"/><stop offset="1" stop-color="#0E1116"/></radialGradient>
+<linearGradient id="br" x1="50" y1="0" x2="58" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E2B35A"/><stop offset="1" stop-color="#A8782A"/></linearGradient>
+<clipPath id="tk"><path d="M38,57.5 H70 A10.5,10.5 0 0 1 70,78.5 H38 A10.5,10.5 0 0 1 38,57.5 Z"/></clipPath>
+</defs>
+<rect width="108" height="108" fill="url(#bg)"/>
+<g clip-path="url(#tk)"><rect x="22" y="57.5" width="64" height="21" fill="#2A3340"/><rect x="22" y="65.9" width="64" height="14" fill="#FF8A00"/></g>
+<path d="M38,52 H70 A16,16 0 0 1 70,84 H38 A16,16 0 0 1 38,52 Z" fill="none" stroke="#FF8A00" stroke-width="3.4"/>
+<rect x="50" y="22" width="8" height="45" rx="4" fill="url(#br)"/>
+<path d="M58 29h-4M58 35h-3M58 41h-4M58 47h-3M58 53h-4" stroke="#FF8A00" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+</svg>

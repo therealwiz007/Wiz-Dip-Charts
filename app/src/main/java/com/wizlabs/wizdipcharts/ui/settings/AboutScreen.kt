@@ -1,0 +1,140 @@
+package com.wizlabs.wizdipcharts.ui.settings
+
+import android.annotation.SuppressLint
+import android.webkit.WebView
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+import com.wizlabs.wizdipcharts.AdsSetup
+import com.wizlabs.wizdipcharts.BuildConfig
+import com.wizlabs.wizdipcharts.ui.main.AppMark
+import com.wizlabs.wizdipcharts.ui.main.DipState
+import com.wizlabs.wizdipcharts.ui.main.HLine
+import com.wizlabs.wizdipcharts.ui.main.ScreenTop
+import com.wizlabs.wizdipcharts.ui.main.SegmentedControl
+import com.wizlabs.wizdipcharts.ui.main.Wordmark
+import com.wizlabs.wizdipcharts.ui.motion.WizBackHandler
+import com.wizlabs.wizdipcharts.ui.motion.backPeek
+import com.wizlabs.wizdipcharts.ui.motion.pressClick
+import com.wizlabs.wizdipcharts.ui.theme.DipType
+import com.wizlabs.wizdipcharts.ui.theme.LocalPal
+
+/** Settings and About (handoff 12.6): big numbers, theme, privacy, rate, share, version. */
+@Composable
+internal fun AboutScreen(state: DipState, onBack: () -> Unit, onPrivacy: () -> Unit, onRate: () -> Unit, onShareApp: () -> Unit) {
+    val pal = LocalPal.current
+    WizBackHandler("about", onBack = onBack)
+    Column(Modifier.fillMaxSize().backPeek("about").background(pal.bg).safeDrawingPadding()) {
+        ScreenTop("Settings and About", null, onBack)
+        Column(
+            Modifier.widthIn(max = 600.dp).align(Alignment.CenterHorizontally).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Column(Modifier.fillMaxWidth().background(pal.surface, RoundedCornerShape(22.dp)).border(1.dp, pal.line, RoundedCornerShape(22.dp))) {
+                Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Big numbers", color = pal.text, style = DipType.h2)
+                        Text("Dip box and result 1.5× larger, for outdoor light", color = pal.muted, fontSize = 13.sp)
+                    }
+                    Switch(
+                        state.bigNumbers, { state.applyBigNumbers(it) },
+                        colors = SwitchDefaults.colors(checkedTrackColor = pal.primary, checkedThumbColor = pal.onPrimary, uncheckedTrackColor = pal.surfaceHi, uncheckedThumbColor = pal.steel, uncheckedBorderColor = pal.steel),
+                    )
+                }
+                HLine(inset = 16.dp)
+                Column(Modifier.fillMaxWidth().padding(16.dp)) {
+                    Text("Theme", color = pal.text, style = DipType.h2)
+                    Spacer(Modifier.height(10.dp))
+                    SegmentedControl(listOf("System", "Light", "Dark"), state.themeMode) { state.setTheme(it) }
+                }
+            }
+            Column(Modifier.fillMaxWidth().background(pal.surface, RoundedCornerShape(22.dp)).border(1.dp, pal.line, RoundedCornerShape(22.dp))) {
+                LinkRow(Icons.Default.Lock, "Privacy policy", onPrivacy)
+                HLine(inset = 16.dp)
+                LinkRow(Icons.Default.Star, "Rate this app", onRate)
+                HLine(inset = 16.dp)
+                LinkRow(Icons.Default.Share, "Share this app", onShareApp)
+            }
+            // Zero height while ads are off; the "remove ads" row arrives with the ads release.
+            AdsSetup.AdFreeRow()
+            Column(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                AppMark(56.dp)
+                Spacer(Modifier.height(10.dp))
+                Wordmark(size = 22.sp)
+                Text("Version ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", color = pal.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
+                Text("Charts are shown as printed in the sources listed on each chart. Always check against your station's calibration chart.", color = pal.muted, fontSize = 12.sp, lineHeight = 17.sp, modifier = Modifier.padding(top = 10.dp))
+            }
+        }
+    }
+}
+
+@Composable
+private fun LinkRow(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
+    val pal = LocalPal.current
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 56.dp).pressClick(0.98f, onClick = onClick).semantics { role = Role.Button }.padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, null, tint = pal.primaryInk, modifier = Modifier.size(20.dp))
+        Spacer(Modifier.width(14.dp))
+        Text(label, color = pal.text, style = DipType.h2.copy(fontSize = 16.sp))
+    }
+}
+
+/** The bundled privacy policy, shown in a WebView with scripts and network switched off. */
+@SuppressLint("SetJavaScriptEnabled")
+@Composable
+internal fun PrivacyScreen(onBack: () -> Unit) {
+    val pal = LocalPal.current
+    WizBackHandler("privacy", onBack = onBack)
+    Column(Modifier.fillMaxSize().backPeek("privacy").background(pal.bg).safeDrawingPadding()) {
+        ScreenTop("Privacy policy", null, onBack)
+        Box(Modifier.fillMaxSize().padding(horizontal = 8.dp)) {
+            AndroidView(
+                modifier = Modifier.fillMaxSize(),
+                factory = { ctx ->
+                    WebView(ctx).apply {
+                        settings.javaScriptEnabled = false
+                        settings.blockNetworkLoads = true
+                        setBackgroundColor(android.graphics.Color.TRANSPARENT)
+                        loadUrl("file:///android_asset/privacy-policy.html")
+                    }
+                },
+                onRelease = { it.destroy() },
+            )
+        }
+    }
+}

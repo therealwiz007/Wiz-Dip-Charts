@@ -17,6 +17,8 @@ class Tank(
     val volumes: DoubleArray,
     /** Optional short tag shown in the label, e.g. the chart's year "2003-04". */
     val tag: String? = null,
+    /** Where the chart comes from (e.g. "IOC 2018 revised"), shown on chart cards. */
+    val source: String? = null,
 ) {
     val maxDipCm: Int get() = volumes.size - 1
     /** Display name, e.g. "20 KL - 211×625 DW: 18 L" or "20 KL - 2003-04 · 210×600 DW: N/A" (tag, diameter × length, deadwood). */
@@ -42,6 +44,13 @@ sealed interface DipForVolumeResult {
     data object Empty : DipForVolumeResult
     data object Invalid : DipForVolumeResult
     data class OutOfRange(val maxVolumeLitres: Double) : DipForVolumeResult
+}
+
+/** Short source text for chart cards: the sheet name when it is descriptive, else the source file name. */
+private fun chartSource(o: org.json.JSONObject): String? {
+    fun str(k: String) = if (o.has(k) && !o.isNull(k)) o.getString(k).trim().removeSuffix(".xlsx").ifEmpty { null } else null
+    val sheet = str("sourceSheet"); val file = str("source")
+    return if (sheet != null && sheet.length >= 10) sheet else file ?: sheet
 }
 
 private fun fmtCm(value: Double): String = if (value % 1.0 == 0.0) value.toInt().toString() else value.toString().trimEnd('0').trimEnd('.')
@@ -138,6 +147,7 @@ object Calibration {
                 deadwoodLitres = if (o.isNull("deadwoodLitres")) null else o.getInt("deadwoodLitres"),
                 volumes = values,
                 tag = if (o.has("tag") && !o.isNull("tag")) o.getString("tag").trim().ifEmpty { null } else null,
+                source = chartSource(o),
             )
             require(tank.kl > 0 && tank.diameterCm > 0 && tank.lengthCm > 0) { "Invalid tank dimensions for ${tank.kl} KL." }
             require(values.size >= 2 && o.optInt("maxDipCm", values.size - 1) == values.size - 1) { "Invalid dip range for ${tank.kl} KL." }

@@ -1,4 +1,4 @@
-package com.wizlabs.wizdipcharts
+package com.wizlabs.wizdipcharts.ui.motion
 
 import android.animation.ValueAnimator
 import android.content.Context
@@ -19,6 +19,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.graphicsLayer
@@ -44,28 +46,50 @@ private fun animatorsEnabled(context: Context): Boolean =
     if (Build.VERSION.SDK_INT >= 26) ValueAnimator.areAnimatorsEnabled()
     else Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
 
-/** Fade + rise on first appearance, staggered by [index]. Runs in the draw/layer phase only. */
+/** Entrance: spring(0.78, 260), 28 dp rise, 45 ms stagger, index capped at 8. Runs in the layer phase only. */
 fun Modifier.enterStagger(index: Int): Modifier = composed {
     val a = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
-        delay(40L + index * 60L)
-        a.animateTo(1f, tween(460, easing = FastOutSlowInEasing))
+        delay(30L + index.coerceAtMost(8) * 45L)
+        a.animateTo(1f, spring(dampingRatio = 0.78f, stiffness = 260f))
     }
     graphicsLayer {
-        alpha = a.value
-        translationY = (1f - a.value) * 22.dp.toPx()
+        alpha = a.value.coerceIn(0f, 1f)
+        translationY = (1f - a.value) * 28.dp.toPx()
     }
 }
 
-/** Click with a press-scale and springy release. */
-fun Modifier.pressClick(scaleTo: Float = 0.95f, enabled: Boolean = true, onClick: () -> Unit): Modifier = composed {
+/** Click with a press-in tween(90) and spring(0.5, 500) release; cards 0.96, icon buttons 0.90. */
+fun Modifier.pressClick(scaleTo: Float = 0.96f, enabled: Boolean = true, onClick: () -> Unit): Modifier = composed {
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val s = animateFloatAsState(
         if (pressed) scaleTo else 1f,
-        spring(dampingRatio = 0.42f, stiffness = Spring.StiffnessMediumLow),
+        if (pressed) tween(90) else spring(dampingRatio = 0.5f, stiffness = 500f),
         label = "press",
     )
     graphicsLayer { scaleX = s.value; scaleY = s.value }
         .clickable(interactionSource = source, indication = LocalIndication.current, enabled = enabled, onClick = onClick)
+}
+
+/**
+ * Seconds of animation time, advanced at most [fps] times a second while [running], for [maxSeconds]
+ * after each (re)start of [key], then it stops on a still frame. Read `.value` only inside a draw lambda.
+ */
+@Composable
+fun rememberThrottledClock(running: Boolean, fps: Int = 30, key: Any? = null, maxSeconds: Float = 8f): State<Float> {
+    val t = remember(key) { mutableFloatStateOf(0f) }
+    LaunchedEffect(running, fps, key) {
+        if (!running) return@LaunchedEffect
+        val pause = (1000L / fps - 8L).coerceAtLeast(8L)
+        var last = -1L
+        while (t.floatValue < maxSeconds) {
+            androidx.compose.runtime.withFrameNanos { now ->
+                if (last >= 0) t.floatValue += ((now - last) / 1e9f).coerceAtMost(0.1f)
+                last = now
+            }
+            delay(pause)
+        }
+    }
+    return t
 }

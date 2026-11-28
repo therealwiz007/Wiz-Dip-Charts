@@ -1,0 +1,8 @@
+Wiz Dip Charts 2.0:
+• New look: steel and signal orange, Barlow numbers
+• Meet Dipsy, the brass dipstick helper
+• First-run setup for your tanks and products
+• Stock history: the last 7 days, saved on your phone
+• Big-number mode for outdoor light
+• Ad library removed from this version
+• Same charts, same litres

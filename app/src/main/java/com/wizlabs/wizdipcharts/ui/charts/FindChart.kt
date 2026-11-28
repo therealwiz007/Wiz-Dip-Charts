@@ -1,15 +1,14 @@
-package com.wizlabs.wizdipcharts
+package com.wizlabs.wizdipcharts.ui.charts
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,11 +18,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
@@ -31,10 +32,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -56,6 +55,18 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.wizlabs.wizdipcharts.Calibration
+import com.wizlabs.wizdipcharts.Tank
+import com.wizlabs.wizdipcharts.engine.DipsyBrain
+import com.wizlabs.wizdipcharts.engine.DipsyEvent
+import com.wizlabs.wizdipcharts.ui.main.ScreenTop
+import com.wizlabs.wizdipcharts.ui.mascot.Dipsy
+import com.wizlabs.wizdipcharts.ui.motion.WizBackHandler
+import com.wizlabs.wizdipcharts.ui.motion.backPeek
+import com.wizlabs.wizdipcharts.ui.motion.enterStagger
+import com.wizlabs.wizdipcharts.ui.motion.pressClick
+import com.wizlabs.wizdipcharts.ui.theme.DipType
+import com.wizlabs.wizdipcharts.ui.theme.LocalPal
 import java.text.DecimalFormat
 import kotlin.math.abs
 
@@ -67,10 +78,11 @@ private val litreFmt = DecimalFormat("#,##0.0")
 
 /** Small "DW N/A" pill for charts whose source states no deadwood. */
 @Composable
-internal fun NoDwBadge(pal: Pal) {
+internal fun NoDwBadge() {
+    val pal = LocalPal.current
     Text(
-        "DW N/A", color = pal.secondary, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.4.sp,
-        modifier = Modifier.clip(CircleShape).background(pal.field).padding(horizontal = 7.dp, vertical = 2.dp),
+        "No DW", color = pal.muted, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.4.sp,
+        modifier = Modifier.clip(CircleShape).background(pal.surfaceHi).padding(horizontal = 8.dp, vertical = 2.dp),
     )
 }
 
@@ -79,11 +91,12 @@ private fun parseLitres(text: String): Double? = text.trim().replace(',', '.').t
 @Composable
 internal fun FindChartScreen(
     tanks: List<Tank>,
-    pal: Pal,
+    drop: androidx.compose.ui.graphics.Color,
     isSaved: (Tank) -> Boolean,
     onDismiss: () -> Unit,
     onAdd: (Tank) -> Unit,
 ) {
+    val pal = LocalPal.current
     WizBackHandler("find", onBack = onDismiss)
     val capacities = remember(tanks) { tanks.map { it.kl }.distinct().sorted() }
     var kl by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -91,37 +104,42 @@ internal fun FindChartScreen(
     var at100 by rememberSaveable { mutableStateOf("") }
     val readings = listOf(parseLitres(at50), parseLitres(at100))
     val ready = kl != null && readings.all { it != null }
-    val results = remember(kl, readings) {
+    val results = remember(kl, at50, at100) {
         if (!ready) emptyList() else Calibration.findMatches(tanks, kl!!, FIND_DIPS, readings.map { it!! })
     }
+    val noMatch = ready && (results.isEmpty() || results.first().error > CLOSE_L)
 
-    Column(Modifier.fillMaxSize().background(pal.bg).safeDrawingPadding()) {
-        Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onDismiss) { Icon(Icons.Default.ArrowBack, "Back", tint = pal.label) }
-            Column(Modifier.weight(1f).padding(start = 4.dp)) {
-                Text("Find my chart", color = pal.label, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                Text("Match your printed chart in seconds", color = pal.tertiary, fontSize = 13.sp)
-            }
-        }
-        LazyColumn(contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(Modifier.fillMaxSize().backPeek("find").background(pal.bg).safeDrawingPadding()) {
+        ScreenTop("Find my chart", "Match your printed chart in seconds", onDismiss)
+        LazyColumn(
+            Modifier.widthIn(max = 600.dp).align(Alignment.CenterHorizontally),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
             item(key = "intro") {
-                Text(
-                    "Pick your tank size, then type the litres printed on your chart at dip 50 cm and dip 100 cm. We compare them with every built-in chart.",
-                    color = pal.secondary, fontSize = 13.sp, lineHeight = 18.sp, modifier = Modifier.padding(horizontal = 4.dp).enterStagger(0),
-                )
+                val mood = DipsyBrain.react(if (noMatch) DipsyEvent.NoChartMatch else DipsyEvent.FindChartHelp)
+                Row(Modifier.fillMaxWidth().enterStagger(0), verticalAlignment = Alignment.CenterVertically) {
+                    Dipsy(mood.expression, drop, mood.action, 64.dp, playKey = noMatch)
+                    Spacer(Modifier.width(12.dp))
+                    Column {
+                        Text(mood.line, color = pal.text, style = DipType.h2.copy(fontSize = 16.sp))
+                        Text(
+                            "Pick your tank size, then type the litres printed on your chart at dip 50 cm and dip 100 cm. We compare them with every built-in chart.",
+                            color = pal.muted, fontSize = 13.sp, lineHeight = 18.sp,
+                        )
+                    }
+                }
             }
             item(key = "kl") {
                 Column(Modifier.enterStagger(1)) {
-                    Text("TANK SIZE (KL)", color = pal.secondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.8.sp, modifier = Modifier.padding(start = 4.dp, bottom = 8.dp))
+                    Text("TANK SIZE (KL)", color = pal.muted, style = DipType.label.copy(letterSpacing = 0.8.sp), modifier = Modifier.padding(start = 4.dp, bottom = 8.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         capacities.forEach { c ->
                             val on = c == kl
-                            val bg by animateColorAsState(if (on) pal.accent else pal.card, tween(200), label = "kl")
-                            val stroke by animateColorAsState(if (on) pal.accent else pal.separator, tween(200), label = "klStroke")
+                            val bg by animateColorAsState(if (on) pal.primary else pal.surface, tween(200), label = "kl")
+                            val stroke by animateColorAsState(if (on) pal.primary else pal.line, tween(200), label = "klStroke")
                             Text(
-                                "$c", color = if (on) pal.onAccent else pal.label, fontSize = 16.sp, fontWeight = FontWeight.Bold,
-                                textAlign = TextAlign.Center,
-                                modifier = Modifier.weight(1f).clip(RoundedCornerShape(16.dp))
+                                "$c", color = if (on) pal.onPrimary else pal.text, style = DipType.h2.copy(fontSize = 18.sp), textAlign = TextAlign.Center,
+                                modifier = Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(16.dp))
                                     .drawBehind { drawRect(bg); drawRoundRect(stroke, cornerRadius = CornerRadius(16.dp.toPx()), style = Stroke(1.dp.toPx())) }
                                     .pressClick { kl = c }.padding(vertical = 12.dp),
                             )
@@ -131,8 +149,8 @@ internal fun FindChartScreen(
             }
             item(key = "inputs") {
                 Row(Modifier.enterStagger(2), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    ReadingField("At dip 50 cm", at50, pal, Modifier.weight(1f)) { at50 = it }
-                    ReadingField("At dip 100 cm", at100, pal, Modifier.weight(1f)) { at100 = it }
+                    ReadingField("At dip 50 cm", at50, Modifier.weight(1f)) { at50 = it }
+                    ReadingField("At dip 100 cm", at100, Modifier.weight(1f)) { at100 = it }
                 }
             }
             item(key = "status") {
@@ -145,74 +163,75 @@ internal fun FindChartScreen(
                     else -> "No chart matches these readings. Check the numbers, or the chart may not be in the app yet."
                 }
                 AnimatedContent(status, transitionSpec = { (fadeIn(tween(200)) + slideInVertically { it / 3 }) togetherWith fadeOut(tween(120)) }, label = "findStatus") { st ->
-                    Text(st, color = pal.label, fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp))
+                    Text(st, color = pal.text, fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp))
                 }
             }
             itemsIndexed(results, key = { _, m -> m.tank.id }) { index, m ->
-                MatchCard(index, m, readings.map { it ?: 0.0 }, isSaved(m.tank), pal, Modifier.enterStagger(index.coerceAtMost(6))) { onAdd(m.tank) }
+                MatchCard(index, m, readings.map { it ?: 0.0 }, isSaved(m.tank), Modifier.enterStagger(index)) { onAdd(m.tank) }
             }
         }
     }
 }
 
 @Composable
-private fun ReadingField(label: String, value: String, pal: Pal, modifier: Modifier, onChange: (String) -> Unit) {
-    Column(modifier.clip(RoundedCornerShape(18.dp)).background(pal.card).padding(horizontal = 14.dp, vertical = 10.dp)) {
-        Text(label.uppercase(), color = pal.secondary, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.6.sp)
+private fun ReadingField(label: String, value: String, modifier: Modifier, onChange: (String) -> Unit) {
+    val pal = LocalPal.current
+    Column(modifier.clip(RoundedCornerShape(18.dp)).background(pal.surface).padding(horizontal = 14.dp, vertical = 10.dp)) {
+        Text(label.uppercase(), color = pal.muted, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.6.sp)
         Row(verticalAlignment = Alignment.CenterVertically) {
             BasicTextField(
                 value = value,
                 onValueChange = { new -> if (new.length <= 9 && new.all { it.isDigit() || it == '.' || it == ',' }) onChange(new) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
-                textStyle = TextStyle(color = pal.label, fontSize = 24.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
-                cursorBrush = SolidColor(if (pal.dark) Yellow else pal.label),
-                modifier = Modifier.weight(1f),
-                decorationBox = { inner -> Box { if (value.isEmpty()) Text("0", color = pal.tertiary.copy(alpha = 0.5f), fontSize = 24.sp, fontWeight = FontWeight.SemiBold); inner() } },
+                textStyle = DipType.dipInput.copy(color = pal.text, fontSize = 26.sp, lineHeight = 30.sp),
+                cursorBrush = SolidColor(pal.primary),
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                decorationBox = { inner -> Box(contentAlignment = Alignment.CenterStart) { if (value.isEmpty()) Text("0", color = pal.muted.copy(alpha = 0.5f), style = DipType.dipInput.copy(fontSize = 26.sp)); inner() } },
             )
-            Text("L", color = pal.tertiary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+            Text("L", color = pal.muted, fontSize = 16.sp, fontWeight = FontWeight.Medium)
         }
     }
 }
 
 @Composable
-private fun MatchCard(index: Int, m: Calibration.ChartMatch, readings: List<Double>, saved: Boolean, pal: Pal, modifier: Modifier, onAdd: () -> Unit) {
+private fun MatchCard(index: Int, m: Calibration.ChartMatch, readings: List<Double>, saved: Boolean, modifier: Modifier, onAdd: () -> Unit) {
+    val pal = LocalPal.current
     val exact = m.error <= EXACT_L
     val close = m.error <= CLOSE_L
     val best = index == 0 && close
     val shape = RoundedCornerShape(22.dp)
-    val stroke = if (best) Yellow else pal.separator
+    val stroke = if (best) pal.primary else pal.line
     Column(
-        modifier.fillMaxWidth().clip(shape).background(pal.card)
+        modifier.fillMaxWidth().clip(shape).background(pal.surface)
             .drawBehind { drawRoundRect(stroke, cornerRadius = CornerRadius(22.dp.toPx()), style = Stroke((if (best) 2 else 1).dp.toPx())) }
             .padding(16.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             val (tag, tagBg, tagFg) = when {
-                exact -> Triple("Exact match", Yellow, Ink)
-                close -> Triple("Close", pal.accentSoft, pal.label)
-                else -> Triple("Different chart", pal.field, pal.secondary)
+                exact -> Triple("Exact match", pal.primary, pal.onPrimary)
+                close -> Triple("Close", pal.surfaceHi, pal.text)
+                else -> Triple("Different chart", pal.surfaceHi, pal.muted)
             }
-            Text(tag, color = tagFg, fontSize = 11.sp, fontWeight = FontWeight.Bold,
-                modifier = Modifier.clip(CircleShape).background(tagBg).padding(horizontal = 9.dp, vertical = 3.dp))
+            Text(tag, color = tagFg, fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clip(CircleShape).background(tagBg).padding(horizontal = 10.dp, vertical = 3.dp))
             Spacer(Modifier.width(8.dp))
-            if (!m.tank.hasDeadwood) NoDwBadge(pal)
+            if (!m.tank.hasDeadwood) NoDwBadge()
             Spacer(Modifier.weight(1f))
-            Text("±${litreFmt.format(m.error)} L", color = pal.tertiary, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+            Text("±${litreFmt.format(m.error)} L", color = pal.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
         }
         Spacer(Modifier.height(8.dp))
-        Text(m.tank.label, color = pal.label, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-        Text(m.tank.name.substringAfter(" · ", m.tank.name), color = pal.tertiary, fontSize = 12.sp)
+        Text(m.tank.label, color = pal.text, style = DipType.h2)
+        Text(m.tank.source ?: m.tank.name.substringAfter(" · ", m.tank.name), color = pal.muted, fontSize = 12.sp)
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             FIND_DIPS.forEachIndexed { i, dip ->
                 val delta = m.volumes[i] - readings[i]
-                Column(Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).background(pal.field).padding(horizontal = 12.dp, vertical = 8.dp)) {
-                    Text("Dip $dip cm", color = pal.secondary, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
-                    Text("${litreFmt.format(m.volumes[i])} L", color = pal.label, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, style = TextStyle(fontFeatureSettings = "tnum"))
+                Column(Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).background(pal.surfaceHi).padding(horizontal = 12.dp, vertical = 8.dp)) {
+                    Text("Dip $dip cm", color = pal.muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Text("${litreFmt.format(m.volumes[i])} L", color = pal.text, style = DipType.mono)
                     Text(
                         if (abs(delta) < 0.05) "same as yours" else "${if (delta > 0) "+" else "−"}${litreFmt.format(abs(delta))} L vs yours",
-                        color = if (abs(delta) <= EXACT_L) pal.secondary else pal.tertiary, fontSize = 11.sp,
+                        color = pal.muted, fontSize = 11.sp,
                     )
                 }
             }
@@ -220,16 +239,16 @@ private fun MatchCard(index: Int, m: Calibration.ChartMatch, readings: List<Doub
         Spacer(Modifier.height(12.dp))
         val addShape = RoundedCornerShape(14.dp)
         Box(
-            Modifier.fillMaxWidth().height(44.dp).clip(addShape).background(if (saved) pal.field else if (close) Yellow else pal.field)
+            Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(addShape).background(if (saved) pal.surfaceHi else if (close) pal.primary else pal.surfaceHi)
                 .pressClick(enabled = !saved, onClick = onAdd),
             contentAlignment = Alignment.Center,
         ) {
             AnimatedContent(saved, transitionSpec = { (scaleIn(spring(dampingRatio = 0.5f)) + fadeIn()) togetherWith fadeOut(tween(90)) }, label = "added") { done ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (done) { Icon(Icons.Default.Check, null, tint = pal.label, modifier = Modifier.size(17.dp)); Spacer(Modifier.width(6.dp)) }
+                    if (done) { Icon(Icons.Default.Check, null, tint = pal.text, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)) }
                     Text(
                         if (done) "In My charts" else "Use this chart",
-                        color = if (done) pal.label else if (close) Ink else pal.label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                        color = if (done) pal.text else if (close) pal.onPrimary else pal.text, style = DipType.h2.copy(fontSize = 16.sp),
                     )
                 }
             }

@@ -1,26 +1,18 @@
-# Wiz Dip Charts: screenshot captions and feature graphic text
+# Wiz Dip Charts: screenshot captions and feature graphic text (2.0.0)
 
-From WIZ_3APPS_MASTER_PLAN.md 2.5. At least 4 screenshots at 1080 x 1920, strongest three first.
-Frame each raw phone screenshot with `shot-frame.html` (caption band 360 px, under 20% of the height).
-No ranking, price or call-to-action words. Hindi captions go on the hi-IN screenshots.
+8 real emulator captures (debug demo seed), framed 1080 x 1920 by `tools/store-art/make_shots.py` (`store-assets/shot-frame.html`).
+No ranking, price, "free" or "offline" words. Caption 8 avoids "works offline" on purpose (house rules 7 and 9).
 
-| # | Screen | English caption | Hindi caption |
-|---|---|---|---|
-| 1 | Main screen with a dip entered and litres shown | Dip in cm. Litres in a second. | डिप cm में लिखें, लीटर तुरंत पाएँ |
-| 2 | Tank chips row, 20 KL selected | Charts for 10, 15, 20, 50 and 70 KL tanks | 10, 15, 20, 50 और 70 KL टैंक के चार्ट |
-| 3 | Today's stock | Today's stock for every tank, ready to share | आज का पूरा स्टॉक, शेयर करने को तैयार |
-| 4 | Find my chart | Not sure which chart? Find yours | कौन-सा चार्ट आपका है? ऐप ढूँढ देगा |
-| 5 | Fill level bar and space left | See space left before the tanker arrives | टैंकर आने से पहले खाली जगह देखें |
-| 6 | Volume to dip mode | Litres to dip, for checking a decant | लीटर से डिप, अनलोडिंग जाँचने के लिए |
+| # | Screen | Caption |
+|---|---|---|
+| 1 | Main: dip 142.5 cm shows 15,000.7 L with gauge | Dip to litres in one tap |
+| 2 | Volume to dip mode | Litres to dip too |
+| 3 | Today's stock with product totals | Today's stock, ready to share |
+| 4 | Stock history, last 7 days | 7 days of stock history |
+| 5 | Find my chart, exact match | 21 tank charts, 10 to 70 KL |
+| 6 | Manage charts with product names | Your tanks, your products |
+| 7 | Big-number mode | Big numbers for outdoors |
+| 8 | Dark theme main | Light and dark themes |
 
-Alt text (140 characters at most): the English caption plus the screen name, for example
-"Wiz Dip Charts main screen: a dip of 87.4 cm shows litres for a 20 KL tank".
-
-Feature graphic (1024 x 500, no alpha, Wiz yellow `#FFC400` background with black text, not the dark theme):
-- English: "Tank dip chart in your pocket"
-- Hindi: "टैंक डिप चार्ट, आपकी जेब में"
-- Left: the text. Right: the tank gauge from `TankGauge.kt` at about 60% fill.
-
-Raw screenshots: taken by the owner on a phone (plan 8.7); framing happens in a later session.
-
-Landing-page share image: `og-image.html` here renders `../site/og-image.png` (1200 x 630).
+Feature graphic (1024 x 500, `store-assets/feature.html`): "Wiz Dip Charts", "Dip to litres for pump tanks", Dipsy dipping into the tank, chip "142.5 cm → 15,000.7 L" (real result for the 20 KL 210×600 chart).
+Machine translation for hi-IN listing text only; the screenshots are shared.

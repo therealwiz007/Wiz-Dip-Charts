@@ -5,7 +5,7 @@
 
 Wiz Dip Charts is a dip chart calculator that keeps your readings on your phone. The app does not require an account and does not show ads and has no analytics or remote data-collection service.
 
-**Effective date:** 16 November 2026
+**Effective date:** 27 November 2026
 
 ## Internet permission
 The app has the Internet permission. This version uses it only to let Google Play check for and deliver app updates and to show Google Play's rating card. This version does not show ads and does not send your readings, locations or any identifier to us or to an advertising service. A future version may show ads from Google AdMob; this policy will be updated before that happens.

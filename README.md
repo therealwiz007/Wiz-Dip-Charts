@@ -3,7 +3,9 @@
 Android tank dip / calibration lookup app by Wiz Labs.
 
 ## Included
-- Minimal black-and-yellow Wiz design; light and dark follow the device setting.
+- "Tank Steel & Signal Orange" design with Barlow numbers; light and dark follow the device (or pick in Settings).
+- Dipsy, a brass dipstick helper (code-drawn, decorative): first run, empty stock, Find chart, copy toast.
+- First-run tank setup (find your chart, pick from the list, or skip), 7-day stock history saved on the phone, and big-number mode.
 - Dip → Volume lookup and reverse Volume → Dip lookup for the bundled 10, 15, 20, 50 and 70 KL charts.
 - One-tap tank switching from a row of chips; each tank shows its product name (Petrol, Diesel or custom).
 - Tanks are named by capacity, diameter × length (cm) and deadwood, e.g. `20 KL - 211×625 DW: 18 L`.
@@ -13,13 +15,17 @@ Android tank dip / calibration lookup app by Wiz Labs.
 - Copy and share any single reading.
 - Decimal dip interpolation between adjacent whole-centimetre chart rows.
 - Tank-specific P1, P2 and deadwood information shown with the selected tank.
-- Offline calibration data stored in `app/src/main/assets/charts.json`.
-- No account or analytics. Works offline. Internet permission is used for Google Play updates; the ad SDK is linked but switched off (`wizAdsEnabled=false`).
+- Calibration data (21 charts) stored in `app/src/main/assets/charts.json`.
+- No account or analytics. Internet permission is used for Google Play updates. Ads-ready and ad-SDK-free: no ad SDK is linked and no ads are shown in this version (`AdsSetup.ENABLED=false`; ads may come later via Google AdMob).
+
+## Changelog
+- **2.0.0 (10)**: new Tank Steel & Signal Orange design, new text-free icon and splash, Dipsy mascot, first-run setup, stock history (7 days shown, 30 days kept, local only), big-number mode, Settings/About with theme and in-app privacy policy, 200% font support, landscape layout. Ad SDK and UMP removed (ads-ready, SDK-free). Edge-to-edge cleanup. Chart numbers unchanged (golden test).
+- 1.11 (9): edge-to-edge theme cleanup, fragment 1.8.6.
 
 ## App identity
 - Display name: Wiz Dip Charts
 - Application ID: `com.wizlabs.wizdipcharts`
-- Version: 1.8 (versionCode 6)
+- Version: 2.0.0 (versionCode 10)
 - Minimum Android: 7.0 (API 24)
 - Target Android: 16 (API 36)
 

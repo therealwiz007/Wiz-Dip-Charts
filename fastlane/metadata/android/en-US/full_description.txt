@@ -15,7 +15,7 @@ What it does
 • First-run setup: pick your tanks and name your products when you start. Skip it any time.
 • Find my chart: enter the litres your paper dip chart shows at 50 cm and 100 cm, and the app finds the matching chart.
 • My charts: keep only your own tanks on the main screen and name each one Petrol (MS), Diesel (HSD), Power or anything you like.
-• Fill level and space left: see % full and how many litres of space are free before you order or unload a tanker.
+• Fill level and space left: see % full and how many litres of space are left before you order or unload a tanker.
 • Today's stock: every tank you dipped today, with totals per product. Copy it or share it on WhatsApp as text.
 • Stock history: the last 7 days of stock reports are saved on your phone and can be shared again.
 • Big numbers: show the dip and the result 1.5 times larger, for outdoor light.

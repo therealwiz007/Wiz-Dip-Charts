@@ -56,3 +56,9 @@ Remaining: phone smoke test (user); verify publication once Google review comple
 
 ## Next stage
 None. Check Play Console after review to verify 1.10 is live.
+
+## KPIs
+
+| Date | Installs (dashboard) | Install base | Crash rate | ANR rate | Avg rating | Source / gaps |
+|---|---|---|---|---|---|---|
+| 2026-12-06 | 198 | 89.6% | 0.00% | n/a | 5.00 | Play dashboard cards, last 28 d; crash from latest release card. Not read: 7-day stats, store performance, rating count, 1-3 star, D1/D7/D30, utm share |

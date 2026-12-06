@@ -1,0 +1,93 @@
+package com.wizlabs.wizdipcharts.ui.charts
+
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.wizlabs.wizdipcharts.ui.motion.pressClick
+import com.wizlabs.wizdipcharts.ui.theme.DipType
+import com.wizlabs.wizdipcharts.ui.theme.LocalPal
+
+/** What the request sheet pre-fills (all optional). */
+data class ChartRequestSeed(val kl: Int?, val at50: Double?, val at100: Double?)
+
+/**
+ * "Can't find your tank's chart?": pick a PDF or photo (system picker, no permission) and the mail app opens
+ * with it attached; or email without a file. [onCopied] receives the toast text when no mail app exists.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun RequestChartSheet(seed: ChartRequestSeed, onDismiss: () -> Unit, onCopied: (String) -> Unit) {
+    val pal = LocalPal.current
+    val ctx = LocalContext.current
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            startMailOrCopy(ctx, chartRequestIntent(ctx, uri, seed.kl, seed.at50, seed.at100), onCopied)
+            onDismiss()
+        }
+    }
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = pal.surface,
+        contentColor = pal.text,
+    ) {
+        Column(
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = 24.dp).padding(bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text("Can't find your tank's chart?", color = pal.text, style = DipType.h1, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
+            Text(
+                "Send us a clear PDF of it. We'll add it in the next update and email you when it's ready.",
+                color = pal.muted, fontSize = 15.sp, lineHeight = 21.sp, textAlign = TextAlign.Center,
+            )
+            Box(
+                Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(CircleShape).background(pal.primary)
+                    .pressClick { picker.launch(arrayOf("application/pdf", "image/*")) }
+                    .semantics { role = Role.Button; contentDescription = "Choose PDF. Opens your files, then your email app with the chart attached" },
+                contentAlignment = Alignment.Center,
+            ) { Text("Choose PDF", color = pal.onPrimary, style = DipType.h2.copy(fontSize = 17.sp)) }
+            Box(
+                Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(CircleShape)
+                    .clickable(role = Role.Button) {
+                        startMailOrCopy(ctx, chartRequestIntent(ctx, null, seed.kl, seed.at50, seed.at100), onCopied)
+                        onDismiss()
+                    }
+                    .semantics { contentDescription = "Email without file" },
+                contentAlignment = Alignment.Center,
+            ) { Text("Email without file", color = pal.primaryInk, style = DipType.h2.copy(fontSize = 16.sp)) }
+            Text(
+                "Your email goes only to Wiz Labs, to add your chart and reply.",
+                color = pal.muted, fontSize = 12.sp, lineHeight = 17.sp, textAlign = TextAlign.Center,
+            )
+        }
+    }
+}

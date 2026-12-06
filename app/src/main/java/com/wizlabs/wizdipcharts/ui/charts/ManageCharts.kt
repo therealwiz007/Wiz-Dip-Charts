@@ -52,7 +52,9 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -77,6 +79,7 @@ internal fun ManageChartsScreen(
     productNames: SnapshotStateMap<String, String>,
     onDismiss: () -> Unit,
     onFind: () -> Unit,
+    onRequest: (kl: Int?) -> Unit,
     onSave: (List<String>) -> Unit,
 ) {
     val pal = LocalPal.current
@@ -124,9 +127,20 @@ internal fun ManageChartsScreen(
                         }
                     }
                 }
-                items(shown, key = { it.id }) { chart ->
+                items(shown, key = { it.id }, contentType = { "chart" }) { chart ->
                     ChartCard(chart, chart.id in checked, productNames[chart.id].orEmpty(), { productNames[chart.id] = it.take(32) }) {
                         if (chart.id in checked) checked.remove(chart.id) else checked.add(chart.id)
+                    }
+                }
+                item(key = "request", contentType = "request") {
+                    Column(
+                        Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(20.dp)).pressClick(scaleTo = 0.97f) { onRequest(klFilter) }
+                            .semantics(mergeDescendants = true) { role = Role.Button; contentDescription = "Tank not listed? Send us its chart" }
+                            .padding(horizontal = 16.dp, vertical = 10.dp),
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        Text("Tank not listed?", color = pal.muted, fontSize = 13.sp)
+                        Text("Send us its chart", color = pal.primaryInk, style = DipType.h2.copy(fontSize = 15.sp))
                     }
                 }
             }

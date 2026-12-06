@@ -82,7 +82,11 @@ import com.wizlabs.wizdipcharts.data.StockHistory
 import com.wizlabs.wizdipcharts.engine.DipsyBrain
 import com.wizlabs.wizdipcharts.engine.DipsyEvent
 import com.wizlabs.wizdipcharts.ui.charts.FindChartScreen
+import com.wizlabs.wizdipcharts.ui.charts.ChartRequestSeed
 import com.wizlabs.wizdipcharts.ui.charts.ManageChartsScreen
+import com.wizlabs.wizdipcharts.ui.charts.RequestChartSheet
+import com.wizlabs.wizdipcharts.ui.charts.feedbackIntent
+import com.wizlabs.wizdipcharts.ui.charts.startMailOrCopy
 import com.wizlabs.wizdipcharts.ui.mascot.Dipsy
 import com.wizlabs.wizdipcharts.ui.motion.BackPeek
 import com.wizlabs.wizdipcharts.ui.motion.LocalBackPeek
@@ -160,12 +164,13 @@ private fun DipApp(state: DipState, history: StockHistory, startScreen: String?)
     var toast by remember { mutableStateOf<String?>(null) }
     var toastKey by remember { mutableStateOf(0) }
     var bannerDismissed by rememberSaveable { mutableStateOf(false) }
+    var requestSeed by remember { mutableStateOf<ChartRequestSeed?>(null) }
 
     val stock = state.stockToday()
     val tank = state.tank
 
     // The update popup waits while the user is busy; ad slots (off now) learn the current screen name.
-    SideEffect { DipUi.busy = top != S.MAIN || inputFocused || renameId != null }
+    SideEffect { DipUi.busy = top != S.MAIN || inputFocused || renameId != null || requestSeed != null }
 
     // Stock history: save today's report a moment after it changes (local file, off the main thread).
     LaunchedEffect(stock) {
@@ -248,12 +253,16 @@ private fun DipApp(state: DipState, history: StockHistory, startScreen: String?)
                 S.MANAGE -> ManageChartsScreen(
                     tanks, state.selectedIds.toList(), state.productNames, onDismiss = ::pop,
                     onFind = { push(S.FIND) },
+                    onRequest = { kl -> requestSeed = ChartRequestSeed(kl, null, null) },
                     onSave = { ids -> state.saveCharts(ids); haptics.performHapticFeedback(HapticFeedbackType.LongPress); if (!state.firstRunDone) state.finishFirstRun(); reset(S.MAIN) },
                 )
-                S.FIND -> FindChartScreen(tanks, drop, isSaved = state::isSaved, onDismiss = ::pop) { t ->
+                S.FIND -> FindChartScreen(tanks, drop, isSaved = state::isSaved, onDismiss = ::pop, onRequest = { kl, a, b -> requestSeed = ChartRequestSeed(kl, a, b) }) { t ->
                     state.addChart(t); haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                 }
-                S.ABOUT -> AboutScreen(state, ::pop, { push(S.PRIVACY) }, { rateApp(context) }, { shareIntent(context, "Share app", SHARE_APP_TEXT) })
+                S.ABOUT -> AboutScreen(state, ::pop, { push(S.PRIVACY) }, { rateApp(context) },
+                    { startMailOrCopy(context, feedbackIntent(context)) { toast = it; toastKey++ } },
+                    { requestSeed = ChartRequestSeed(null, null, null) },
+                    { shareIntent(context, "Share app", SHARE_APP_TEXT) })
                 S.PRIVACY -> PrivacyScreen(::pop)
                 "emotions" -> EmotionSheet(drop)  // reachable only from the debug seed (`--es screen emotions`)
                 else -> FirstRunScreen(
@@ -282,6 +291,10 @@ private fun DipApp(state: DipState, history: StockHistory, startScreen: String?)
                 }
             }
         }
+    }
+
+    requestSeed?.let { seed ->
+        RequestChartSheet(seed, onDismiss = { requestSeed = null }, onCopied = { toast = it; toastKey++ })
     }
 
     renameId?.let { id ->

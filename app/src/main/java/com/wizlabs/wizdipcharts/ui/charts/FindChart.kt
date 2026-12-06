@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -48,6 +49,10 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -57,7 +62,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.wizlabs.wizdipcharts.Calibration
 import com.wizlabs.wizdipcharts.Tank
+import com.wizlabs.wizdipcharts.engine.DipsyAction
 import com.wizlabs.wizdipcharts.engine.DipsyBrain
+import com.wizlabs.wizdipcharts.engine.DipsyExpression
+import com.wizlabs.wizdipcharts.engine.DipsyMood
 import com.wizlabs.wizdipcharts.engine.DipsyEvent
 import com.wizlabs.wizdipcharts.ui.main.ScreenTop
 import com.wizlabs.wizdipcharts.ui.mascot.Dipsy
@@ -67,6 +75,7 @@ import com.wizlabs.wizdipcharts.ui.motion.enterStagger
 import com.wizlabs.wizdipcharts.ui.motion.pressClick
 import com.wizlabs.wizdipcharts.ui.theme.DipType
 import com.wizlabs.wizdipcharts.ui.theme.LocalPal
+import kotlinx.coroutines.delay
 import java.text.DecimalFormat
 import kotlin.math.abs
 
@@ -94,6 +103,7 @@ internal fun FindChartScreen(
     drop: androidx.compose.ui.graphics.Color,
     isSaved: (Tank) -> Boolean,
     onDismiss: () -> Unit,
+    onRequest: (kl: Int?, at50: Double?, at100: Double?) -> Unit,
     onAdd: (Tank) -> Unit,
 ) {
     val pal = LocalPal.current
@@ -107,6 +117,9 @@ internal fun FindChartScreen(
     val results = remember(kl, at50, at100) {
         if (!ready) emptyList() else Calibration.findMatches(tanks, kl!!, FIND_DIPS, readings.map { it!! })
     }
+    var curiousKey by rememberSaveable { mutableStateOf(0) }
+    var curious by remember { mutableStateOf(false) }
+    LaunchedEffect(curiousKey) { if (curiousKey > 0) { curious = true; delay(1600); curious = false } }
     val noMatch = ready && (results.isEmpty() || results.first().error > CLOSE_L)
 
     Column(Modifier.fillMaxSize().backPeek("find").background(pal.bg).safeDrawingPadding()) {
@@ -116,9 +129,10 @@ internal fun FindChartScreen(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             item(key = "intro") {
-                val mood = DipsyBrain.react(if (noMatch) DipsyEvent.NoChartMatch else DipsyEvent.FindChartHelp)
+                val mood = if (curious) DipsyMood(DipsyExpression.CURIOUS, DipsyAction.SPIN_DROP, DipsyBrain.react(DipsyEvent.NoChartMatch).line, 500)
+                else DipsyBrain.react(if (noMatch) DipsyEvent.NoChartMatch else DipsyEvent.FindChartHelp)
                 Row(Modifier.fillMaxWidth().enterStagger(0), verticalAlignment = Alignment.CenterVertically) {
-                    Dipsy(mood.expression, drop, mood.action, 64.dp, playKey = noMatch)
+                    Dipsy(mood.expression, drop, mood.action, 64.dp, playKey = if (curious) 2 else if (noMatch) 1 else 0)
                     Spacer(Modifier.width(12.dp))
                     Column {
                         Text(mood.line, color = pal.text, style = DipType.h2.copy(fontSize = 16.sp))
@@ -162,8 +176,19 @@ internal fun FindChartScreen(
                     results.first().error <= CLOSE_L -> "Close match. Check the readings, then pick the closest chart."
                     else -> "No chart matches these readings. Check the numbers, or the chart may not be in the app yet."
                 }
-                AnimatedContent(status, transitionSpec = { (fadeIn(tween(200)) + slideInVertically { it / 3 }) togetherWith fadeOut(tween(120)) }, label = "findStatus") { st ->
-                    Text(st, color = pal.text, fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp))
+                Column {
+                    AnimatedContent(status, transitionSpec = { (fadeIn(tween(200)) + slideInVertically { it / 3 }) togetherWith fadeOut(tween(120)) }, label = "findStatus") { st ->
+                        Text(st, color = pal.text, fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp))
+                    }
+                    if (noMatch) {
+                        Spacer(Modifier.height(10.dp))
+                        Box(
+                            Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(RoundedCornerShape(16.dp)).background(pal.surfaceHi)
+                                .pressClick { curiousKey++; onRequest(kl, parseLitres(at50), parseLitres(at100)) }
+                                .semantics { role = Role.Button; contentDescription = "Send us your chart. Email a PDF of your tank's calibration chart to Wiz Labs" },
+                            contentAlignment = Alignment.Center,
+                        ) { Text("Send us your chart", color = pal.primaryInk, style = DipType.h2.copy(fontSize = 16.sp)) }
+                    }
                 }
             }
             itemsIndexed(results, key = { _, m -> m.tank.id }) { index, m ->

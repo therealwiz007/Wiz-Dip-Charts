@@ -22,7 +22,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
@@ -54,7 +56,7 @@ import com.wizlabs.wizdipcharts.ui.theme.LocalPal
 
 /** Settings and About (handoff 12.6): big numbers, theme, privacy, rate, share, version. */
 @Composable
-internal fun AboutScreen(state: DipState, onBack: () -> Unit, onPrivacy: () -> Unit, onRate: () -> Unit, onShareApp: () -> Unit) {
+internal fun AboutScreen(state: DipState, onBack: () -> Unit, onPrivacy: () -> Unit, onRate: () -> Unit, onFeedback: () -> Unit, onRequestChart: () -> Unit, onShareApp: () -> Unit) {
     val pal = LocalPal.current
     WizBackHandler("about", onBack = onBack)
     Column(Modifier.fillMaxSize().backPeek("about").background(pal.bg).safeDrawingPadding()) {
@@ -85,6 +87,10 @@ internal fun AboutScreen(state: DipState, onBack: () -> Unit, onPrivacy: () -> U
                 LinkRow(Icons.Default.Lock, "Privacy policy", onPrivacy)
                 HLine(inset = 16.dp)
                 LinkRow(Icons.Default.Star, "Rate this app", onRate)
+                HLine(inset = 16.dp)
+                LinkRow(Icons.Default.Email, "Send feedback", onFeedback)
+                HLine(inset = 16.dp)
+                LinkRow(Icons.Default.Search, "Request a dip chart", onRequestChart)
                 HLine(inset = 16.dp)
                 LinkRow(Icons.Default.Share, "Share this app", onShareApp)
             }

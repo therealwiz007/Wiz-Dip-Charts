@@ -1,5 +1,27 @@
 # Wiz Dip Charts STATUS
 
+## 2.1.0 (11) chart request, 2026-12-06/07 (branch `feat/chart-request-2.1.0`)
+
+### Drift
+- `Calibration.kt` is at `wizdipcharts/` (handoff said `engine/`). Root `build.gradle.kts` pinned AGP 8.9.2 (not cached): set 8.9.1 (PLAN cached version). Offline build also failed on uncached transitive deps (tracing 1.0.0, lifecycle-common-java8 2.6.2 ...): one online warm-up build was needed, then fine.
+- hi-IN `title.txt` unchanged (27 chars); only en-US title changed to match Play.
+- Review gate: master `wiz-update` still has 90-day gap and MAX_ASKS 3 (PLAN says 30-day, no cap): not changed (master is Opus's).
+
+### Decisions taken
+- Mail intents tried in order: ACTION_SEND+type+SENDTO selector, then ACTION_SENDTO mailto + EXTRA_STREAM, then plain ACTION_SEND. The handoff's first form returns -91 (not resolved) against Gmail on the emulator because the typed main intent's MIME is checked against Gmail's mailto filter.
+- No-mail fallback: copy address to clipboard and show the app's own toast "Email copied: blazewizofficial@gmail.com".
+- Sheet is hoisted to `DipApp` (one sheet for Find, Manage, About); `DipUi.busy` true while it is open so the update card waits.
+- Dipsy shows CURIOUS + SPIN_DROP for 1.6 s after the Find button tap, then settles.
+- S6: review gate set to now-and-then tier (2 results, 3 active days) in `UpdateSetup.kt`; success moment = a finished valid reading.
+- Standard debt unchanged: S1 real-phone CPU, S2, S2h, S4 (strings.xml + locales), S11, S12.
+
+### Results
+- Tests: 80 pass (73 baseline + 7 ChartRequestTest), golden unchanged. Debug + release build PASS, unsigned release APK 1.35 MB. Permissions: INTERNET, ACCESS_NETWORK_STATE (unchanged).
+- Emulator wiz35 API 35, dark: Find no-match -> button -> sheet; Choose PDF -> system picker -> mail launch (logcat: SENDTO + clip + flg 0x1 launches Gmail); Manage footer; About rows; sheet at 200 % font; no mail app (Gmail disabled) -> copy toast. Shots: `store-assets/qa/2026-12-06/`.
+- NOT TESTED: compose screen with the attachment (emulator Gmail has no account, shows welcome tour); API 26; RTL; tablet; TalkBack (code review only).
+
+---
+
 ## 2.0.0 (10) redesign, 2026-11-27/28 (branch `redesign/wiz-dip-charts-v2.0.0`)
 
 ### Drift from the handoff (verified in the repo)

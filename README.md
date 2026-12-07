@@ -19,13 +19,14 @@ Android tank dip / calibration lookup app by Wiz Labs.
 - No account or analytics. Internet permission is used for Google Play updates. Ads-ready and ad-SDK-free: no ad SDK is linked and no ads are shown in this version (`AdsSetup.ENABLED=false`; ads may come later via Google AdMob).
 
 ## Changelog
+- **2.1.0 (11)**: can't find your tank's chart? Request a dip chart from Find my chart, Manage charts or About: pick a PDF or photo and your mail app opens addressed to Wiz Labs. New Send feedback row in About. No new permission; Calibration maths unchanged.
 - **2.0.0 (10)**: new Tank Steel & Signal Orange design, new text-free icon and splash, Dipsy mascot, first-run setup, stock history (7 days shown, 30 days kept, local only), big-number mode, Settings/About with theme and in-app privacy policy, 200% font support, landscape layout. Ad SDK and UMP removed (ads-ready, SDK-free). Edge-to-edge cleanup. Chart numbers unchanged (golden test).
 - 1.11 (9): edge-to-edge theme cleanup, fragment 1.8.6.
 
 ## App identity
 - Display name: Wiz Dip Charts
 - Application ID: `com.wizlabs.wizdipcharts`
-- Version: 2.0.0 (versionCode 10)
+- Version: 2.1.0 (versionCode 11)
 - Minimum Android: 7.0 (API 24)
 - Target Android: 16 (API 36)
 

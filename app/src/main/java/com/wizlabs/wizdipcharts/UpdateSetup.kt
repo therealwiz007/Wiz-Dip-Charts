@@ -34,6 +34,6 @@ internal fun createWizUpdate(activity: Activity): WizUpdate = WizUpdate(activity
     override fun restartNote(): String? = null
 }, BuildConfig.DEBUG)
 
-/** Review card rules for Dip Charts: 10 results on 4 or more active days. */
+/** Review card rules for Dip Charts (now-and-then tier, PLAN section 10): 2 results on 3 or more active days. Success = a finished reading. */
 internal fun askForReview(activity: Activity) =
-    WizReview.maybeAsk(activity, 10, 4, WizUpdate.wasShownThisProcess())
+    WizReview.maybeAsk(activity, 2, 3, WizUpdate.wasShownThisProcess())

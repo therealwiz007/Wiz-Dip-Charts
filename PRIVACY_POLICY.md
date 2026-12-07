@@ -16,6 +16,9 @@ The app stores your last selected tank size and last dip entry in local Android 
 ## Sharing and external links
 If you choose Share App, Android opens the system share sheet with the app's Google Play listing URL. If you choose Rate App, the app opens the Google Play listing (or a browser fallback). Those destinations are handled by Google or the app you choose; their own privacy policies apply.
 
+## Chart requests and feedback
+If you choose to email us (Request a dip chart or Send feedback), your own mail app opens and sends the email; the App itself sends nothing and still collects nothing. We use your email address and the chart you attach only to add the chart to the App and to reply to you. We do not share them with anyone. You can ask us to delete them at any time at blazewizofficial@gmail.com.
+
 ## Permissions and children
 The app does not request location, contacts, camera, microphone, or storage permissions. It is a general utility and is not designed to collect personal information from children.
 
@@ -24,4 +27,4 @@ This policy may be updated if app functionality changes. For privacy questions, 
 
 **Important:** Re-check this policy if analytics, crash reporting, advertising, cloud sync, or any other network service is added in a future version.
 
-_Change log: 27 November 2026 (2.0.0): local stock history (saved only on the phone for 30 days); the unused advertising library was removed; no ads, no new data leaves the phone. Previous: 16 November 2026 (1.8): Internet permission for Google Play updates, no ads; Android backup of the app's settings. Previous version: 30 October 2026._
+_Change log: 6 December 2026 (2.1.0): optional chart-request and feedback emails, sent by your own mail app; the app collects nothing. 27 November 2026 (2.0.0): local stock history (saved only on the phone for 30 days); the unused advertising library was removed; no ads, no new data leaves the phone. Previous: 16 November 2026 (1.8): Internet permission for Google Play updates, no ads; Android backup of the app's settings. Previous version: 30 October 2026._

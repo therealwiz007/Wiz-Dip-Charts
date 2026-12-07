@@ -49,7 +49,7 @@ internal fun RequestChartSheet(seed: ChartRequestSeed, onDismiss: () -> Unit, on
     val ctx = LocalContext.current
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
-            startMailOrCopy(ctx, chartRequestIntent(ctx, uri, seed.kl, seed.at50, seed.at100), onCopied)
+            startMailOrCopy(ctx, chartRequestIntents(ctx, uri, seed.kl, seed.at50, seed.at100), onCopied)
             onDismiss()
         }
     }
@@ -78,7 +78,7 @@ internal fun RequestChartSheet(seed: ChartRequestSeed, onDismiss: () -> Unit, on
             Box(
                 Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(CircleShape)
                     .clickable(role = Role.Button) {
-                        startMailOrCopy(ctx, chartRequestIntent(ctx, null, seed.kl, seed.at50, seed.at100), onCopied)
+                        startMailOrCopy(ctx, chartRequestIntents(ctx, null, seed.kl, seed.at50, seed.at100), onCopied)
                         onDismiss()
                     }
                     .semantics { contentDescription = "Email without file" },

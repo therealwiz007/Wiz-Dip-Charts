@@ -50,49 +50,48 @@ private fun appVer() = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}
 private fun androidVer() = "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})"
 private fun device() = "${Build.MANUFACTURER} ${Build.MODEL}".trim()
 
-/** Mail intent for a chart request, with the chosen PDF/photo attached when [file] is given. */
-fun chartRequestIntent(ctx: Context, file: Uri?, kl: Int?, at50: Double?, at100: Double?): Intent {
+/**
+ * Mail intents for a chart request, best first. With a PDF/photo: ACTION_SEND + mail selector, then
+ * ACTION_SENDTO + EXTRA_STREAM (some mail apps refuse a typed SEND with a selector), then plain ACTION_SEND.
+ */
+fun chartRequestIntents(ctx: Context, file: Uri?, kl: Int?, at50: Double?, at100: Double?): List<Intent> {
     val (subject, body) = buildRequestText(kl, at50, at100, appVer(), androidVer(), device())
-    return mailIntent(ctx, subject, body, file)
+    return mailIntents(ctx, subject, body, file)
 }
 
-/** "Send feedback" mail intent: no attachment. */
-fun feedbackIntent(ctx: Context): Intent {
+/** "Send feedback" mail intents: no attachment. */
+fun feedbackIntents(ctx: Context): List<Intent> {
     val (subject, body) = buildFeedbackText(appVer(), androidVer(), device())
-    return mailIntent(ctx, subject, body, null)
+    return mailIntents(ctx, subject, body, null)
 }
 
-private fun mailIntent(ctx: Context, subject: String, body: String, file: Uri?): Intent {
+private fun mailIntents(ctx: Context, subject: String, body: String, file: Uri?): List<Intent> {
     val mailto = Uri.parse("mailto:")
-    if (file == null) {
-        return Intent(Intent.ACTION_SENDTO, mailto).apply {
-            putExtra(Intent.EXTRA_EMAIL, arrayOf(REQUEST_EMAIL))
-            putExtra(Intent.EXTRA_SUBJECT, subject)
-            putExtra(Intent.EXTRA_TEXT, body)
-        }
-    }
-    val mime = ctx.contentResolver.getType(file)?.takeIf { it == "application/pdf" || it.startsWith("image/") } ?: "application/pdf"
-    return Intent(Intent.ACTION_SEND).apply {
-        type = mime
+    fun Intent.fill(): Intent = apply {
         putExtra(Intent.EXTRA_EMAIL, arrayOf(REQUEST_EMAIL))
         putExtra(Intent.EXTRA_SUBJECT, subject)
         putExtra(Intent.EXTRA_TEXT, body)
+    }
+    if (file == null) return listOf(Intent(Intent.ACTION_SENDTO, mailto).fill())
+    val mime = ctx.contentResolver.getType(file)?.takeIf { it == "application/pdf" || it.startsWith("image/") } ?: "application/pdf"
+    fun Intent.attach(): Intent = apply {
         putExtra(Intent.EXTRA_STREAM, file)
         clipData = ClipData.newRawUri("chart", file)
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        selector = Intent(Intent.ACTION_SENDTO, mailto)
     }
+    return listOf(
+        Intent(Intent.ACTION_SEND).apply { type = mime; fill(); attach(); selector = Intent(Intent.ACTION_SENDTO, mailto) },
+        Intent(Intent.ACTION_SENDTO, mailto).fill().attach(),
+        Intent(Intent.ACTION_SEND).apply { type = mime; fill(); attach() },
+    )
 }
 
-/** Opens the mail app; with none, copies [REQUEST_EMAIL] and reports it through [onCopied]. */
-fun startMailOrCopy(ctx: Context, intent: Intent, onCopied: (String) -> Unit) {
-    try {
-        ctx.startActivity(intent)
-    } catch (e: ActivityNotFoundException) {
-        copyEmail(ctx, onCopied)
-    } catch (e: SecurityException) {
-        copyEmail(ctx, onCopied)
+/** Opens the first mail intent a mail app accepts; with none, copies [REQUEST_EMAIL] and reports it through [onCopied]. */
+fun startMailOrCopy(ctx: Context, intents: List<Intent>, onCopied: (String) -> Unit) {
+    for (intent in intents) {
+        try { ctx.startActivity(intent); return } catch (e: ActivityNotFoundException) { /* try the next */ } catch (e: SecurityException) { /* try the next */ }
     }
+    copyEmail(ctx, onCopied)
 }
 
 private fun copyEmail(ctx: Context, onCopied: (String) -> Unit) {

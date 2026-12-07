@@ -85,7 +85,7 @@ import com.wizlabs.wizdipcharts.ui.charts.FindChartScreen
 import com.wizlabs.wizdipcharts.ui.charts.ChartRequestSeed
 import com.wizlabs.wizdipcharts.ui.charts.ManageChartsScreen
 import com.wizlabs.wizdipcharts.ui.charts.RequestChartSheet
-import com.wizlabs.wizdipcharts.ui.charts.feedbackIntent
+import com.wizlabs.wizdipcharts.ui.charts.feedbackIntents
 import com.wizlabs.wizdipcharts.ui.charts.startMailOrCopy
 import com.wizlabs.wizdipcharts.ui.mascot.Dipsy
 import com.wizlabs.wizdipcharts.ui.motion.BackPeek
@@ -260,7 +260,7 @@ private fun DipApp(state: DipState, history: StockHistory, startScreen: String?)
                     state.addChart(t); haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                 }
                 S.ABOUT -> AboutScreen(state, ::pop, { push(S.PRIVACY) }, { rateApp(context) },
-                    { startMailOrCopy(context, feedbackIntent(context)) { toast = it; toastKey++ } },
+                    { startMailOrCopy(context, feedbackIntents(context)) { toast = it; toastKey++ } },
                     { requestSeed = ChartRequestSeed(null, null, null) },
                     { shareIntent(context, "Share app", SHARE_APP_TEXT) })
                 S.PRIVACY -> PrivacyScreen(::pop)

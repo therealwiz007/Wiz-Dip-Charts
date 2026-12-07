@@ -35,3 +35,6 @@ The app reads values straight from the chart and interpolates between whole cent
 Wiz Dip Charts is an independent tool by Wiz Labs. It is not affiliated with, endorsed by or approved by IOCL, BPCL, HPCL, Jio-bp, Nayara Energy, Shell or any other oil company. Company names are used only to say which petrol pump tanks the charts are for. Always verify the numbers against your station's own calibration chart.
 
 Also from Wiz Labs: Wiz Fuel Density, for density at 15°C.
+
+
+Tank not listed? Send us its calibration chart PDF from the app and we'll add it.

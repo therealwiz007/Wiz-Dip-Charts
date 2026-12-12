@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the share images the app itself writes (day-end sheet). Cache, so they are cleared by the system when space runs low. -->
+<paths>
+    <cache-path name="share" path="share/" />
+</paths>

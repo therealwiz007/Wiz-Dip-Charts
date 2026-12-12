@@ -16,6 +16,8 @@ internal object DipUi {
     @Volatile var reviewAfterShare = false
     /** Effective theme (system or the user's pick), for the update dialog colours. */
     @Volatile var dark = false
+    /** Bumped by the "New dip reading" shortcut: the dip box takes focus and the keyboard opens. */
+    val focusDip = androidx.compose.runtime.mutableIntStateOf(0)
 }
 
 /** This app's tokens for the update dialog and restart bar. */

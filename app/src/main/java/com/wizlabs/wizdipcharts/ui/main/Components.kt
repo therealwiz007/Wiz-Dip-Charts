@@ -1,6 +1,8 @@
 package com.wizlabs.wizdipcharts.ui.main
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.ui.res.stringResource
+import com.wizlabs.wizdipcharts.R
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -35,6 +37,11 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -49,6 +56,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -108,7 +116,8 @@ internal fun TankChip(t: Tank, product: String, selected: Boolean, hasDip: Boole
     val bg = animateColorAsState(if (selected) pal.surfaceHi else pal.surface, tween(200), label = "chipBg")
     val stroke = animateColorAsState(if (selected) pal.primary else pal.line, tween(200), label = "chipStroke")
     val kindColor = pal.product(product)
-    val desc = "${t.kl} KL ${product.ifEmpty { "tank" }}${if (selected) ", selected" else ""}"
+    val tankWord = stringResource(R.string.chip_tank); val selWord = stringResource(R.string.chip_selected)
+    val desc = "${t.kl} KL ${product.ifEmpty { tankWord }}${if (selected) selWord else ""}"
     Row(
         Modifier.heightIn(min = 52.dp).clip(ChipShape)
             .drawBehind {
@@ -164,8 +173,11 @@ internal fun SegmentedControl(options: List<String>, selectedIndex: Int, modifie
 @Composable
 internal fun DipInput(
     label: String, hint: String, value: String, unit: String, maxLength: Int, error: Boolean, scale: Float,
-    onDone: () -> Unit, onChange: (String) -> Unit,
+    onDone: () -> Unit, focusKey: Int = 0, onChange: (String) -> Unit,
 ) {
+    val requester = remember { androidx.compose.ui.focus.FocusRequester() }
+    val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+    LaunchedEffect(focusKey) { if (focusKey > 0) { delay(350); runCatching { requester.requestFocus() }; keyboard?.show() } }
     val pal = LocalPal.current
     var focused by remember { mutableStateOf(false) }
     val bg = animateColorAsState(if (focused) pal.surfaceHi else pal.surface, tween(200), label = "fieldBg")
@@ -194,7 +206,7 @@ internal fun DipInput(
                 keyboardActions = KeyboardActions(onDone = { onDone() }),
                 textStyle = DipType.dipInput.copy(fontSize = size, lineHeight = size * 1.1f, color = if (error) pal.bad else pal.text),
                 cursorBrush = SolidColor(pal.primary),
-                modifier = Modifier.weight(1f).onFocusChanged { focused = it.isFocused },
+                modifier = Modifier.weight(1f).focusRequester(requester).onFocusChanged { focused = it.isFocused },
                 decorationBox = { inner ->
                     Box {
                         if (value.isEmpty()) Text("0", color = pal.muted.copy(alpha = 0.5f), style = DipType.dipInput.copy(fontSize = size, lineHeight = size * 1.1f))
@@ -204,7 +216,7 @@ internal fun DipInput(
             )
             AnimatedVisibility(value.isNotEmpty(), enter = scaleIn(spring(dampingRatio = 0.5f)) + fadeIn(), exit = scaleOut() + fadeOut()) {
                 IconButton(onClick = { onChange("") }, modifier = Modifier.size(48.dp)) {
-                    Icon(Icons.Default.Close, "Clear", tint = pal.muted, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Default.Close, stringResource(R.string.nav_clear), tint = pal.muted, modifier = Modifier.size(20.dp))
                 }
             }
             Spacer(Modifier.width(4.dp))
@@ -259,7 +271,7 @@ internal fun CopyButton(enabled: Boolean, modifier: Modifier, onCopy: () -> Unit
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (done) Icon(Icons.Default.Check, null, tint = pal.text, modifier = Modifier.size(18.dp)) else CopyGlyph(pal.text)
                 Spacer(Modifier.width(7.dp))
-                Text(if (done) "Copied" else "Copy", color = pal.text, style = DipType.h2.copy(fontSize = 16.sp))
+                Text(if (done) stringResource(R.string.btn_copied) else stringResource(R.string.btn_copy), color = pal.text, style = DipType.h2.copy(fontSize = 16.sp))
             }
         }
     }
@@ -334,3 +346,23 @@ internal fun AppMark(size: Dp = 36.dp) {
         }
     }
 }
+
+/** Star toggle for a favourite tank: filled signal orange when on, muted when off. 48 dp target, announced as a toggle. */
+@Composable
+internal fun FavouriteStar(on: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
+    val pal = LocalPal.current
+    val tint by animateColorAsState(if (on) pal.primary else pal.muted, tween(180), label = "star")
+    val scale by animateFloatAsState(if (on) 1.12f else 1f, spring(dampingRatio = 0.45f, stiffness = 500f), label = "starScale")
+    val label = androidx.compose.ui.res.stringResource(if (on) com.wizlabs.wizdipcharts.R.string.fav_remove else com.wizlabs.wizdipcharts.R.string.fav_add)
+    Box(
+        modifier.size(48.dp).clip(CircleShape).clickable(onClick = onToggle).semantics { contentDescription = label; role = Role.Switch; toggleableState = ToggleableState(on) },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(Icons.Default.Star, null, tint = tint, modifier = Modifier.size(24.dp).graphicsLayer { scaleX = scale; scaleY = scale })
+    }
+}
+
+/** "3 tanks" style counts through Android plurals (Hindi has its own forms). */
+@Composable
+internal fun tanksText(@androidx.annotation.PluralsRes id: Int, n: Int): String =
+    androidx.compose.ui.platform.LocalContext.current.resources.getQuantityString(id, n, n)

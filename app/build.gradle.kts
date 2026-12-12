@@ -12,10 +12,10 @@ android {
         applicationId = "com.wizlabs.wizdipcharts"
         minSdk = 24
         targetSdk = 36
-        versionCode = 11
-        versionName = "2.1.0"
-        // Ship only English resources (drops dozens of unused library translations).
-        resourceConfigurations += listOf("en")
+        versionCode = 12
+        versionName = "2.2.0"
+        // Ship only English and Hindi resources (drops dozens of unused library translations).
+        resourceConfigurations += listOf("en", "hi")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -32,6 +32,7 @@ android {
     }
 
     buildTypes {
+        debug { isPseudoLocalesEnabled = true }  // en-XA / ar-XB for the S4 pseudo-locale check
         release {
             // CI provides KEYSTORE_FILE; without it (local builds) the release APK is left unsigned.
             if (!System.getenv("KEYSTORE_FILE").isNullOrBlank()) signingConfig = signingConfigs.getByName("release")

@@ -2,4 +2,8 @@
     <color name="wiz_icon_background">#171B22</color>
     <color name="wiz_splash_background">#F4F5F7</color>
     <color name="wiz_window_background">#F4F5F7</color>
+    <color name="w_bg">#FFFFFF</color>
+    <color name="w_line">#D9DEE6</color>
+    <color name="w_text">#0F141B</color>
+    <color name="w_muted">#4F5B6B</color>
 </resources>

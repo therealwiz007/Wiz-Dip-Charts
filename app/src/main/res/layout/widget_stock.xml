@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/widget_title"
+        android:textColor="@color/w_muted"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:textAllCaps="true" />
+
+    <TextView
+        android:id="@+id/w_empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/widget_empty"
+        android:textColor="@color/w_text"
+        android:textSize="14sp" />
+
+    <LinearLayout android:id="@+id/w_row1" style="@style/WidgetRow">
+        <ImageView android:id="@+id/w_dot1" style="@style/WidgetDot" />
+        <TextView android:id="@+id/w_name1" style="@style/WidgetName" />
+        <TextView android:id="@+id/w_litres1" style="@style/WidgetLitres" />
+        <TextView android:id="@+id/w_time1" style="@style/WidgetTime" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/w_row2" style="@style/WidgetRow">
+        <ImageView android:id="@+id/w_dot2" style="@style/WidgetDot" />
+        <TextView android:id="@+id/w_name2" style="@style/WidgetName" />
+        <TextView android:id="@+id/w_litres2" style="@style/WidgetLitres" />
+        <TextView android:id="@+id/w_time2" style="@style/WidgetTime" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/w_row3" style="@style/WidgetRow">
+        <ImageView android:id="@+id/w_dot3" style="@style/WidgetDot" />
+        <TextView android:id="@+id/w_name3" style="@style/WidgetName" />
+        <TextView android:id="@+id/w_litres3" style="@style/WidgetLitres" />
+        <TextView android:id="@+id/w_time3" style="@style/WidgetTime" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,6 +1,11 @@
 package com.wizlabs.wizdipcharts.ui.stock
 
 import android.text.format.DateUtils
+import androidx.compose.ui.res.stringResource
+import com.wizlabs.wizdipcharts.R
+import androidx.compose.ui.platform.LocalContext
+import com.wizlabs.wizdipcharts.ui.mascot.text
+import com.wizlabs.wizdipcharts.ui.main.tanksText
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -89,7 +94,7 @@ internal fun StockTable(entries: List<StockEntry>, modifier: Modifier = Modifier
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (e.product.isNotEmpty()) { ProductDot(pal.product(e.product), 9.dp); Spacer(Modifier.width(6.dp)) }
                         Text(
-                            if (e.product.isNotEmpty()) e.product else "Tank", color = pal.text, style = DipType.h2.copy(fontSize = 15.sp),
+                            if (e.product.isNotEmpty()) e.product else stringResource(R.string.sheet_tank), color = pal.text, style = DipType.h2.copy(fontSize = 15.sp),
                             maxLines = 1, overflow = TextOverflow.Ellipsis,
                         )
                     }
@@ -107,7 +112,7 @@ internal fun StockTable(entries: List<StockEntry>, modifier: Modifier = Modifier
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         ProductDot(pal.product(product), 10.dp)
                         Spacer(Modifier.width(8.dp))
-                        Text("Total $product", color = pal.muted, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                        Text(stringResource(R.string.sheet_total_of, product), color = pal.muted, fontSize = 14.sp, modifier = Modifier.weight(1f))
                         Text("${volFmt0.format(litres)} L", color = pal.text, style = DipType.mono.copy(fontSize = 17.sp))
                     }
                 }
@@ -120,25 +125,27 @@ internal fun StockTable(entries: List<StockEntry>, modifier: Modifier = Modifier
 private fun CopyShareRow(onCopy: () -> Unit, onShare: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         CopyButton(true, Modifier.weight(1f), onCopy)
-        ActionButton("Share", Icons.Default.Share, true, primary = true, Modifier.weight(1f), onShare)
+        ActionButton(stringResource(R.string.btn_share), Icons.Default.Share, true, primary = true, Modifier.weight(1f), onShare)
     }
 }
 
 /** Today's stock (handoff 12.3). Saving to history happens automatically in the app shell. */
 @Composable
-internal fun StockScreen(entries: List<StockEntry>, drop: Color, onBack: () -> Unit, onHistory: () -> Unit, onCopy: (String) -> Unit, onShare: (String, String) -> Unit) {
+internal fun StockScreen(entries: List<StockEntry>, drop: Color, onBack: () -> Unit, onHistory: () -> Unit, onSheet: () -> Unit, onCopy: (String) -> Unit, onShare: (String, String) -> Unit) {
     val pal = LocalPal.current
     WizBackHandler("stock", onBack = onBack)
-    val text = remember(entries) { StockFormat.report(entries, System.currentTimeMillis()) }
+    val shareStockTitle = stringResource(R.string.share_stock)
+    val reportCtx = LocalContext.current
+    val text = remember(entries) { StockFormat.report(entries, System.currentTimeMillis(), labels = reportLabels(reportCtx)) }
     Column(Modifier.fillMaxSize().backPeek("stock").background(pal.bg).safeDrawingPadding()) {
-        ScreenTop("Today's stock", if (entries.isEmpty()) null else "${entries.size} ${if (entries.size == 1) "tank" else "tanks"} dipped", onBack, trailing = {
+        ScreenTop(stringResource(R.string.todays_stock), if (entries.isEmpty()) null else tanksText(R.plurals.tanks_dipped, entries.size), onBack, trailing = {
             Row(
                 Modifier.heightIn(min = 48.dp).clip(CircleShape).border(1.dp, pal.line, CircleShape).pressClick(onClick = onHistory).padding(horizontal = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(Icons.Default.DateRange, null, tint = pal.primaryInk, modifier = Modifier.width(18.dp).height(18.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("History", color = pal.text, style = DipType.h2.copy(fontSize = 15.sp))
+                Text(stringResource(R.string.history), color = pal.text, style = DipType.h2.copy(fontSize = 15.sp))
             }
             Spacer(Modifier.width(8.dp))
         })
@@ -148,14 +155,17 @@ internal fun StockScreen(entries: List<StockEntry>, drop: Color, onBack: () -> U
                 Column(Modifier.fillMaxWidth().padding(top = 48.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Dipsy(mood.expression, drop, mood.action, 120.dp)
                     Spacer(Modifier.height(12.dp))
-                    Text(mood.line, color = pal.text, style = DipType.h2.copy(fontSize = 19.sp))
-                    Text("Dip a tank on the main screen and it appears here.", color = pal.muted, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
+                    Text(mood.text(), color = pal.text, style = DipType.h2.copy(fontSize = 19.sp))
+                    Text(stringResource(R.string.stock_empty_hint), color = pal.muted, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
                 }
             } else {
                 LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
-                    item { StockTable(entries, Modifier.enterStagger(0)); CopyShareRow({ onCopy(text) }, { onShare("Share stock", text) }) }
                     item {
-                        Text("Saved on this phone automatically. Older days are under History.", color = pal.muted, fontSize = 12.sp, modifier = Modifier.padding(top = 14.dp, start = 4.dp))
+                        StockTable(entries, Modifier.enterStagger(0)); CopyShareRow({ onCopy(text) }, { onShare(shareStockTitle, text) })
+                        ActionButton(androidx.compose.ui.res.stringResource(com.wizlabs.wizdipcharts.R.string.sheet_button), Icons.Default.DateRange, true, primary = false, Modifier.fillMaxWidth().padding(top = 8.dp), onSheet)
+                    }
+                    item {
+                        Text(stringResource(R.string.stock_saved_note), color = pal.muted, fontSize = 12.sp, modifier = Modifier.padding(top = 14.dp, start = 4.dp))
                     }
                 }
             }
@@ -163,11 +173,11 @@ internal fun StockScreen(entries: List<StockEntry>, drop: Color, onBack: () -> U
     }
 }
 
-private fun dayLabel(day: String, history: StockHistory): String {
+private fun dayLabel(ctx: android.content.Context, day: String, history: StockHistory): String {
     val today = history.dayKey(System.currentTimeMillis())
     val yesterday = history.dayKey(System.currentTimeMillis() - DateUtils.DAY_IN_MILLIS)
-    if (day == today) return "Today"
-    if (day == yesterday) return "Yesterday"
+    if (day == today) return ctx.getString(R.string.today)
+    if (day == yesterday) return ctx.getString(R.string.yesterday)
     val d = SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(day) ?: return day
     return SimpleDateFormat("EEE, d MMM", Locale.getDefault()).format(d)
 }
@@ -176,13 +186,14 @@ private fun dayLabel(day: String, history: StockHistory): String {
 @Composable
 internal fun HistoryScreen(history: StockHistory, reports: List<DayReport>, drop: Color, onBack: () -> Unit, onCopy: (String) -> Unit, onShare: (String, String) -> Unit) {
     val pal = LocalPal.current
+    val shareStockTitle = stringResource(R.string.share_stock)
     var open by rememberSaveable { mutableStateOf<String?>(null) }
     WizBackHandler("history", onBack = { if (open != null) open = null else onBack() })
     val selected = reports.firstOrNull { it.day == open }
     Column(Modifier.fillMaxSize().backPeek("history").background(pal.bg).safeDrawingPadding()) {
         ScreenTop(
-            if (selected != null) dayLabel(selected.day, history) else "Stock history",
-            if (selected != null) "Read-only report" else "Last ${StockHistory.SHOWN_DAYS} saved days",
+            if (selected != null) dayLabel(LocalContext.current, selected.day, history) else stringResource(R.string.stock_history),
+            if (selected != null) stringResource(R.string.read_only_report) else stringResource(R.string.last_saved_days, StockHistory.SHOWN_DAYS),
             { if (open != null) open = null else onBack() },
         )
         AnimatedContent(
@@ -199,8 +210,8 @@ internal fun HistoryScreen(history: StockHistory, reports: List<DayReport>, drop
                     val mood = DipsyBrain.react(DipsyEvent.NoDipsToday)
                     Column(Modifier.fillMaxWidth().padding(top = 48.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Dipsy(mood.expression, drop, mood.action, 120.dp)
-                        Text("No saved days yet.", color = pal.text, style = DipType.h2.copy(fontSize = 19.sp), modifier = Modifier.padding(top = 12.dp))
-                        Text("Each day's stock is saved here automatically.", color = pal.muted, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
+                        Text(stringResource(R.string.no_saved_days), color = pal.text, style = DipType.h2.copy(fontSize = 19.sp), modifier = Modifier.padding(top = 12.dp))
+                        Text(stringResource(R.string.saved_days_hint), color = pal.muted, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
                     }
                 } else {
                     LazyColumn(contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -211,8 +222,8 @@ internal fun HistoryScreen(history: StockHistory, reports: List<DayReport>, drop
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Column(Modifier.weight(1f)) {
-                                    Text(dayLabel(r.day, history), color = pal.text, style = DipType.h2)
-                                    Text("${r.entries.size} ${if (r.entries.size == 1) "tank" else "tanks"}", color = pal.muted, fontSize = 13.sp)
+                                    Text(dayLabel(LocalContext.current, r.day, history), color = pal.text, style = DipType.h2)
+                                    Text(tanksText(R.plurals.tanks_count, r.entries.size), color = pal.muted, fontSize = 13.sp)
                                 }
                                 Text("${volFmt0.format(r.entries.sumOf { it.volume })} L", color = pal.text, style = DipType.mono.copy(fontSize = 18.sp))
                             }
@@ -220,11 +231,15 @@ internal fun HistoryScreen(history: StockHistory, reports: List<DayReport>, drop
                     }
                 }
             } else {
-                val text = StockFormat.report(rep.entries, rep.savedAt)
+                val text = StockFormat.report(rep.entries, rep.savedAt, labels = reportLabels(LocalContext.current))
                 LazyColumn(contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp)) {
-                    item { StockTable(rep.entries); CopyShareRow({ onCopy(text) }, { onShare("Share stock", text) }) }
+                    item { StockTable(rep.entries); CopyShareRow({ onCopy(text) }, { onShare(shareStockTitle, text) }) }
                 }
             }
         }
     }
 }
+
+/** Report labels in the user's language (the share text people paste into WhatsApp). */
+internal fun reportLabels(ctx: android.content.Context) =
+    com.wizlabs.wizdipcharts.data.ReportLabels(ctx.getString(R.string.report_title)) { product -> ctx.getString(R.string.sheet_total_of, product) }

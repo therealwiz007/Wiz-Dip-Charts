@@ -1,5 +1,6 @@
 package com.wizlabs.wizdipcharts.ui.charts
 
+import com.wizlabs.wizdipcharts.R
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -96,5 +97,5 @@ fun startMailOrCopy(ctx: Context, intents: List<Intent>, onCopied: (String) -> U
 
 private fun copyEmail(ctx: Context, onCopied: (String) -> Unit) {
     (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)?.setPrimaryClip(ClipData.newPlainText("email", REQUEST_EMAIL))
-    onCopied("Email copied: $REQUEST_EMAIL")
+    onCopied(ctx.getString(R.string.email_copied, REQUEST_EMAIL))
 }

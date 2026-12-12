@@ -1,6 +1,10 @@
 package com.wizlabs.wizdipcharts.ui.onboarding
 
 import androidx.compose.foundation.background
+import androidx.compose.ui.res.stringResource
+import com.wizlabs.wizdipcharts.R
+import com.wizlabs.wizdipcharts.ui.mascot.text
+import com.wizlabs.wizdipcharts.ui.main.tanksText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -50,23 +54,23 @@ internal fun FirstRunScreen(addedCount: Int, drop: Color, onFind: () -> Unit, on
             Spacer(Modifier.height(8.dp))
             Wordmark(size = 24.sp)
             Spacer(Modifier.height(16.dp))
-            Text(mood.line, color = pal.muted, fontSize = 15.sp, textAlign = TextAlign.Center, modifier = Modifier.enterStagger(0))
-            Text("Which tanks do you have?", color = pal.text, style = DipType.h1.copy(fontSize = 26.sp, lineHeight = 32.sp), textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp).enterStagger(1))
+            Text(mood.text(), color = pal.muted, fontSize = 15.sp, textAlign = TextAlign.Center, modifier = Modifier.enterStagger(0))
+            Text(stringResource(R.string.first_which), color = pal.text, style = DipType.h1.copy(fontSize = 26.sp, lineHeight = 32.sp), textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp).enterStagger(1))
             Text(
-                "Add 1 to 6 tanks, name their products, and the main screen shows only those. You can change this any time.",
+                stringResource(R.string.first_body),
                 color = pal.muted, fontSize = 15.sp, lineHeight = 22.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 10.dp).enterStagger(2),
             )
             Spacer(Modifier.height(24.dp))
             Column(Modifier.fillMaxWidth().enterStagger(3), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                ActionButton("Find my chart", Icons.Default.Search, true, primary = true, Modifier.fillMaxWidth(), onFind)
-                ActionButton("Pick from the list", Icons.Default.List, true, primary = false, Modifier.fillMaxWidth(), onPick)
+                ActionButton(stringResource(R.string.menu_find), Icons.Default.Search, true, primary = true, Modifier.fillMaxWidth(), onFind)
+                ActionButton(stringResource(R.string.first_pick), Icons.Default.List, true, primary = false, Modifier.fillMaxWidth(), onPick)
             }
             Spacer(Modifier.height(14.dp))
             if (addedCount > 0) {
-                Text("$addedCount ${if (addedCount == 1) "tank" else "tanks"} added", color = pal.good, style = DipType.h2.copy(fontSize = 15.sp))
+                Text(tanksText(R.plurals.tanks_added, addedCount), color = pal.good, style = DipType.h2.copy(fontSize = 15.sp))
             }
             Spacer(Modifier.height(6.dp))
-            ActionButton(if (addedCount > 0) "Done" else "Skip for now", null, true, primary = addedCount > 0, Modifier.fillMaxWidth(), onDone)
+            ActionButton(if (addedCount > 0) stringResource(R.string.done) else stringResource(R.string.skip), null, true, primary = addedCount > 0, Modifier.fillMaxWidth(), onDone)
             Spacer(Modifier.height(24.dp))
         }
     }

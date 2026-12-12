@@ -1,4 +1,8 @@
 <resources>
     <color name="wiz_splash_background">#0E1116</color>
     <color name="wiz_window_background">#0E1116</color>
+    <color name="w_bg">#171B22</color>
+    <color name="w_line">#2A313C</color>
+    <color name="w_text">#F2F4F7</color>
+    <color name="w_muted">#9AA5B4</color>
 </resources>

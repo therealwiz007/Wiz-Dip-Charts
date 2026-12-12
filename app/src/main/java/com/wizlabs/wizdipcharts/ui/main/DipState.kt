@@ -12,6 +12,9 @@ import com.wizlabs.wizdipcharts.Calibration
 import com.wizlabs.wizdipcharts.DipResult
 import com.wizlabs.wizdipcharts.Tank
 import com.wizlabs.wizdipcharts.data.StockEntry
+import com.wizlabs.wizdipcharts.engine.Favourites
+import com.wizlabs.wizdipcharts.engine.WidgetRow
+import com.wizlabs.wizdipcharts.widget.StockWidget
 
 // Preference keys are unchanged since 1.x so upgrading users keep their tanks, products and dips.
 internal const val PREFS = "tankdip_prefs"
@@ -27,14 +30,21 @@ private const val KEY_FIRST_RUN_DONE = "first_run_done"
 private const val KEY_BIG_NUMBERS = "big_numbers"
 private const val KEY_THEME = "theme_mode"
 private const val KEY_LAST_SEEN_DAY = "last_seen_day"
+// New in 2.2.0
+private const val KEY_FAVOURITES = "favourite_chart_ids"
 
 /** All persisted app state, backed by SharedPreferences, observable by Compose. */
 class DipState(context: Context, val tanks: List<Tank>) {
+    private val appCtx = context.applicationContext
     private val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     val selectedIds = mutableStateListOf<String>().apply { addAll(prefs.getStringSet(KEY_MY_CHARTS, emptySet()) ?: emptySet()) }
     val productNames = mutableStateMapOf<String, String>().apply {
         tanks.forEach { t -> put(t.id, prefs.getString(KEY_PRODUCT_PREFIX + t.id, "") ?: "") }
+    }
+    /** Starred tanks, shown first on the main screen, in Manage charts and in Find my chart. Stored in order of starring. */
+    val favouriteIds = mutableStateListOf<String>().apply {
+        addAll(Favourites.pruned((prefs.getString(KEY_FAVOURITES, "") ?: "").split(',').filter { it.isNotEmpty() }, tanks.map { it.id }.toSet()))
     }
     var chartsConfigured by mutableStateOf(prefs.getBoolean(KEY_MY_CHARTS_CONFIGURED, false))
         private set
@@ -61,9 +71,17 @@ class DipState(context: Context, val tanks: List<Tank>) {
     val visibleTanks: List<Tank>
         get() {
             val filtered = if (chartsConfigured && selectedIds.isNotEmpty()) tanks.filter { it.id in selectedIds } else tanks
-            return filtered.ifEmpty { tanks }
+            return Favourites.favouritesFirst(filtered.ifEmpty { tanks }, { it.id }, favouriteIds)
         }
     val tank: Tank get() = visibleTanks.firstOrNull { it.id == selectedChartId } ?: visibleTanks.first()
+
+    fun isFavourite(t: Tank) = t.id in favouriteIds
+    fun toggleFavourite(t: Tank) {
+        val next = Favourites.toggled(favouriteIds.toList(), t.id)
+        favouriteIds.clear(); favouriteIds.addAll(next)
+        prefs.edit().putString(KEY_FAVOURITES, next.joinToString(",")).apply()
+        publishWidget()
+    }
 
     fun productOf(t: Tank) = productNames[t.id]?.trim().orEmpty()
     fun isSaved(t: Tank) = chartsConfigured && t.id in selectedIds
@@ -80,11 +98,13 @@ class DipState(context: Context, val tanks: List<Tank>) {
         if (new.isBlank()) { dipTimes.remove(t.id); edit.remove(KEY_DIP_AT_PREFIX + t.id) }
         else { dipTimes[t.id] = now; edit.putLong(KEY_DIP_AT_PREFIX + t.id, now) }
         edit.apply()
+        publishWidget()
     }
 
     fun setProduct(id: String, name: String) {
         productNames[id] = name.trim()
         prefs.edit().putString(KEY_PRODUCT_PREFIX + id, name.trim()).apply()
+        publishWidget()
     }
 
     /** "My charts" Save: [ids] become the visible tanks, product names are stored as typed. */
@@ -118,6 +138,17 @@ class DipState(context: Context, val tanks: List<Tank>) {
     var lastSeenDay: String
         get() = prefs.getString(KEY_LAST_SEEN_DAY, "").orEmpty()
         set(v) { prefs.edit().putString(KEY_LAST_SEEN_DAY, v).apply() }
+
+    /** Last valid reading of every tank (any day), for the home-screen widget. */
+    fun lastReadings(): List<WidgetRow> = tanks.mapNotNull { t ->
+        val at = dipTimes[t.id] ?: return@mapNotNull null
+        val r = Calibration.compute(t, dips[t.id].orEmpty()) as? DipResult.Ok ?: return@mapNotNull null
+        WidgetRow(t.id, productOf(t), t.kl, r.netVolume, at)
+    }
+
+    private fun publishWidget() = StockWidget.publish(appCtx, lastReadings(), favouriteIds.toList())
+
+    init { publishWidget() }
 
     /** Tanks dipped today with a valid reading, in chip order. */
     fun stockToday(): List<StockEntry> = visibleTanks.mapNotNull { t ->

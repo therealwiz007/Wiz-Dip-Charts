@@ -1,6 +1,8 @@
 package com.wizlabs.wizdipcharts.ui.charts
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.ui.res.stringResource
+import com.wizlabs.wizdipcharts.R
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -39,6 +41,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import com.wizlabs.wizdipcharts.engine.Favourites
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -61,6 +64,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.wizlabs.wizdipcharts.Tank
+import com.wizlabs.wizdipcharts.ui.main.FavouriteStar
 import com.wizlabs.wizdipcharts.ui.main.PopCheck
 import com.wizlabs.wizdipcharts.ui.main.ProductDot
 import com.wizlabs.wizdipcharts.ui.main.ScreenTop
@@ -77,6 +81,8 @@ internal fun ManageChartsScreen(
     tanks: List<Tank>,
     selectedIds: List<String>,
     productNames: SnapshotStateMap<String, String>,
+    favourites: List<String>,
+    onToggleFavourite: (Tank) -> Unit,
     onDismiss: () -> Unit,
     onFind: () -> Unit,
     onRequest: (kl: Int?) -> Unit,
@@ -86,25 +92,25 @@ internal fun ManageChartsScreen(
     val checked = remember { mutableStateListOf<String>().apply { addAll(selectedIds) } }
     var klFilter by rememberSaveable { mutableStateOf<Int?>(null) }
     val kls = remember(tanks) { tanks.map { it.kl }.distinct().sorted() }
-    val shown = remember(tanks, klFilter) { if (klFilter == null) tanks else tanks.filter { it.kl == klFilter } }
+    val shown = Favourites.favouritesFirst(if (klFilter == null) tanks else tanks.filter { it.kl == klFilter }, { it.id }, favourites)
     WizBackHandler("manage", onBack = onDismiss)
     Column(Modifier.fillMaxSize().backPeek("manage").background(pal.bg).safeDrawingPadding()) {
-        ScreenTop("Manage charts", null, onDismiss, trailing = {
+        ScreenTop(stringResource(R.string.menu_manage), null, onDismiss, trailing = {
             Box(
                 Modifier.padding(end = 10.dp).heightIn(min = 48.dp).clip(CircleShape).background(pal.primary)
                     .pressClick { onSave(checked.toList()) }.padding(horizontal = 22.dp),
                 contentAlignment = Alignment.Center,
-            ) { Text("Save", color = pal.onPrimary, style = DipType.h2.copy(fontSize = 16.sp)) }
+            ) { Text(stringResource(R.string.save), color = pal.onPrimary, style = DipType.h2.copy(fontSize = 16.sp)) }
         })
         Column(Modifier.widthIn(max = 600.dp).align(Alignment.CenterHorizontally)) {
             AnimatedContent(checked.size, transitionSpec = { (fadeIn() + slideInVertically { -it / 2 }) togetherWith fadeOut() }, label = "count") { n ->
                 Text(
-                    if (n == 0) "None picked · all charts show" else "$n picked. Pick the charts used at your outlet and name each product.",
+                    if (n == 0) stringResource(R.string.manage_none) else stringResource(R.string.manage_picked, n),
                     color = pal.muted, fontSize = 13.sp, lineHeight = 18.sp, modifier = Modifier.padding(horizontal = 20.dp, vertical = 2.dp),
                 )
             }
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip("All", klFilter == null) { klFilter = null }
+                FilterChip(stringResource(R.string.all), klFilter == null) { klFilter = null }
                 kls.forEach { FilterChip("$it KL", klFilter == it) { klFilter = it } }
             }
             LazyColumn(
@@ -122,25 +128,26 @@ internal fun ManageChartsScreen(
                         }
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
-                            Text("Not sure which chart is yours?", color = pal.text, style = DipType.h2.copy(fontSize = 15.sp))
-                            Text("Find my chart from two readings", color = pal.muted, fontSize = 13.sp)
+                            Text(stringResource(R.string.manage_not_sure), color = pal.text, style = DipType.h2.copy(fontSize = 15.sp))
+                            Text(stringResource(R.string.manage_find_sub), color = pal.muted, fontSize = 13.sp)
                         }
                     }
                 }
                 items(shown, key = { it.id }, contentType = { "chart" }) { chart ->
-                    ChartCard(chart, chart.id in checked, productNames[chart.id].orEmpty(), { productNames[chart.id] = it.take(32) }) {
+                    ChartCard(chart, chart.id in checked, productNames[chart.id].orEmpty(), { productNames[chart.id] = it.take(32) }, chart.id in favourites, { onToggleFavourite(chart) }) {
                         if (chart.id in checked) checked.remove(chart.id) else checked.add(chart.id)
                     }
                 }
                 item(key = "request", contentType = "request") {
+                    val notListedDesc = stringResource(R.string.manage_not_listed_desc)
                     Column(
                         Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(20.dp)).pressClick(scaleTo = 0.97f) { onRequest(klFilter) }
-                            .semantics(mergeDescendants = true) { role = Role.Button; contentDescription = "Tank not listed? Send us its chart" }
+                            .semantics(mergeDescendants = true) { role = Role.Button; contentDescription = notListedDesc }
                             .padding(horizontal = 16.dp, vertical = 10.dp),
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        Text("Tank not listed?", color = pal.muted, fontSize = 13.sp)
-                        Text("Send us its chart", color = pal.primaryInk, style = DipType.h2.copy(fontSize = 15.sp))
+                        Text(stringResource(R.string.manage_not_listed), color = pal.muted, fontSize = 13.sp)
+                        Text(stringResource(R.string.manage_send_chart), color = pal.primaryInk, style = DipType.h2.copy(fontSize = 15.sp))
                     }
                 }
             }
@@ -162,14 +169,15 @@ private fun FilterChip(label: String, on: Boolean, onClick: () -> Unit) {
 
 /** ChartCard: size, dimensions, source and DW; a checked card shows a product-name field. */
 @Composable
-private fun ChartCard(chart: Tank, isChecked: Boolean, product: String, onProduct: (String) -> Unit, onToggle: () -> Unit) {
+private fun ChartCard(chart: Tank, isChecked: Boolean, product: String, onProduct: (String) -> Unit, favourite: Boolean, onFavourite: () -> Unit, onToggle: () -> Unit) {
     val pal = LocalPal.current
     val stroke = animateColorAsState(if (isChecked) pal.primary else pal.line, tween(200), label = "rowStroke")
+    val pickedWord = stringResource(R.string.picked_suffix)
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(pal.surface)
             .drawBehind { drawRoundRect(stroke.value, cornerRadius = CornerRadius(20.dp.toPx()), style = Stroke(1.5.dp.toPx())) }
             .clickable { onToggle() }
-            .semantics(mergeDescendants = true) { contentDescription = "${chart.label}${if (isChecked) ", picked" else ""}" }
+            .semantics(mergeDescendants = true) { contentDescription = "${chart.label}${if (isChecked) pickedWord else ""}" }
             .padding(horizontal = 14.dp, vertical = 12.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -179,10 +187,11 @@ private fun ChartCard(chart: Tank, isChecked: Boolean, product: String, onProduc
                 Text(chart.label, color = pal.text, style = DipType.h2.copy(fontSize = 15.sp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (!chart.hasDeadwood) { NoDwBadge(); Spacer(Modifier.width(6.dp)) }
-                    Text("P1 ${chart.p1Cm} · P2 ${chart.p2Cm} · Max dip ${chart.maxDipCm} cm", color = pal.muted, fontSize = 12.sp)
+                    Text(stringResource(R.string.manage_p1p2, chart.p1Cm, chart.p2Cm, chart.maxDipCm), color = pal.muted, fontSize = 12.sp)
                 }
-                chart.source?.let { Text("Source: $it", color = pal.muted, fontSize = 11.sp, maxLines = 2) }
+                chart.source?.let { Text(stringResource(R.string.source_label, it), color = pal.muted, fontSize = 11.sp, maxLines = 2) }
             }
+            FavouriteStar(favourite, onFavourite)
         }
         AnimatedVisibility(isChecked, enter = fadeIn(tween(200)) + expandVertically(tween(240)), exit = fadeOut(tween(120)) + shrinkVertically(tween(200))) {
             Row(Modifier.fillMaxWidth().padding(start = 38.dp, top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -193,7 +202,7 @@ private fun ChartCard(chart: Tank, isChecked: Boolean, product: String, onProduc
                     textStyle = TextStyle(color = pal.text, fontSize = 15.sp, fontWeight = FontWeight.Medium),
                     cursorBrush = SolidColor(pal.primary),
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp).background(pal.surfaceHi, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 14.dp),
-                    decorationBox = { inner -> Box { if (product.isEmpty()) Text("Product name, e.g. Petrol", color = pal.muted, fontSize = 15.sp); inner() } },
+                    decorationBox = { inner -> Box { if (product.isEmpty()) Text(stringResource(R.string.product_hint), color = pal.muted, fontSize = 15.sp); inner() } },
                 )
             }
         }

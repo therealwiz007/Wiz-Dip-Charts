@@ -13,12 +13,14 @@ Android tank dip / calibration lookup app by Wiz Labs.
 - Fill level bar with % full and space left (capacity minus chart volume) for planning tanker unloads.
 - **Today's stock**: every tank dipped today, with per-product totals; copy or share the report as text.
 - Copy and share any single reading.
+- **Favourites, day-end sheet, widget, shortcuts, Hindi (2.2.0)**: star tanks to put them first; share a day-end stock sheet as an image; "Tank stock" home-screen widget; shortcuts New dip reading and Stock; English and Hindi.
 - Decimal dip interpolation between adjacent whole-centimetre chart rows.
 - Tank-specific P1, P2 and deadwood information shown with the selected tank.
 - Calibration data (21 charts) stored in `app/src/main/assets/charts.json`.
 - No account or analytics. Internet permission is used for Google Play updates. Ads-ready and ad-SDK-free: no ad SDK is linked and no ads are shown in this version (`AdsSetup.ENABLED=false`; ads may come later via Google AdMob).
 
 ## Changelog
+- **2.2.0 (12)**: faster start (charts load off the main thread, baseline profile), Dipsy and the gauge wave rest after 20 s idle, favourite tanks, day-end stock sheet shared as a PNG image, Tank stock widget, launcher shortcuts (New dip reading, Stock), Hindi, optional sounds and vibration (sounds off by default), Show Dipsy switch, More Wiz apps. Calibration maths unchanged.
 - **2.1.0 (11)**: can't find your tank's chart? Request a dip chart from Find my chart, Manage charts or About: pick a PDF or photo and your mail app opens addressed to Wiz Labs. New Send feedback row in About. No new permission; Calibration maths unchanged.
 - **2.0.0 (10)**: new Tank Steel & Signal Orange design, new text-free icon and splash, Dipsy mascot, first-run setup, stock history (7 days shown, 30 days kept, local only), big-number mode, Settings/About with theme and in-app privacy policy, 200% font support, landscape layout. Ad SDK and UMP removed (ads-ready, SDK-free). Edge-to-edge cleanup. Chart numbers unchanged (golden test).
 - 1.11 (9): edge-to-edge theme cleanup, fragment 1.8.6.
@@ -26,7 +28,7 @@ Android tank dip / calibration lookup app by Wiz Labs.
 ## App identity
 - Display name: Wiz Dip Charts
 - Application ID: `com.wizlabs.wizdipcharts`
-- Version: 2.1.0 (versionCode 11)
+- Version: 2.2.0 (versionCode 12)
 - Minimum Android: 7.0 (API 24)
 - Target Android: 16 (API 36)
 

@@ -1,5 +1,33 @@
 # Wiz Dip Charts STATUS
 
+## 2.2.0 (12) full release, 2026-12-12 (branch `feat/dip-charts-2.2.0` from main f27bb50)
+
+### Drift
+- Handoff said Glance or RemoteViews: Glance is not in the offline cache, so the widget is RemoteViews.
+- `lintDebug` cannot run offline (androidx.collection-jvm 1.4.0 not cached): lint NOT TESTED.
+- wiz-update copy was 1.0 (app); synced to master 1.2 (bottom update card, English only).
+- "Resume last tank" was already met by the stored `last_chart_id`; no new code beyond routing.
+
+### Decisions taken
+- Charts load on Dispatchers.IO (Calibration maths untouched) with a skeleton first; state survives rotation in a companion StateFlow.
+- Idle rule: Dipsy (12 fps) and the gauge idle wave go still 20 s after the last touch or event (`DipsyIdle`); any touch wakes them (throttled to 1/s).
+- Favourites: star on the main tank, Manage charts and Find chart; favourites first inside each match tier in Find chart.
+- Day-end sheet: Opening = last saved day; Receipts and Sales typed by the user; "Fill sales" is an editable suggestion; share = PNG drawn with android.graphics (no BitmapFactory), FileProvider from cacheDir/share, footer carries the calibration-certificate line and "Not affiliated with IOCL, BPCL, HPCL or any oil company" (company names appear in chart sources).
+- WizFeel: Sounds OFF by default, Vibration ON, Show Dipsy ON. Sound kit preset `dipcharts` (seed kept, not auditioned by ear); the "delete" slot was dropped (no delete action). `recipes.py` additions live outside the repo and are not committed.
+- Widget uses its own prefs file (`tankdip_widget`), written debounced from DipState; it never parses charts.
+- "New dip reading" shortcut opens the main screen and focuses the dip box.
+- Hindi is machine translated (marked). Units cm and L stay Latin; product names and suggestion chips stay English (ProductKind matches English); chooser titles and chart-request mail text stay English.
+- bn/ta/te/mr are NOT DONE: planned for 2.3.0.
+
+### Results
+- Tests: 109 pass, 0 fail (80 baseline + DipsyIdle 5, Favourites 4, DaySheet 7, FeelPolicy 7, WidgetData 6); GoldenCalibration byte-identical. Debug + release build PASS, unsigned release APK 1.52 MB (1,590,090 bytes); sounds 15 files, 75,919 bytes. R8 verified, no bitmap decode.
+- Emulator wiz35 API 35, release, debug-signed (version check 2.2.0 / 12 after every install): cold start median of 5, verify mode 625 ms (2.1.0) -> 593 ms; speed-profile 538 ms (2.1.0) -> 588 ms. Idle CPU over 10 s after 28 s: 5.2 % -> 0.0 % of one core. PSS about 27 -> 29 MB.
+- Permissions: unchanged (INTERNET, ACCESS_NETWORK_STATE). New manifest items: FileProvider (not exported), widget receiver (not exported), static shortcuts.
+- Shots: `store-assets/qa/2026-12-12/` (01-20, 0.5 scale). Contrast checked (see PRE_PUBLISH_CHECK S3).
+- NOT TESTED: lint (offline), jank %, 10 min memory growth, API 26 and API 36, RTL, tablet, TalkBack, real phone, launcher long-press menu (route intents tested), sounds by ear, font 1.3.
+- NOT DONE: bn/ta/te/mr languages (2.3.0); CI AAB, Play Console steps (Haiku).
+
+---
 ## 2.1.0 (11) chart request, 2026-12-06/07 (branch `feat/chart-request-2.1.0`)
 
 ### Drift

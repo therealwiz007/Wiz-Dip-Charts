@@ -50,9 +50,9 @@ class ChartRequestTest {
     }
 
     @Test fun emailIsSingleSource() {
-        assertEquals("blazewizofficial@gmail.com", REQUEST_EMAIL)
+        assertEquals("valvetecho77@gmail.com", REQUEST_EMAIL)
         val dir = File("src/main/java")
-        val hits = dir.walkTopDown().filter { it.extension == "kt" && it.readText().contains("blazewizofficial") }.map { it.name }.toList()
+        val hits = dir.walkTopDown().filter { it.extension == "kt" && it.readText().contains("valvetecho77") }.map { it.name }.toList()
         assertEquals(listOf("ChartRequest.kt"), hits)
     }
 }

@@ -37,7 +37,7 @@
 
 ### Decisions taken
 - Mail intents tried in order: ACTION_SEND+type+SENDTO selector, then ACTION_SENDTO mailto + EXTRA_STREAM, then plain ACTION_SEND. The handoff's first form returns -91 (not resolved) against Gmail on the emulator because the typed main intent's MIME is checked against Gmail's mailto filter.
-- No-mail fallback: copy address to clipboard and show the app's own toast "Email copied: blazewizofficial@gmail.com".
+- No-mail fallback: copy address to clipboard and show the app's own toast "Email copied: valvetecho77@gmail.com".
 - Sheet is hoisted to `DipApp` (one sheet for Find, Manage, About); `DipUi.busy` true while it is open so the update card waits.
 - Dipsy shows CURIOUS + SPIN_DROP for 1.6 s after the Find button tap, then settles.
 - S6: review gate set to now-and-then tier (2 results, 3 active days) in `UpdateSetup.kt`; success moment = a finished valid reading.

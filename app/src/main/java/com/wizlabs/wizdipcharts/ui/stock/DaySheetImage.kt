@@ -52,11 +52,11 @@ internal object DaySheetImage {
         val num = tp(38f, INK, bold); val foot = tp(26f, MUTED, semi); val brand = tp(32f, INK, bold)
         val colW = (W - 2 * M) / 4f
 
-        val perProduct = DaySheet.productTotals(rows).filter { (name, _) -> rows.count { it.product.equals(name, true) } >= 2 }
+        val perProduct = DaySheet.productTotals(rows)
         val footerText = ctx.getString(R.string.sheet_disclaimer) + "\n" + ctx.getString(R.string.sheet_not_affiliated)
         val footLayout = StaticLayout.Builder.obtain(footerText, 0, footerText.length, foot, (W - 2 * M).toInt()).setLineSpacing(4f, 1f).build()
 
-        val headerH = 190f; val rowH = 214f; val totalH = 178f
+        val headerH = 190f; val rowH = 226f; val totalH = 194f
         val extraTotals = perProduct.size + (if (rows.size > 1) 1 else 0)
         val h = (headerH + 40f + rows.size * rowH + 20f + extraTotals * totalH + 30f + footLayout.height + 150f).toInt()
 
@@ -74,7 +74,7 @@ internal object DaySheetImage {
             c.drawText(value, x, yy + 46f, if (emphasise) tp(42f, DEEP_ORANGE, bold) else num)
         }
         rows.forEach { r ->
-            p.color = SOFT; c.drawRoundRect(RectF(M - 12f, y, W - M + 12f, y + rowH - 24f), 22f, 22f, p)
+            p.color = SOFT; c.drawRoundRect(RectF(M - 12f, y, W - M + 12f, y + rowH - 12f), 22f, 22f, p)
             val name = r.product.ifEmpty { dash }
             c.drawText(TextUtils.ellipsize(name, prod, W - 2 * M - 24f, TextUtils.TruncateAt.END).toString(), M + 4f, y + 52f, prod)
             c.drawText(TextUtils.ellipsize(r.tankLabel, sub, W - 2 * M - 24f, TextUtils.TruncateAt.END).toString(), M + 4f, y + 90f, sub)
@@ -96,7 +96,7 @@ internal object DaySheetImage {
             numberCell(ctx.getString(R.string.col_closing), n.format(t.closing), M + 4f + 3 * colW, yy, emphasise = true)
             y += totalH
         }
-        perProduct.forEach { (name, t) -> totalRow(ctx.getString(R.string.sheet_total_of, name), t, rows.filter { it.product.equals(name, true) }.all { it.opening != null }) }
+        perProduct.forEach { (name, t) -> totalRow(ctx.getString(R.string.sheet_total_of, name), t, rows.filter { DaySheet.groupOf(it.product).equals(name, true) }.all { it.opening != null }) }
         if (rows.size > 1) totalRow(ctx.getString(R.string.sheet_total), DaySheet.totals(rows), rows.all { it.opening != null })
         y += 30f
 

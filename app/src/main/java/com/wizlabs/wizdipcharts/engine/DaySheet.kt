@@ -58,8 +58,21 @@ object DaySheet {
     fun totals(rows: List<SheetRow>): SheetTotals =
         SheetTotals(rows.sumOf { it.opening ?: 0.0 }, rows.sumOf { it.receipts ?: 0.0 }, rows.sumOf { it.sales ?: 0.0 }, rows.sumOf { it.closing })
 
-    /** Totals per product (case-insensitive), in first-seen order; tanks without a product name are left out. */
+    private val premiumWords = setOf("premium", "power", "xp", "xp95", "xp100", "speed")
+
+    /** Group label for a product name: Diesel (incl. "Diesel 2", HSD), Premium, Petrol; other names stay as typed. */
+    fun groupOf(product: String): String {
+        val words = product.lowercase(Locale.ROOT).split(Regex("[^a-z0-9]+")).filter { it.isNotEmpty() }
+        return when (ProductKind.of(product)) {
+            ProductKind.DIESEL -> "Diesel"
+            ProductKind.PETROL -> if (words.any { it in premiumWords }) "Premium" else "Petrol"
+            ProductKind.CUSTOM -> product.trim()
+        }
+    }
+
+    /** Totals per product group (first-seen order). Only groups with 2+ tanks get a subtotal: one tank would repeat its card. */
     fun productTotals(rows: List<SheetRow>): List<Pair<String, SheetTotals>> =
-        rows.filter { it.product.isNotEmpty() }.groupBy { it.product.lowercase(Locale.ROOT) }
-            .map { (_, list) -> list.first().product to totals(list) }
+        rows.filter { it.product.isNotEmpty() }.groupBy { groupOf(it.product).lowercase(Locale.ROOT) }
+            .filter { it.value.size >= 2 }
+            .map { (_, list) -> groupOf(list.first().product) to totals(list) }
 }

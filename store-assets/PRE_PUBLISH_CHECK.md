@@ -25,7 +25,7 @@ Every check in publish order. Rules live in `WIZAPPS_PLAN.md` (section in bracke
 
 ## Step 2. Build and signing (§4)
 - [x] Offline tests + release build green (counts); R8 + shrink; baseline profile updated; `reportFullyDrawn()`.
-  => PASS: 108 tests 0 fail (baseline 80 + 28 new), golden byte-identical; assembleRelease OK, R8 + shrink, unsigned APK 1.52 MB (1,590,090 bytes); baseline-prof updated (assets/dexopt/baseline.prof in APK); reportFullyDrawn() added. R8 verified, no bitmap decode. NOT TESTED: lintDebug (androidx.collection-jvm 1.4.0 not in the offline cache)
+  => PASS: 109 tests 0 fail (baseline 80 + 29 new), golden byte-identical; assembleRelease OK, R8 + shrink, unsigned APK 1.52 MB (1,590,090 bytes); baseline-prof updated (assets/dexopt/baseline.prof in APK); reportFullyDrawn() added. R8 verified, no bitmap decode. NOT TESTED: lintDebug (androidx.collection-jvm 1.4.0 not in the offline cache)
 - [x] No dependency outside the offline cache (or justified); no icons-extended, Lottie, Rive; AAB <10 MB or reason.
   => PASS: no new dependency; Glance not cached so the widget uses RemoteViews; no icons-extended, Lottie, Rive; APK 1.52 MB, AAB size N/A
 - [ ] CI AAB signed `CN=Wiz Labs` with the right key (Mock GPS its own); versionCode inside matches; never debug-signed.
@@ -131,7 +131,7 @@ Every check in publish order. Rules live in `WIZAPPS_PLAN.md` (section in bracke
 
 ## Step 11. Testing (§14)
 - [x] All tests green (frozen maths byte-identical); engines + Brain tested; matrix (phones, tablet if relevant, API 26 + 35, light/dark, font, RTL, pseudo-locales, reduce motion, edge-to-edge); widget/shortcuts/share card when built.
-  => PASS: 108/108, GoldenCalibrationTest unchanged; tests for favourites, sheet totals, idle-still, FeelPolicy, widget data. Matrix: API 35 emulator only. NOT TESTED: API 26, RTL, reduce motion on device, light/dark partly
+  => PASS: 109/109, GoldenCalibrationTest unchanged; tests for favourites, sheet totals, idle-still, FeelPolicy, widget data. Matrix: API 35 emulator only. NOT TESTED: API 26, RTL, reduce motion on device, light/dark partly
 - [x] Unhappy paths (airplane, each permission denied, empty, rotate mid-task, background/foreground, low storage); regression list filled; QA shots dated.
   => PASS: rotation keeps loaded charts (StateFlow in companion) and sheet edits. NOT TESTED: airplane mode, each permission denied (no runtime permissions), low storage
 - [x] Nothing fabricated; phone-only checks NOT TESTED without a phone on adb.

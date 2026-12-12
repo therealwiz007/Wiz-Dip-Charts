@@ -7,7 +7,7 @@
 - **App:** com.wizlabs.wizdipcharts, 2.2.0 (12), minSdk 24, target/compile 36, AGP 8.9.1, Kotlin 2.1.10.
 - **Signing:** CI secrets only (KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD); nothing signed with a release key locally (emulator runs used a debug re-sign).
 - **Build:** `gradle --offline --no-daemon :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease` PASS; unsigned release APK 1.52 MB (1,590,090 bytes), sounds 75,919 bytes (<=120 KB). `lintDebug`: NOT TESTED (offline cache lacks androidx.collection-jvm 1.4.0).
-- **Tests:** 108 pass, 0 fail (80 baseline + DipsyIdle 5, Favourites 4, DaySheet 6, FeelPolicy 7, WidgetData 6); GoldenCalibration unchanged.
+- **Tests:** 109 pass, 0 fail (80 baseline + DipsyIdle 5, Favourites 4, DaySheet 7, FeelPolicy 7, WidgetData 6); GoldenCalibration unchanged.
 - **Performance (emulator wiz35 API 35, release, 5 runs median):** cold start verify-mode 625 ms (2.1.0) -> 593 ms; speed-profile 538 -> 588 ms; idle CPU 5.2 % -> 0.0 % of one core; PSS ~27 -> 29 MB. All under targets (<1000 ms, <=3 %).
 - **Emulator checklist (version check 2.2.0 / 12 after every install; shots in `store-assets/qa/2026-12-12/`):** PASS main with favourites (01, 02), stock (03), day-end sheet (04, 05), share sheet (06), sheet image (07), Settings (08, 09), More Wiz apps (10), widget (11), shortcut routes (12, 13), Hindi main + stock (14, 15), font 2.0 (16), update card (17), Dipsy OFF (18), Dipsy reaction (19), pseudo-locale (20). NOT TESTED: launcher long-press menu itself, jank, 10 min memory, API 26/36, RTL, tablet, TalkBack, real phone, font 1.3, sounds by ear.
 - **Acceptance:** handoff section 8 targets met; every NOT TESTED line carries its reason in `store-assets/PRE_PUBLISH_CHECK.md`.

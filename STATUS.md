@@ -20,7 +20,7 @@
 - bn/ta/te/mr are NOT DONE: planned for 2.3.0.
 
 ### Results
-- Tests: 108 pass, 0 fail (80 baseline + DipsyIdle 5, Favourites 4, DaySheet 6, FeelPolicy 7, WidgetData 6); GoldenCalibration byte-identical. Debug + release build PASS, unsigned release APK 1.52 MB (1,590,090 bytes); sounds 15 files, 75,919 bytes. R8 verified, no bitmap decode.
+- Tests: 109 pass, 0 fail (80 baseline + DipsyIdle 5, Favourites 4, DaySheet 7, FeelPolicy 7, WidgetData 6); GoldenCalibration byte-identical. Debug + release build PASS, unsigned release APK 1.52 MB (1,590,090 bytes); sounds 15 files, 75,919 bytes. R8 verified, no bitmap decode.
 - Emulator wiz35 API 35, release, debug-signed (version check 2.2.0 / 12 after every install): cold start median of 5, verify mode 625 ms (2.1.0) -> 593 ms; speed-profile 538 ms (2.1.0) -> 588 ms. Idle CPU over 10 s after 28 s: 5.2 % -> 0.0 % of one core. PSS about 27 -> 29 MB.
 - Permissions: unchanged (INTERNET, ACCESS_NETWORK_STATE). New manifest items: FileProvider (not exported), widget receiver (not exported), static shortcuts.
 - Shots: `store-assets/qa/2026-12-12/` (01-20, 0.5 scale). Contrast checked (see PRE_PUBLISH_CHECK S3).

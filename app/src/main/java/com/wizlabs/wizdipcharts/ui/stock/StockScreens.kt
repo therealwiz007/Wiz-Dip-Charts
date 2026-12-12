@@ -126,7 +126,7 @@ private fun CopyShareRow(onCopy: () -> Unit, onShare: () -> Unit) {
 
 /** Today's stock (handoff 12.3). Saving to history happens automatically in the app shell. */
 @Composable
-internal fun StockScreen(entries: List<StockEntry>, drop: Color, onBack: () -> Unit, onHistory: () -> Unit, onCopy: (String) -> Unit, onShare: (String, String) -> Unit) {
+internal fun StockScreen(entries: List<StockEntry>, drop: Color, onBack: () -> Unit, onHistory: () -> Unit, onSheet: () -> Unit, onCopy: (String) -> Unit, onShare: (String, String) -> Unit) {
     val pal = LocalPal.current
     WizBackHandler("stock", onBack = onBack)
     val text = remember(entries) { StockFormat.report(entries, System.currentTimeMillis()) }
@@ -153,7 +153,10 @@ internal fun StockScreen(entries: List<StockEntry>, drop: Color, onBack: () -> U
                 }
             } else {
                 LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
-                    item { StockTable(entries, Modifier.enterStagger(0)); CopyShareRow({ onCopy(text) }, { onShare("Share stock", text) }) }
+                    item {
+                        StockTable(entries, Modifier.enterStagger(0)); CopyShareRow({ onCopy(text) }, { onShare("Share stock", text) })
+                        ActionButton(androidx.compose.ui.res.stringResource(com.wizlabs.wizdipcharts.R.string.sheet_button), Icons.Default.Share, true, primary = false, Modifier.fillMaxWidth().padding(top = 8.dp), onSheet)
+                    }
                     item {
                         Text("Saved on this phone automatically. Older days are under History.", color = pal.muted, fontSize = 12.sp, modifier = Modifier.padding(top = 14.dp, start = 4.dp))
                     }

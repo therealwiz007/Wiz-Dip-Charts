@@ -2,5 +2,21 @@
     <string name="app_name">Wiz Dip Charts</string>
     <string name="fav_add">Add to favourites</string>
     <string name="fav_remove">Remove from favourites</string>
+    <string name="sheet_button">Day-end sheet</string>
+    <string name="sheet_title">Day-end stock sheet</string>
+    <string name="sheet_hint">Closing is today\'s dips. Opening is the last saved day. Type receipts and sales; the app cannot know them.</string>
+    <string name="sheet_tank">Tank</string>
+    <string name="col_opening">Opening</string>
+    <string name="col_receipts">Receipts</string>
+    <string name="col_sales">Sales</string>
+    <string name="col_closing">Closing</string>
+    <string name="sheet_total">Total</string>
+    <string name="sheet_total_of">Total %1$s</string>
+    <string name="sheet_totals_line">Receipts %1$s · Sales %2$s · Closing %3$s L</string>
+    <string name="sheet_fill_sales">Fill sales</string>
+    <string name="sheet_share">Share image</string>
+    <string name="sheet_made">Made with Wiz Dip Charts</string>
+    <string name="sheet_disclaimer">Volumes are read from the tank charts as printed. Check them against your tank\'s calibration certificate.</string>
+    <string name="sheet_not_affiliated">Not affiliated with IOCL, BPCL, HPCL or any oil company.</string>
     <string name="app_short_description">Offline tank dip and calibration chart calculator</string>
 </resources>

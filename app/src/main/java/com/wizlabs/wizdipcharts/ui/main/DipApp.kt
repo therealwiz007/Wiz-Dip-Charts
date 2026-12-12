@@ -94,6 +94,7 @@ import com.wizlabs.wizdipcharts.ui.motion.pressClick
 import com.wizlabs.wizdipcharts.ui.onboarding.FirstRunScreen
 import com.wizlabs.wizdipcharts.ui.settings.AboutScreen
 import com.wizlabs.wizdipcharts.ui.settings.PrivacyScreen
+import com.wizlabs.wizdipcharts.ui.stock.DaySheetScreen
 import com.wizlabs.wizdipcharts.ui.stock.HistoryScreen
 import com.wizlabs.wizdipcharts.ui.stock.StockScreen
 import com.wizlabs.wizdipcharts.ui.theme.DipTheme
@@ -106,12 +107,12 @@ import kotlinx.coroutines.withContext
 
 private const val APP_ID = "com.wizlabs.wizdipcharts"
 private const val SHARE_LINK = "https://play.google.com/store/apps/details?id=$APP_ID"
-private const val SHARE_APP_LINK = "$SHARE_LINK&referrer=utm_source%3Dshare%26utm_medium%3Dinapp"
+private const val SHARE_APP_LINK = "$SHARE_LINK&referrer=utm_source%3Dshare%26utm_medium%3Ddipcharts"
 private const val SHARE_APP_TEXT =
     "Wiz Dip Charts: tank dip chart on your phone. Dip (cm) to litres for 10-70 KL tanks. टैंक डिप चार्ट ऐप। $SHARE_APP_LINK"
 
 /** Screens, as saved strings so the stack survives rotation. */
-private object S { const val MAIN = "main"; const val STOCK = "stock"; const val HISTORY = "history"; const val MANAGE = "manage"
+private object S { const val MAIN = "main"; const val STOCK = "stock"; const val HISTORY = "history"; const val SHEET = "sheet"; const val MANAGE = "manage"
     const val FIND = "find"; const val ABOUT = "about"; const val PRIVACY = "privacy"; const val FIRST = "first" }
 
 /** Caps system font scale at 2.0 (the app is usable at 200 %; big numbers shrink to fit). */
@@ -262,7 +263,10 @@ private fun DipApp(state: DipState, history: StockHistory, startScreen: String?)
                         keyboardOpen = inputFocused, actions = actions,
                     )
                 }
-                S.STOCK -> StockScreen(stock, drop, ::pop, { push(S.HISTORY) }, ::copy, ::shareText)
+                S.STOCK -> StockScreen(stock, drop, ::pop, { push(S.HISTORY) }, { push(S.SHEET) }, ::copy, ::shareText)
+                S.SHEET -> DaySheetScreen(stock, remember(top) { history.recent(StockHistory.KEEP_DAYS) }, todayKey, drop, ::pop) {
+                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove); DipUi.reviewAfterShare = true
+                }
                 S.HISTORY -> HistoryScreen(history, remember(top, stock) { history.recent() }, drop, ::pop, ::copy, ::shareText)
                 S.MANAGE -> ManageChartsScreen(
                     tanks, state.selectedIds.toList(), state.productNames, state.favouriteIds.toList(), { t -> haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove); state.toggleFavourite(t) }, onDismiss = ::pop,

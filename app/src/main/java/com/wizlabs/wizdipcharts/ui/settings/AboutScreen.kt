@@ -70,7 +70,7 @@ internal fun AboutScreen(state: DipState, onBack: () -> Unit, onPrivacy: () -> U
     val pal = LocalPal.current
     WizBackHandler("about", onBack = onBack)
     Column(Modifier.fillMaxSize().backPeek("about").background(pal.bg).safeDrawingPadding()) {
-        ScreenTop("Settings and About", null, onBack)
+        ScreenTop(stringResource(R.string.menu_about), null, onBack)
         Column(
             Modifier.widthIn(max = 600.dp).align(Alignment.CenterHorizontally).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -78,8 +78,8 @@ internal fun AboutScreen(state: DipState, onBack: () -> Unit, onPrivacy: () -> U
             Column(Modifier.fillMaxWidth().background(pal.surface, RoundedCornerShape(22.dp)).border(1.dp, pal.line, RoundedCornerShape(22.dp))) {
                 Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("Big numbers", color = pal.text, style = DipType.h2)
-                        Text("Dip box and result 1.5× larger, for outdoor light", color = pal.muted, fontSize = 13.sp)
+                        Text(stringResource(R.string.menu_big), color = pal.text, style = DipType.h2)
+                        Text(stringResource(R.string.about_big_sub), color = pal.muted, fontSize = 13.sp)
                     }
                     Switch(
                         state.bigNumbers, { state.applyBigNumbers(it) },
@@ -100,21 +100,21 @@ internal fun AboutScreen(state: DipState, onBack: () -> Unit, onPrivacy: () -> U
                 }
                 HLine(inset = 16.dp)
                 Column(Modifier.fillMaxWidth().padding(16.dp)) {
-                    Text("Theme", color = pal.text, style = DipType.h2)
+                    Text(stringResource(R.string.about_theme), color = pal.text, style = DipType.h2)
                     Spacer(Modifier.height(10.dp))
-                    SegmentedControl(listOf("System", "Light", "Dark"), state.themeMode) { state.setTheme(it) }
+                    SegmentedControl(listOf(stringResource(R.string.theme_system), stringResource(R.string.theme_light), stringResource(R.string.theme_dark)), state.themeMode) { state.setTheme(it) }
                 }
             }
             Column(Modifier.fillMaxWidth().background(pal.surface, RoundedCornerShape(22.dp)).border(1.dp, pal.line, RoundedCornerShape(22.dp))) {
-                LinkRow(Icons.Default.Lock, "Privacy policy", onPrivacy)
+                LinkRow(Icons.Default.Lock, stringResource(R.string.privacy_policy), onPrivacy)
                 HLine(inset = 16.dp)
-                LinkRow(Icons.Default.Star, "Rate this app", onRate)
+                LinkRow(Icons.Default.Star, stringResource(R.string.rate_this_app), onRate)
                 HLine(inset = 16.dp)
-                LinkRow(Icons.Default.Email, "Send feedback", onFeedback)
+                LinkRow(Icons.Default.Email, stringResource(R.string.send_feedback), onFeedback)
                 HLine(inset = 16.dp)
-                LinkRow(Icons.Default.Search, "Request a dip chart", onRequestChart)
+                LinkRow(Icons.Default.Search, stringResource(R.string.request_chart), onRequestChart)
                 HLine(inset = 16.dp)
-                LinkRow(Icons.Default.Share, "Share this app", onShareApp)
+                LinkRow(Icons.Default.Share, stringResource(R.string.share_this_app), onShareApp)
             }
             Column(Modifier.fillMaxWidth().background(pal.surface, RoundedCornerShape(22.dp)).border(1.dp, pal.line, RoundedCornerShape(22.dp))) {
                 LinkRow(Icons.Default.PlayArrow, stringResource(R.string.also_by_fuel)) { WizFamily.open(ctx, "com.wizlabs.fueldensity") }
@@ -127,8 +127,8 @@ internal fun AboutScreen(state: DipState, onBack: () -> Unit, onPrivacy: () -> U
                 AppMark(56.dp)
                 Spacer(Modifier.height(10.dp))
                 Wordmark(size = 22.sp)
-                Text("Version ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", color = pal.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
-                Text("Charts are shown as printed in the sources listed on each chart. Always check against your station's calibration chart.", color = pal.muted, fontSize = 12.sp, lineHeight = 17.sp, modifier = Modifier.padding(top = 10.dp))
+                Text(stringResource(R.string.about_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE), color = pal.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
+                Text(stringResource(R.string.about_disclaimer) + " " + stringResource(R.string.sheet_not_affiliated), color = pal.muted, fontSize = 12.sp, lineHeight = 17.sp, modifier = Modifier.padding(top = 10.dp))
             }
         }
     }
@@ -169,7 +169,7 @@ internal fun PrivacyScreen(onBack: () -> Unit) {
     val pal = LocalPal.current
     WizBackHandler("privacy", onBack = onBack)
     Column(Modifier.fillMaxSize().backPeek("privacy").background(pal.bg).safeDrawingPadding()) {
-        ScreenTop("Privacy policy", null, onBack)
+        ScreenTop(stringResource(R.string.privacy_policy), null, onBack)
         Box(Modifier.fillMaxSize().padding(horizontal = 8.dp)) {
             AndroidView(
                 modifier = Modifier.fillMaxSize(),

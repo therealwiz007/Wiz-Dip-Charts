@@ -1,6 +1,8 @@
 package com.wizlabs.wizdipcharts.ui.main
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.ui.res.stringResource
+import com.wizlabs.wizdipcharts.R
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -113,7 +115,8 @@ internal fun TankChip(t: Tank, product: String, selected: Boolean, hasDip: Boole
     val bg = animateColorAsState(if (selected) pal.surfaceHi else pal.surface, tween(200), label = "chipBg")
     val stroke = animateColorAsState(if (selected) pal.primary else pal.line, tween(200), label = "chipStroke")
     val kindColor = pal.product(product)
-    val desc = "${t.kl} KL ${product.ifEmpty { "tank" }}${if (selected) ", selected" else ""}"
+    val tankWord = stringResource(R.string.chip_tank); val selWord = stringResource(R.string.chip_selected)
+    val desc = "${t.kl} KL ${product.ifEmpty { tankWord }}${if (selected) selWord else ""}"
     Row(
         Modifier.heightIn(min = 52.dp).clip(ChipShape)
             .drawBehind {
@@ -209,7 +212,7 @@ internal fun DipInput(
             )
             AnimatedVisibility(value.isNotEmpty(), enter = scaleIn(spring(dampingRatio = 0.5f)) + fadeIn(), exit = scaleOut() + fadeOut()) {
                 IconButton(onClick = { onChange("") }, modifier = Modifier.size(48.dp)) {
-                    Icon(Icons.Default.Close, "Clear", tint = pal.muted, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Default.Close, stringResource(R.string.nav_clear), tint = pal.muted, modifier = Modifier.size(20.dp))
                 }
             }
             Spacer(Modifier.width(4.dp))
@@ -264,7 +267,7 @@ internal fun CopyButton(enabled: Boolean, modifier: Modifier, onCopy: () -> Unit
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (done) Icon(Icons.Default.Check, null, tint = pal.text, modifier = Modifier.size(18.dp)) else CopyGlyph(pal.text)
                 Spacer(Modifier.width(7.dp))
-                Text(if (done) "Copied" else "Copy", color = pal.text, style = DipType.h2.copy(fontSize = 16.sp))
+                Text(if (done) stringResource(R.string.btn_copied) else stringResource(R.string.btn_copy), color = pal.text, style = DipType.h2.copy(fontSize = 16.sp))
             }
         }
     }
@@ -355,3 +358,8 @@ internal fun FavouriteStar(on: Boolean, onToggle: () -> Unit, modifier: Modifier
         if (!on) Box(Modifier.size(11.dp).background(pal.bg, CircleShape))
     }
 }
+
+/** "3 tanks" style counts through Android plurals (Hindi has its own forms). */
+@Composable
+internal fun tanksText(@androidx.annotation.PluralsRes id: Int, n: Int): String =
+    androidx.compose.ui.platform.LocalContext.current.resources.getQuantityString(id, n, n)

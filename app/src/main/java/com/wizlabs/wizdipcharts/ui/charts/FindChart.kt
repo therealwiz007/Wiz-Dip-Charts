@@ -1,6 +1,9 @@
 package com.wizlabs.wizdipcharts.ui.charts
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.ui.res.stringResource
+import com.wizlabs.wizdipcharts.R
+import com.wizlabs.wizdipcharts.ui.mascot.text
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -91,7 +94,7 @@ private val litreFmt = DecimalFormat("#,##0.0")
 internal fun NoDwBadge() {
     val pal = LocalPal.current
     Text(
-        "No DW", color = pal.muted, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.4.sp,
+        stringResource(R.string.no_dw), color = pal.muted, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.4.sp,
         modifier = Modifier.clip(CircleShape).background(pal.surfaceHi).padding(horizontal = 8.dp, vertical = 2.dp),
     )
 }
@@ -129,7 +132,7 @@ internal fun FindChartScreen(
     val noMatch = ready && (results.isEmpty() || results.first().error > CLOSE_L)
 
     Column(Modifier.fillMaxSize().backPeek("find").background(pal.bg).safeDrawingPadding()) {
-        ScreenTop("Find my chart", "Match your printed chart in seconds", onDismiss)
+        ScreenTop(stringResource(R.string.find_title), stringResource(R.string.find_sub), onDismiss)
         LazyColumn(
             Modifier.widthIn(max = 600.dp).align(Alignment.CenterHorizontally),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -141,9 +144,9 @@ internal fun FindChartScreen(
                     Dipsy(mood.expression, drop, mood.action, 64.dp, playKey = if (curious) 2 else if (noMatch) 1 else 0)
                     Spacer(Modifier.width(12.dp))
                     Column {
-                        Text(mood.line, color = pal.text, style = DipType.h2.copy(fontSize = 16.sp))
+                        Text(mood.text(), color = pal.text, style = DipType.h2.copy(fontSize = 16.sp))
                         Text(
-                            "Pick your tank size, then type the litres printed on your chart at dip 50 cm and dip 100 cm. We compare them with every built-in chart.",
+                            stringResource(R.string.find_intro),
                             color = pal.muted, fontSize = 13.sp, lineHeight = 18.sp,
                         )
                     }
@@ -151,7 +154,7 @@ internal fun FindChartScreen(
             }
             item(key = "kl") {
                 Column(Modifier.enterStagger(1)) {
-                    Text("TANK SIZE (KL)", color = pal.muted, style = DipType.label.copy(letterSpacing = 0.8.sp), modifier = Modifier.padding(start = 4.dp, bottom = 8.dp))
+                    Text(stringResource(R.string.find_tank_size), color = pal.muted, style = DipType.label.copy(letterSpacing = 0.8.sp), modifier = Modifier.padding(start = 4.dp, bottom = 8.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         capacities.forEach { c ->
                             val on = c == kl
@@ -169,18 +172,19 @@ internal fun FindChartScreen(
             }
             item(key = "inputs") {
                 Row(Modifier.enterStagger(2), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    ReadingField("At dip 50 cm", at50, Modifier.weight(1f)) { at50 = it }
-                    ReadingField("At dip 100 cm", at100, Modifier.weight(1f)) { at100 = it }
+                    ReadingField(stringResource(R.string.find_at50), at50, Modifier.weight(1f)) { at50 = it }
+                    ReadingField(stringResource(R.string.find_at100), at100, Modifier.weight(1f)) { at100 = it }
                 }
             }
             item(key = "status") {
+                val sendDesc = stringResource(R.string.find_send_desc)
                 val status = when {
-                    kl == null -> "Pick your tank size to start."
-                    !ready -> "Enter both readings from your chart."
-                    results.isEmpty() -> "No $kl KL charts are in the library yet."
-                    results.first().error <= EXACT_L -> "Found it. Add the matching chart to My charts."
-                    results.first().error <= CLOSE_L -> "Close match. Check the readings, then pick the closest chart."
-                    else -> "No chart matches these readings. Check the numbers, or the chart may not be in the app yet."
+                    kl == null -> stringResource(R.string.find_st_pick)
+                    !ready -> stringResource(R.string.find_st_enter)
+                    results.isEmpty() -> stringResource(R.string.find_st_none_kl, kl!!)
+                    results.first().error <= EXACT_L -> stringResource(R.string.find_st_exact)
+                    results.first().error <= CLOSE_L -> stringResource(R.string.find_st_close)
+                    else -> stringResource(R.string.find_st_nomatch)
                 }
                 Column {
                     AnimatedContent(status, transitionSpec = { (fadeIn(tween(200)) + slideInVertically { it / 3 }) togetherWith fadeOut(tween(120)) }, label = "findStatus") { st ->
@@ -191,9 +195,9 @@ internal fun FindChartScreen(
                         Box(
                             Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(RoundedCornerShape(16.dp)).background(pal.surfaceHi)
                                 .pressClick { curiousKey++; onRequest(kl, parseLitres(at50), parseLitres(at100)) }
-                                .semantics { role = Role.Button; contentDescription = "Send us your chart. Email a PDF of your tank's calibration chart to Wiz Labs" },
+                                .semantics { role = Role.Button; contentDescription = sendDesc },
                             contentAlignment = Alignment.Center,
-                        ) { Text("Send us your chart", color = pal.primaryInk, style = DipType.h2.copy(fontSize = 16.sp)) }
+                        ) { Text(stringResource(R.string.find_send_us), color = pal.primaryInk, style = DipType.h2.copy(fontSize = 16.sp)) }
                     }
                 }
             }
@@ -240,9 +244,9 @@ private fun MatchCard(index: Int, m: Calibration.ChartMatch, readings: List<Doub
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             val (tag, tagBg, tagFg) = when {
-                exact -> Triple("Exact match", pal.primary, pal.onPrimary)
-                close -> Triple("Close", pal.surfaceHi, pal.text)
-                else -> Triple("Different chart", pal.surfaceHi, pal.muted)
+                exact -> Triple(stringResource(R.string.tag_exact), pal.primary, pal.onPrimary)
+                close -> Triple(stringResource(R.string.tag_close), pal.surfaceHi, pal.text)
+                else -> Triple(stringResource(R.string.tag_different), pal.surfaceHi, pal.muted)
             }
             Text(tag, color = tagFg, fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clip(CircleShape).background(tagBg).padding(horizontal = 10.dp, vertical = 3.dp))
             Spacer(Modifier.width(8.dp))
@@ -258,10 +262,10 @@ private fun MatchCard(index: Int, m: Calibration.ChartMatch, readings: List<Doub
             FIND_DIPS.forEachIndexed { i, dip ->
                 val delta = m.volumes[i] - readings[i]
                 Column(Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).background(pal.surfaceHi).padding(horizontal = 12.dp, vertical = 8.dp)) {
-                    Text("Dip $dip cm", color = pal.muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.dip_at, dip), color = pal.muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     Text("${litreFmt.format(m.volumes[i])} L", color = pal.text, style = DipType.mono)
                     Text(
-                        if (abs(delta) < 0.05) "same as yours" else "${if (delta > 0) "+" else "−"}${litreFmt.format(abs(delta))} L vs yours",
+                        if (abs(delta) < 0.05) stringResource(R.string.same_as_yours) else stringResource(R.string.vs_yours, "${if (delta > 0) "+" else "−"}${litreFmt.format(abs(delta))}"),
                         color = pal.muted, fontSize = 11.sp,
                     )
                 }
@@ -278,7 +282,7 @@ private fun MatchCard(index: Int, m: Calibration.ChartMatch, readings: List<Doub
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (done) { Icon(Icons.Default.Check, null, tint = pal.text, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)) }
                     Text(
-                        if (done) "In My charts" else "Use this chart",
+                        if (done) stringResource(R.string.in_my_charts) else stringResource(R.string.use_this_chart),
                         color = if (done) pal.text else if (close) pal.onPrimary else pal.text, style = DipType.h2.copy(fontSize = 16.sp),
                     )
                 }

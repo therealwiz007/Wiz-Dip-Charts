@@ -1,6 +1,9 @@
 package com.wizlabs.wizdipcharts.ui.main
 
 import android.app.Activity
+import androidx.compose.ui.res.stringResource
+import com.wizlabs.wizdipcharts.R
+import com.wizlabs.wizdipcharts.ui.mascot.text
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -233,7 +236,7 @@ private fun DipApp(state: DipState, history: StockHistory, startScreen: String?)
     fun copy(text: String) {
         clipboard.setText(AnnotatedString(text))
         feel.play(Slot.POP)
-        toast = DipsyBrain.react(DipsyEvent.Copied).line; toastKey++
+        toast = context.getString(R.string.line_copied); toastKey++
         (context as? Activity)?.let(::askForReview)
     }
     LaunchedEffect(toastKey) { if (toast != null) { delay(1500); toast = null } }
@@ -241,7 +244,7 @@ private fun DipApp(state: DipState, history: StockHistory, startScreen: String?)
     val actions = remember(state) {
         MainActions(
             onOpenStock = { push(S.STOCK) }, onOpenManage = { push(S.MANAGE) }, onOpenFind = { push(S.FIND) }, onOpenAbout = { push(S.ABOUT) },
-            onOpenHistory = { push(S.HISTORY) }, onShareApp = { shareIntent(context, "Share app", SHARE_APP_TEXT) }, onRate = { rateApp(context) },
+            onOpenHistory = { push(S.HISTORY) }, onShareApp = { shareIntent(context, context.getString(R.string.menu_share_app), SHARE_APP_TEXT) }, onRate = { rateApp(context) },
             onRename = { t -> renameId = t.id; renameValue = state.productOf(t) },
             onCopy = ::copy, onShare = ::shareText,
             onHaptic = { feel.tick() },
@@ -295,7 +298,7 @@ private fun DipApp(state: DipState, history: StockHistory, startScreen: String?)
                 S.ABOUT -> AboutScreen(state, ::pop, { push(S.PRIVACY) }, { rateApp(context) },
                     { startMailOrCopy(context, feedbackIntents(context)) { toast = it; toastKey++ } },
                     { requestSeed = ChartRequestSeed(null, null, null) },
-                    { shareIntent(context, "Share app", SHARE_APP_TEXT) }, { push(S.MORE) })
+                    { shareIntent(context, context.getString(R.string.menu_share_app), SHARE_APP_TEXT) }, { push(S.MORE) })
                 S.MORE -> MoreWizAppsScreen(::pop)
                 S.PRIVACY -> PrivacyScreen(::pop)
                 "emotions" -> EmotionSheet(drop)  // reachable only from the debug seed (`--es screen emotions`)
@@ -321,7 +324,7 @@ private fun DipApp(state: DipState, history: StockHistory, startScreen: String?)
                 ) {
                     Dipsy(mood.expression, drop, mood.action, 40.dp, playKey = toastKey)
                     Spacer(Modifier.width(8.dp))
-                    Text(toast ?: mood.line, color = if (pal.dark) pal.text else pal.bg, style = DipType.h2.copy(fontSize = 16.sp))
+                    Text(toast ?: mood.text(), color = if (pal.dark) pal.text else pal.bg, style = DipType.h2.copy(fontSize = 16.sp))
                 }
             }
         }
@@ -336,16 +339,16 @@ private fun DipApp(state: DipState, history: StockHistory, startScreen: String?)
         AlertDialog(
             onDismissRequest = { renameId = null },
             containerColor = pal.surface, tonalElevation = 0.dp, shape = RoundedCornerShape(26.dp),
-            title = { Text(if (state.productNames[id].isNullOrBlank()) "Name the product" else "Edit product name", color = pal.text, style = DipType.h2.copy(fontSize = 19.sp)) },
+            title = { Text(if (state.productNames[id].isNullOrBlank()) stringResource(R.string.name_product) else stringResource(R.string.edit_product_name), color = pal.text, style = DipType.h2.copy(fontSize = 19.sp)) },
             text = {
                 Column {
-                    Text(chart?.label ?: "Selected tank", color = pal.muted, fontSize = 13.sp)
+                    Text(chart?.label ?: stringResource(R.string.selected_tank), color = pal.muted, fontSize = 13.sp)
                     Spacer(Modifier.height(10.dp))
                     BasicTextField(
                         value = renameValue, onValueChange = { renameValue = it.take(32) }, singleLine = true,
                         textStyle = TextStyle(color = pal.text, fontSize = 17.sp), cursorBrush = SolidColor(pal.primary),
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).background(pal.surfaceHi, RoundedCornerShape(14.dp)).padding(14.dp),
-                        decorationBox = { inner -> Box { if (renameValue.isEmpty()) Text("e.g. Petrol, Diesel", color = pal.muted, fontSize = 17.sp); inner() } },
+                        decorationBox = { inner -> Box { if (renameValue.isEmpty()) Text(stringResource(R.string.rename_hint), color = pal.muted, fontSize = 17.sp); inner() } },
                     )
                     Spacer(Modifier.height(10.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -368,9 +371,9 @@ private fun DipApp(state: DipState, history: StockHistory, startScreen: String?)
                     state.setProduct(id, renameValue)
                     feel.tick()
                     renameId = null
-                }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Save", color = pal.primaryInk, style = DipType.h2) }
+                }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.save), color = pal.primaryInk, style = DipType.h2) }
             },
-            dismissButton = { TextButton(onClick = { renameId = null }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Later", color = pal.muted) } },
+            dismissButton = { TextButton(onClick = { renameId = null }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.later), color = pal.muted) } },
         )
     }
 }

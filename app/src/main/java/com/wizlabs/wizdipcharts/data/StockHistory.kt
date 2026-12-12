@@ -22,6 +22,9 @@ data class StockEntry(
 
 data class DayReport(val day: String, val savedAt: Long, val entries: List<StockEntry>)
 
+/** Words in the share text. English by default; the UI passes the user's language. */
+class ReportLabels(val title: String = "Tank stock", val total: (String) -> String = { "Total $it" })
+
 /** Report text. The layout is the same as release 1.x: people paste it into WhatsApp groups and registers. */
 object StockFormat {
     fun totals(stock: List<StockEntry>): List<Pair<String, Double>> {
@@ -31,12 +34,12 @@ object StockFormat {
             .map { (_, list) -> list.first().product to list.sumOf { it.volume } }
     }
 
-    fun report(stock: List<StockEntry>, at: Long, locale: Locale = Locale.getDefault(), tz: TimeZone = TimeZone.getDefault()): String {
+    fun report(stock: List<StockEntry>, at: Long, locale: Locale = Locale.getDefault(), tz: TimeZone = TimeZone.getDefault(), labels: ReportLabels = ReportLabels()): String {
         val vol = DecimalFormat("#,##0.0", DecimalFormatSymbols(locale))
         val dip = DecimalFormat("0.0", DecimalFormatSymbols(locale))
         val date = SimpleDateFormat("d MMM yyyy, h:mm a", locale).apply { timeZone = tz }
         return buildString {
-            append("Tank stock · ").append(date.format(Date(at))).append('\n')
+            append(labels.title).append(" · ").append(date.format(Date(at))).append('\n')
             stock.forEach { e ->
                 val name = if (e.product.isNotEmpty()) "${e.product} (${e.tankLabel})" else e.tankLabel
                 append(name).append(": ").append(dip.format(e.dip)).append(" cm = ").append(vol.format(e.volume)).append(" L\n")
@@ -44,7 +47,7 @@ object StockFormat {
             val totals = totals(stock)
             if (totals.isNotEmpty()) {
                 append('\n')
-                totals.forEach { (p, l) -> append("Total ").append(p).append(": ").append(vol.format(l)).append(" L\n") }
+                totals.forEach { (p, l) -> append(labels.total(p)).append(": ").append(vol.format(l)).append(" L\n") }
             }
             append("\nWiz Dip Charts")
         }

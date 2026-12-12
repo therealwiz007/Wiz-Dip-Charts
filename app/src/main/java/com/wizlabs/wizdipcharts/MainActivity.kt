@@ -2,6 +2,10 @@ package com.wizlabs.wizdipcharts
 
 import android.os.Bundle
 import android.view.MotionEvent
+import androidx.compose.runtime.CompositionLocalProvider
+import com.wizlabs.wizdipcharts.ui.motion.LocalWizFeel
+import com.wizlabs.wizdipcharts.ui.motion.WizFeel
+import com.wizlabs.wizdipcharts.ui.motion.WizSettings
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import com.wizlabs.wizdipcharts.ui.main.DipSkeleton
@@ -27,11 +31,13 @@ class MainActivity : ComponentActivity() {
     private companion object { val loaded = MutableStateFlow<Loaded?>(null) }
 
     private var update: WizUpdate? = null
+    private var feel: WizFeel? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Edge to edge before any content; DipRoot re-applies it with the app theme's bar icon colours.
         enableEdgeToEdge()
+        feel = WizFeel(this) { window.decorView }
         AdsSetup.debug = BuildConfig.DEBUG
         WizAds.install(this, AdsSetup.config())
         val history = StockHistory(File(filesDir, "stock"))
@@ -39,6 +45,7 @@ class MainActivity : ComponentActivity() {
         val app = applicationContext
         val launchIntent = intent
         loaded.value?.let { /* rotation: reuse the parsed charts */ } ?: CoroutineScope(Dispatchers.IO).launch {
+            WizSettings.load(app)
             val tanks = Calibration.load(app)
             val start = if (BuildConfig.DEBUG) DebugSeed.apply(app, launchIntent, tanks, history) else null
             loaded.value = Loaded(DipState(app, tanks), start)
@@ -46,7 +53,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val data by loaded.collectAsState()
             val d = data
-            if (d == null) DipSkeleton() else DipRoot(d.state, history, this, d.start)
+            if (d == null) DipSkeleton() else CompositionLocalProvider(LocalWizFeel provides feel) { DipRoot(d.state, history, this, d.start) }
         }
         update = createWizUpdate(this)
     }
@@ -74,6 +81,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() {
+        feel?.release()
         WizAds.onActivityStop()
         super.onStop()
     }

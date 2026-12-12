@@ -18,5 +18,20 @@
     <string name="sheet_made">Made with Wiz Dip Charts</string>
     <string name="sheet_disclaimer">Volumes are read from the tank charts as printed. Check them against your tank\'s calibration certificate.</string>
     <string name="sheet_not_affiliated">Not affiliated with IOCL, BPCL, HPCL or any oil company.</string>
+    <string name="settings_sounds">Sounds</string>
+    <string name="settings_sounds_sub">Short knocks and tings at key moments</string>
+    <string name="settings_vibration">Vibration</string>
+    <string name="settings_vibration_sub">Light taps at key moments</string>
+    <string name="settings_dipsy">Show Dipsy</string>
+    <string name="settings_dipsy_sub">The helper on the main screen</string>
+    <string name="more_wiz_apps">More Wiz apps</string>
+    <string name="more_wiz_sub">Other tools from Wiz Labs</string>
+    <string name="open_play">Open</string>
+    <string name="also_by_fuel">Also by Wiz: Fuel Density</string>
+    <string name="fam_fuel">Fuel density at 15°C, instant</string>
+    <string name="fam_bill">Bills, receipts and warranties in one place</string>
+    <string name="fam_gpscam">Photos stamped with place and time</string>
+    <string name="fam_pdf">Scan, merge and shrink PDFs</string>
+    <string name="fam_photofit">Resize photos to an exact size in KB</string>
     <string name="app_short_description">Offline tank dip and calibration chart calculator</string>
 </resources>

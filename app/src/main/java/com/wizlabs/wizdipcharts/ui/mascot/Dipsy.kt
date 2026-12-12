@@ -23,6 +23,7 @@ import com.wizlabs.wizdipcharts.ui.motion.motionAllowed
 import com.wizlabs.wizdipcharts.ui.motion.rememberThrottledClock
 import androidx.compose.runtime.snapshotFlow
 import com.wizlabs.wizdipcharts.engine.DipsyIdle
+import com.wizlabs.wizdipcharts.ui.motion.WizSettings
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 
@@ -38,6 +39,20 @@ private const val BURST_MS = 800L
  */
 @Composable
 fun Dipsy(
+    expression: DipsyExpression,
+    dropColor: Color,
+    action: DipsyAction = DipsyAction.NONE,
+    size: Dp = 96.dp,
+    modifier: Modifier = Modifier,
+    playKey: Any? = null,
+    onTap: (() -> Unit)? = null,
+) {
+    // Settings > Show Dipsy: off removes Dipsy everywhere and stops its clock.
+    if (WizSettings.showDipsy) DipsyLive(expression, dropColor, action, size, modifier, playKey, onTap)
+}
+
+@Composable
+private fun DipsyLive(
     expression: DipsyExpression,
     dropColor: Color,
     action: DipsyAction = DipsyAction.NONE,

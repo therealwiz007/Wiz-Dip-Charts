@@ -105,6 +105,7 @@ internal class MainActions(
     val onCopy: (String) -> Unit,
     val onShare: (String, String) -> Unit,
     val onHaptic: () -> Unit,
+    val onDipsyTap: () -> Unit,
     val onHideKeyboard: () -> Unit,
     val onFocusChange: (Boolean) -> Unit,
 )
@@ -163,7 +164,7 @@ internal fun MainScreen(
     val dipsy: @Composable () -> Unit = {
         Dipsy(
             mood.expression, fuel, mood.action, 72.dp, playKey = Triple(event::class, tank.id + reverse + valueKey, tapCount),
-            onTap = { tapCount++; tapMood = DipsyBrain.tapReaction(tapCount); actions.onHaptic() },
+            onTap = { tapCount++; tapMood = DipsyBrain.tapReaction(tapCount); actions.onDipsyTap() },
         )
     }
     val header: @Composable () -> Unit = {

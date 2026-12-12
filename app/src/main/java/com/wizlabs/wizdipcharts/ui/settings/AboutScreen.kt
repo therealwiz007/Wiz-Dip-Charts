@@ -32,6 +32,14 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.wizlabs.wizdipcharts.R
+import com.wizlabs.wizdipcharts.ui.family.WizFamily
+import com.wizlabs.wizdipcharts.ui.motion.WizSettings
+import com.wizlabs.wizdipcharts.ui.motion.rememberWizFeel
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
@@ -56,7 +64,9 @@ import com.wizlabs.wizdipcharts.ui.theme.LocalPal
 
 /** Settings and About (handoff 12.6): big numbers, theme, privacy, rate, share, version. */
 @Composable
-internal fun AboutScreen(state: DipState, onBack: () -> Unit, onPrivacy: () -> Unit, onRate: () -> Unit, onFeedback: () -> Unit, onRequestChart: () -> Unit, onShareApp: () -> Unit) {
+internal fun AboutScreen(state: DipState, onBack: () -> Unit, onPrivacy: () -> Unit, onRate: () -> Unit, onFeedback: () -> Unit, onRequestChart: () -> Unit, onShareApp: () -> Unit, onMore: () -> Unit) {
+    val feel = rememberWizFeel()
+    val ctx = LocalContext.current
     val pal = LocalPal.current
     WizBackHandler("about", onBack = onBack)
     Column(Modifier.fillMaxSize().backPeek("about").background(pal.bg).safeDrawingPadding()) {
@@ -77,6 +87,18 @@ internal fun AboutScreen(state: DipState, onBack: () -> Unit, onPrivacy: () -> U
                     )
                 }
                 HLine(inset = 16.dp)
+                SwitchRow(stringResource(R.string.settings_sounds), stringResource(R.string.settings_sounds_sub), WizSettings.sounds) { on ->
+                    WizSettings.setSounds(ctx, on); feel.toggle(on)
+                }
+                HLine(inset = 16.dp)
+                SwitchRow(stringResource(R.string.settings_vibration), stringResource(R.string.settings_vibration_sub), WizSettings.vibration) { on ->
+                    WizSettings.setVibration(ctx, on); if (on) feel.toggle(true)
+                }
+                HLine(inset = 16.dp)
+                SwitchRow(stringResource(R.string.settings_dipsy), stringResource(R.string.settings_dipsy_sub), WizSettings.showDipsy) { on ->
+                    WizSettings.setShowDipsy(ctx, on); feel.toggle(on)
+                }
+                HLine(inset = 16.dp)
                 Column(Modifier.fillMaxWidth().padding(16.dp)) {
                     Text("Theme", color = pal.text, style = DipType.h2)
                     Spacer(Modifier.height(10.dp))
@@ -94,6 +116,11 @@ internal fun AboutScreen(state: DipState, onBack: () -> Unit, onPrivacy: () -> U
                 HLine(inset = 16.dp)
                 LinkRow(Icons.Default.Share, "Share this app", onShareApp)
             }
+            Column(Modifier.fillMaxWidth().background(pal.surface, RoundedCornerShape(22.dp)).border(1.dp, pal.line, RoundedCornerShape(22.dp))) {
+                LinkRow(Icons.Default.PlayArrow, stringResource(R.string.also_by_fuel)) { WizFamily.open(ctx, "com.wizlabs.fueldensity") }
+                HLine(inset = 16.dp)
+                LinkRow(Icons.Default.Menu, stringResource(R.string.more_wiz_apps), onMore)
+            }
             // Zero height while ads are off; the "remove ads" row arrives with the ads release.
             AdsSetup.AdFreeRow()
             Column(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -104,6 +131,21 @@ internal fun AboutScreen(state: DipState, onBack: () -> Unit, onPrivacy: () -> U
                 Text("Charts are shown as printed in the sources listed on each chart. Always check against your station's calibration chart.", color = pal.muted, fontSize = 12.sp, lineHeight = 17.sp, modifier = Modifier.padding(top = 10.dp))
             }
         }
+    }
+}
+
+@Composable
+private fun SwitchRow(title: String, sub: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    val pal = LocalPal.current
+    Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text(title, color = pal.text, style = DipType.h2)
+            Text(sub, color = pal.muted, fontSize = 13.sp)
+        }
+        Switch(
+            checked, onChange,
+            colors = SwitchDefaults.colors(checkedTrackColor = pal.primary, checkedThumbColor = pal.onPrimary, uncheckedTrackColor = pal.surfaceHi, uncheckedThumbColor = pal.steel, uncheckedBorderColor = pal.steel),
+        )
     }
 }
 

@@ -59,11 +59,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
@@ -81,12 +79,16 @@ import com.wizlabs.wizdipcharts.askForReview
 import com.wizlabs.wizdipcharts.data.StockHistory
 import com.wizlabs.wizdipcharts.engine.DipsyBrain
 import com.wizlabs.wizdipcharts.engine.DipsyEvent
+import com.wizlabs.wizdipcharts.engine.Slot
+import com.wizlabs.wizdipcharts.ui.motion.motionAllowed
+import com.wizlabs.wizdipcharts.ui.motion.rememberWizFeel
 import com.wizlabs.wizdipcharts.ui.charts.FindChartScreen
 import com.wizlabs.wizdipcharts.ui.charts.ChartRequestSeed
 import com.wizlabs.wizdipcharts.ui.charts.ManageChartsScreen
 import com.wizlabs.wizdipcharts.ui.charts.RequestChartSheet
 import com.wizlabs.wizdipcharts.ui.charts.feedbackIntents
 import com.wizlabs.wizdipcharts.ui.charts.startMailOrCopy
+import com.wizlabs.wizdipcharts.ui.family.MoreWizAppsScreen
 import com.wizlabs.wizdipcharts.ui.mascot.Dipsy
 import com.wizlabs.wizdipcharts.ui.motion.BackPeek
 import com.wizlabs.wizdipcharts.ui.motion.LocalBackPeek
@@ -112,7 +114,7 @@ private const val SHARE_APP_TEXT =
     "Wiz Dip Charts: tank dip chart on your phone. Dip (cm) to litres for 10-70 KL tanks. टैंक डिप चार्ट ऐप। $SHARE_APP_LINK"
 
 /** Screens, as saved strings so the stack survives rotation. */
-private object S { const val MAIN = "main"; const val STOCK = "stock"; const val HISTORY = "history"; const val SHEET = "sheet"; const val MANAGE = "manage"
+private object S { const val MAIN = "main"; const val STOCK = "stock"; const val HISTORY = "history"; const val SHEET = "sheet"; const val MORE = "more"; const val MANAGE = "manage"
     const val FIND = "find"; const val ABOUT = "about"; const val PRIVACY = "privacy"; const val FIRST = "first" }
 
 /** Caps system font scale at 2.0 (the app is usable at 200 %; big numbers shrink to fit). */
@@ -156,7 +158,9 @@ internal fun DipRoot(state: DipState, history: StockHistory, activity: Component
 private fun DipApp(state: DipState, history: StockHistory, startScreen: String?) {
     val context = LocalContext.current
     val pal = LocalPal.current
-    val haptics = LocalHapticFeedback.current
+    val feel = rememberWizFeel()
+    val motionOk = motionAllowed()
+    SideEffect { feel.reduceMotion = !motionOk }
     val clipboard = LocalClipboardManager.current
     val keyboard = LocalSoftwareKeyboardController.current
     val tanks = state.tanks
@@ -207,18 +211,28 @@ private fun DipApp(state: DipState, history: StockHistory, startScreen: String?)
 
     val validResult = if (reverse) Calibration.dipForVolume(tank, volumeText) is DipForVolumeResult.Ok
     else Calibration.compute(tank, state.dips[tank.id].orEmpty()) is DipResult.Ok
+    // Reading done: a short "tock + ting" a moment after the digits stop changing; not on tank switches or first show.
+    val lastTank = remember { arrayOf<String?>(null) }
+    val lastValue = remember { arrayOf<String?>(null) }
+    val valueNow = if (reverse) volumeText else state.dips[tank.id].orEmpty()
+    LaunchedEffect(tank.id, reverse, valueNow, validResult) {
+        val slot = tank.id + reverse
+        val changedInPlace = lastTank[0] == slot && lastValue[0] != null && lastValue[0] != valueNow
+        lastTank[0] = slot; lastValue[0] = valueNow
+        if (changedInPlace && validResult) { delay(700); feel.play(Slot.READING_DONE) }
+    }
     LaunchedEffect(tank.id, reverse, state.dips[tank.id], volumeText, validResult) {
         if (validResult) { delay(1500); WizReview.event(context, "tank:" + tank.id) }
     }
 
     fun shareText(title: String, text: String) {
-        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        feel.tick()
         DipUi.reviewAfterShare = true
         shareIntent(context, title, text)
     }
     fun copy(text: String) {
         clipboard.setText(AnnotatedString(text))
-        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+        feel.play(Slot.POP)
         toast = DipsyBrain.react(DipsyEvent.Copied).line; toastKey++
         (context as? Activity)?.let(::askForReview)
     }
@@ -230,7 +244,8 @@ private fun DipApp(state: DipState, history: StockHistory, startScreen: String?)
             onOpenHistory = { push(S.HISTORY) }, onShareApp = { shareIntent(context, "Share app", SHARE_APP_TEXT) }, onRate = { rateApp(context) },
             onRename = { t -> renameId = t.id; renameValue = state.productOf(t) },
             onCopy = ::copy, onShare = ::shareText,
-            onHaptic = { haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove) },
+            onHaptic = { feel.tick() },
+            onDipsyTap = { feel.mascotTap() },
             onHideKeyboard = { keyboard?.hide() },
             onFocusChange = { inputFocused = it },
         )
@@ -265,22 +280,23 @@ private fun DipApp(state: DipState, history: StockHistory, startScreen: String?)
                 }
                 S.STOCK -> StockScreen(stock, drop, ::pop, { push(S.HISTORY) }, { push(S.SHEET) }, ::copy, ::shareText)
                 S.SHEET -> DaySheetScreen(stock, remember(top) { history.recent(StockHistory.KEEP_DAYS) }, todayKey, drop, ::pop) {
-                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove); DipUi.reviewAfterShare = true
+                    feel.play(Slot.SUCCESS); DipUi.reviewAfterShare = true
                 }
                 S.HISTORY -> HistoryScreen(history, remember(top, stock) { history.recent() }, drop, ::pop, ::copy, ::shareText)
                 S.MANAGE -> ManageChartsScreen(
-                    tanks, state.selectedIds.toList(), state.productNames, state.favouriteIds.toList(), { t -> haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove); state.toggleFavourite(t) }, onDismiss = ::pop,
+                    tanks, state.selectedIds.toList(), state.productNames, state.favouriteIds.toList(), { t -> feel.play(Slot.POP); state.toggleFavourite(t) }, onDismiss = ::pop,
                     onFind = { push(S.FIND) },
                     onRequest = { kl -> requestSeed = ChartRequestSeed(kl, null, null) },
-                    onSave = { ids -> state.saveCharts(ids); haptics.performHapticFeedback(HapticFeedbackType.LongPress); if (!state.firstRunDone) state.finishFirstRun(); reset(S.MAIN) },
+                    onSave = { ids -> state.saveCharts(ids); feel.play(Slot.SUCCESS); if (!state.firstRunDone) state.finishFirstRun(); reset(S.MAIN) },
                 )
                 S.FIND -> FindChartScreen(tanks, drop, isSaved = state::isSaved, favourites = state.favouriteIds.toList(), onDismiss = ::pop, onRequest = { kl, a, b -> requestSeed = ChartRequestSeed(kl, a, b) }) { t ->
-                    state.addChart(t); haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                    state.addChart(t); feel.play(Slot.SUCCESS)
                 }
                 S.ABOUT -> AboutScreen(state, ::pop, { push(S.PRIVACY) }, { rateApp(context) },
                     { startMailOrCopy(context, feedbackIntents(context)) { toast = it; toastKey++ } },
                     { requestSeed = ChartRequestSeed(null, null, null) },
-                    { shareIntent(context, "Share app", SHARE_APP_TEXT) })
+                    { shareIntent(context, "Share app", SHARE_APP_TEXT) }, { push(S.MORE) })
+                S.MORE -> MoreWizAppsScreen(::pop)
                 S.PRIVACY -> PrivacyScreen(::pop)
                 "emotions" -> EmotionSheet(drop)  // reachable only from the debug seed (`--es screen emotions`)
                 else -> FirstRunScreen(
@@ -350,7 +366,7 @@ private fun DipApp(state: DipState, history: StockHistory, startScreen: String?)
             confirmButton = {
                 TextButton(onClick = {
                     state.setProduct(id, renameValue)
-                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    feel.tick()
                     renameId = null
                 }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Save", color = pal.primaryInk, style = DipType.h2) }
             },

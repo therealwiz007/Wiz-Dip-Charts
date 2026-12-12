@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import com.wizlabs.wizdipcharts.ui.motion.motionAllowed
 import com.wizlabs.wizdipcharts.ui.theme.Pal
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlin.math.PI
@@ -54,18 +55,20 @@ internal fun GaugeHero(level: Float, fuel: Color, pal: Pal, error: Boolean, modi
     }
     LaunchedEffect(target, allowed) {
         if (!allowed) { amp.snapTo(0f); return@LaunchedEffect }
-        val ticker = launch {
+        launch {
+            amp.animateTo(1f, tween(400))
+            delay(SETTLE_AFTER_MS)
+            amp.animateTo(IDLE_AMP, tween(1800, easing = LinearEasing))
+        }
+        // The idle wave runs 20 s after each change or touch, then holds one still frame (decorative loop, PLAN 6).
+        androidx.compose.runtime.snapshotFlow { com.wizlabs.wizdipcharts.ui.mascot.DipsyWake.stamp }.collectLatest {
             val start = System.nanoTime()
-            while (isActive) {
+            val until = start + com.wizlabs.wizdipcharts.engine.DipsyIdle.STILL_AFTER_MS * 1_000_000L
+            while (System.nanoTime() < until) {
                 androidx.compose.runtime.withFrameNanos { now -> phase.floatValue = ((now - start) / 1_000_000L).toFloat() / 1000f }
                 delay(TICK_MS - 8L)
             }
         }
-        amp.animateTo(1f, tween(400))
-        delay(SETTLE_AFTER_MS)
-        amp.animateTo(IDLE_AMP, tween(1800, easing = LinearEasing))
-        // The gentle idle wave keeps running while the screen is visible and the window focused (cancelled with the effect).
-        kotlinx.coroutines.awaitCancellation()
     }
 
     Spacer(

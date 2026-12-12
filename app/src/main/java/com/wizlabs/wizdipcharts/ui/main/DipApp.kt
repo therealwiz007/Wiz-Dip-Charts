@@ -121,6 +121,17 @@ internal fun CappedFontScale(content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalDensity provides Density(d.density, minOf(d.fontScale, 2f)), content = content)
 }
 
+/** First frame while the charts load: the app's own background and wordmark, so the splash hands over without a flash. */
+@Composable
+internal fun DipSkeleton() {
+    DipTheme(0) {
+        val pal = LocalPal.current
+        Box(Modifier.fillMaxSize().background(pal.bg).safeDrawingPadding().padding(16.dp)) {
+            Row(Modifier.heightIn(min = 64.dp), verticalAlignment = Alignment.CenterVertically) { AppMark(); Spacer(Modifier.width(10.dp)); Wordmark(size = 20.sp) }
+        }
+    }
+}
+
 @Composable
 internal fun DipRoot(state: DipState, history: StockHistory, activity: ComponentActivity, startScreen: String?) {
     DipTheme(state.themeMode) {
@@ -168,6 +179,9 @@ private fun DipApp(state: DipState, history: StockHistory, startScreen: String?)
 
     val stock = state.stockToday()
     val tank = state.tank
+
+    // The main screen has its data: tell the system the app is fully drawn (startup vitals).
+    LaunchedEffect(Unit) { androidx.compose.runtime.withFrameNanos { }; (context as? Activity)?.reportFullyDrawn() }
 
     // The update popup waits while the user is busy; ad slots (off now) learn the current screen name.
     SideEffect { DipUi.busy = top != S.MAIN || inputFocused || renameId != null || requestSeed != null }

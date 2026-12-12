@@ -1,6 +1,15 @@
 package com.wizlabs.wizdipcharts
 
 import android.os.Bundle
+import android.view.MotionEvent
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import com.wizlabs.wizdipcharts.ui.main.DipSkeleton
+import com.wizlabs.wizdipcharts.ui.mascot.DipsyWake
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -11,7 +20,12 @@ import com.wizlabs.wizdipcharts.ui.main.DipRoot
 import com.wizlabs.wizdipcharts.ui.main.DipState
 import java.io.File
 
+/** Parsed charts + app state, built off the main thread and kept across rotation. */
+internal class Loaded(val state: DipState, val start: String?)
+
 class MainActivity : ComponentActivity() {
+    private companion object { val loaded = MutableStateFlow<Loaded?>(null) }
+
     private var update: WizUpdate? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -21,11 +35,25 @@ class MainActivity : ComponentActivity() {
         AdsSetup.debug = BuildConfig.DEBUG
         WizAds.install(this, AdsSetup.config())
         val history = StockHistory(File(filesDir, "stock"))
-        val tanks = Calibration.load(this)
-        val start = if (BuildConfig.DEBUG) DebugSeed.apply(this, intent, tanks, history) else null
-        val state = DipState(this, tanks)
-        setContent { DipRoot(state, history, this, start) }
+        // The shell shows at once; the 115 KB chart file is parsed on an IO thread and the screens swap in when it is ready.
+        val app = applicationContext
+        val launchIntent = intent
+        loaded.value?.let { /* rotation: reuse the parsed charts */ } ?: CoroutineScope(Dispatchers.IO).launch {
+            val tanks = Calibration.load(app)
+            val start = if (BuildConfig.DEBUG) DebugSeed.apply(app, launchIntent, tanks, history) else null
+            loaded.value = Loaded(DipState(app, tanks), start)
+        }
+        setContent {
+            val data by loaded.collectAsState()
+            val d = data
+            if (d == null) DipSkeleton() else DipRoot(d.state, history, this, d.start)
+        }
         update = createWizUpdate(this)
+    }
+
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        DipsyWake.poke()
+        return super.dispatchTouchEvent(ev)
     }
 
     override fun onStart() {

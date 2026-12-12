@@ -1,3 +1,25 @@
-# Ahead-of-time compile the app's own code on install (startup + first frames).
-HSPLcom/wizlabs/wizdipcharts/**;->**(**)**
+# Baseline profile for the cold-start and main-screen path (hand-written HSPL: H hot, S startup, P post-startup).
+# Startup: activity, off-thread chart load, state, first composition.
+HSPLcom/wizlabs/wizdipcharts/MainActivity;->**(**)**
+HSPLcom/wizlabs/wizdipcharts/MainActivity$Companion;->**(**)**
+HSPLcom/wizlabs/wizdipcharts/Loaded;->**(**)**
+HSPLcom/wizlabs/wizdipcharts/Calibration;->**(**)**
+HSPLcom/wizlabs/wizdipcharts/Tank;->**(**)**
+HSPLcom/wizlabs/wizdipcharts/AdsSetup;->**(**)**
+HSPLcom/wizlabs/wizdipcharts/DipUi;->**(**)**
+HSPLcom/wizlabs/wizdipcharts/UpdateSetupKt;->**(**)**
+HSPLcom/wizlabs/wizdipcharts/data/**;->**(**)**
+HSPLcom/wizlabs/wizdipcharts/engine/**;->**(**)**
+# Main screen: shell, theme, components, mascot, motion.
+HSPLcom/wizlabs/wizdipcharts/ui/main/**;->**(**)**
+HSPLcom/wizlabs/wizdipcharts/ui/theme/**;->**(**)**
+HSPLcom/wizlabs/wizdipcharts/ui/mascot/**;->**(**)**
+HSPLcom/wizlabs/wizdipcharts/ui/motion/**;->**(**)**
+HSPLcom/wizlabs/update/**;->**(**)**
+# Screens opened from the main screen: compiled after startup only.
+PLcom/wizlabs/wizdipcharts/ui/stock/**;->**(**)**
+PLcom/wizlabs/wizdipcharts/ui/charts/**;->**(**)**
+PLcom/wizlabs/wizdipcharts/ui/settings/**;->**(**)**
+PLcom/wizlabs/wizdipcharts/ui/onboarding/**;->**(**)**
 Lcom/wizlabs/wizdipcharts/**;
+Lcom/wizlabs/update/**;

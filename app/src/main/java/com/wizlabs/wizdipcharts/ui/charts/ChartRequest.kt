@@ -12,7 +12,7 @@ import com.wizlabs.wizdipcharts.BuildConfig
 import java.util.Locale
 
 /** The one place the contact address lives (chart requests and feedback). */
-const val REQUEST_EMAIL = "blazewizofficial@gmail.com"
+const val REQUEST_EMAIL = "valvetecho77@gmail.com"
 
 private fun litres(v: Double): String =
     if (v == Math.rint(v)) String.format(Locale.US, "%.0f", v) else String.format(Locale.US, "%.2f", v).trimEnd('0').trimEnd('.')

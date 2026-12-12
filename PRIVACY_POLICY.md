@@ -19,6 +19,10 @@ If you choose Share App, Android opens the system share sheet with the app's Goo
 ## Chart requests and feedback
 If you choose to email us (Request a dip chart or Send feedback), your own mail app opens and sends the email; the App itself sends nothing and still collects nothing. We use your email address and the chart you attach only to add the chart to the App and to reply to you. We do not share them with anyone. You can ask us to delete them at any time at blazewizofficial@gmail.com.
 
+## Day-end stock sheet, widget and shortcuts
+
+The day-end stock sheet image is created on your phone from the readings you saved and the numbers you type on it, and it stays on your phone (in the App's temporary cache) until you choose to share it with another app. We never receive it. The home-screen widget and the launcher shortcuts only show or open data stored on your phone. Sounds and vibration are played on your phone and collect nothing. The "More Wiz apps" list only opens Google Play pages of other Wiz Labs apps.
+
 ## Permissions and children
 The app does not request location, contacts, camera, microphone, or storage permissions. It is a general utility and is not designed to collect personal information from children.
 

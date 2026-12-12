@@ -1,3 +1,39 @@
+# Haiku release report: Wiz Dip Charts 2.2.0 (12)
+
+Status: **Changes in review.** Publishing overview shows "Changes in review" with one row: Production, "12 (2.2.0)", "Start staged rollout at 20%". Sent once on 2026-12-12. Google review is pending (typically up to 7 days). 100 % is a later step (3 days after approval if vitals are clean).
+
+## Build and tests
+- Tests: `gradle --offline --no-daemon :app:testDebugUnitTest :app:assembleRelease`. Unit tests 109 run, 0 failures, 0 errors, 0 skipped (from `app/build/test-results/testDebugUnitTest`). Build successful. Unsigned release APK 1,590,090 bytes. lintVital ran in the release build.
+- Merge: `feat/dip-charts-2.2.0` @ f0cafa2 merged `--no-ff` into `main` as 056a3f8, pushed (f27bb50..056a3f8).
+- CI `Wiz Dip Charts - Production APK and AAB` run 48926104705 on 056a3f8: success.
+- Artifacts downloaded to `dist/ci/`: AAB `dist/ci/Wiz Dip Charts (2.2.0) AAB/Wiz Dip Charts (2.2.0).aab` (3,536,152 bytes, under 10 MB, uploaded whole, no split); APK `dist/ci/Wiz Dip Charts (2.2.0) APK/Wiz Dip Charts (2.2.0).apk`.
+- aapt2 on CI APK: package com.wizlabs.wizdipcharts, versionCode 12, versionName 2.2.0, minSdk 24, targetSdk 36, compileSdk 36.
+- apksigner on CI APK: Signer #1 CN=Wiz Labs, OU=Wiz Labs, O=Wiz Labs, L=Ambala, ST=Haryana, C=IN. SHA-256 4e2eea81...ae1fac.
+
+## Play Console (Wiz Dev profile, deviceId 0b464a84-...; dev account 5669646636695105274 confirmed)
+- Policy status (account): "No issues found with your developer account." Publishing overview for Dip Charts: no open policy issue shown before the send.
+- Before the send: Production track "Latest release: 11 (2.1.0)", status Active, "Available on Google Play", released Dec 7. Not rejected, not in review. Decision rule met: create 12 anyway.
+- Create release "12 (2.2.0)": bundle uploaded (Target SDK 36, API 24+). Previous 11 bundle shown as "Not included" (superseded by 12, which contains everything in 11).
+- Release notes: en-US and hi-IN, from `fastlane/metadata/android/{en-US,hi-IN}/changelogs/12.txt` (2 of 2 languages).
+- Staged roll-out: 20 % (48 of 241 installs targeted), available in all targeted countries.
+- Only warning on the review page: "This App Bundle contains native code, and you've not uploaded debug symbols" (version code 12). Advisory, not blocking. Not acted on.
+- "Submit 1 change for review" list held exactly one row, sent once:
+  - Production | 12 (2.2.0) | Start staged rollout at 20%
+- After the send, Publishing overview "Changes in review" shows that same single row. Play's quick checks were still running ("Up to 14 minutes remaining").
+- Listing, graphics, screenshots, title, icon and data safety: not touched.
+
+## Chart-request sweep
+- SKIPPED this time: Gmail profile not specified (per the Opus instruction). Chart requests not checked. Open item for the next run. This release adds no chart, so no reply is due.
+
+## Not done (carried from PRE_PUBLISH_CHECK)
+- bn/ta/te/mr UI (planned 2.3.0). Lint offline (androidx.collection-jvm not in cache). Jank %, 10-min memory, API 26 and API 36 runs, RTL, tablet, TalkBack, real phone, launcher menu, font 1.3, sound by ear, sheet image at font 2.0. Opus accepts these per PRE_PUBLISH_CHECK.
+
+## Next
+- Review check about 2026-12-19. 100 % three days after approval if vitals are clean.
+- ASO pass when the user allows listing changes.
+
+---
+
 # Haiku release report: Wiz Dip Charts 2.1.0 (11)
 
 Status: **Changes in review.** Publishing overview shows "Changes in review" with "11 (2.1.0)" (Production, staged rollout 20%). Google review is pending (typically up to 7 days). Production stays at 20%; 100% is a later item (PRE_PUBLISH_CHECK step 13).

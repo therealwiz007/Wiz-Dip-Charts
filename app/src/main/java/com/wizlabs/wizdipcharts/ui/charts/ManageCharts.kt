@@ -39,6 +39,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import com.wizlabs.wizdipcharts.engine.Favourites
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -61,6 +62,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.wizlabs.wizdipcharts.Tank
+import com.wizlabs.wizdipcharts.ui.main.FavouriteStar
 import com.wizlabs.wizdipcharts.ui.main.PopCheck
 import com.wizlabs.wizdipcharts.ui.main.ProductDot
 import com.wizlabs.wizdipcharts.ui.main.ScreenTop
@@ -77,6 +79,8 @@ internal fun ManageChartsScreen(
     tanks: List<Tank>,
     selectedIds: List<String>,
     productNames: SnapshotStateMap<String, String>,
+    favourites: List<String>,
+    onToggleFavourite: (Tank) -> Unit,
     onDismiss: () -> Unit,
     onFind: () -> Unit,
     onRequest: (kl: Int?) -> Unit,
@@ -86,7 +90,7 @@ internal fun ManageChartsScreen(
     val checked = remember { mutableStateListOf<String>().apply { addAll(selectedIds) } }
     var klFilter by rememberSaveable { mutableStateOf<Int?>(null) }
     val kls = remember(tanks) { tanks.map { it.kl }.distinct().sorted() }
-    val shown = remember(tanks, klFilter) { if (klFilter == null) tanks else tanks.filter { it.kl == klFilter } }
+    val shown = Favourites.favouritesFirst(if (klFilter == null) tanks else tanks.filter { it.kl == klFilter }, { it.id }, favourites)
     WizBackHandler("manage", onBack = onDismiss)
     Column(Modifier.fillMaxSize().backPeek("manage").background(pal.bg).safeDrawingPadding()) {
         ScreenTop("Manage charts", null, onDismiss, trailing = {
@@ -128,7 +132,7 @@ internal fun ManageChartsScreen(
                     }
                 }
                 items(shown, key = { it.id }, contentType = { "chart" }) { chart ->
-                    ChartCard(chart, chart.id in checked, productNames[chart.id].orEmpty(), { productNames[chart.id] = it.take(32) }) {
+                    ChartCard(chart, chart.id in checked, productNames[chart.id].orEmpty(), { productNames[chart.id] = it.take(32) }, chart.id in favourites, { onToggleFavourite(chart) }) {
                         if (chart.id in checked) checked.remove(chart.id) else checked.add(chart.id)
                     }
                 }
@@ -162,7 +166,7 @@ private fun FilterChip(label: String, on: Boolean, onClick: () -> Unit) {
 
 /** ChartCard: size, dimensions, source and DW; a checked card shows a product-name field. */
 @Composable
-private fun ChartCard(chart: Tank, isChecked: Boolean, product: String, onProduct: (String) -> Unit, onToggle: () -> Unit) {
+private fun ChartCard(chart: Tank, isChecked: Boolean, product: String, onProduct: (String) -> Unit, favourite: Boolean, onFavourite: () -> Unit, onToggle: () -> Unit) {
     val pal = LocalPal.current
     val stroke = animateColorAsState(if (isChecked) pal.primary else pal.line, tween(200), label = "rowStroke")
     Column(
@@ -183,6 +187,7 @@ private fun ChartCard(chart: Tank, isChecked: Boolean, product: String, onProduc
                 }
                 chart.source?.let { Text("Source: $it", color = pal.muted, fontSize = 11.sp, maxLines = 2) }
             }
+            FavouriteStar(favourite, onFavourite)
         }
         AnimatedVisibility(isChecked, enter = fadeIn(tween(200)) + expandVertically(tween(240)), exit = fadeOut(tween(120)) + shrinkVertically(tween(200))) {
             Row(Modifier.fillMaxWidth().padding(start = 38.dp, top = 10.dp), verticalAlignment = Alignment.CenterVertically) {

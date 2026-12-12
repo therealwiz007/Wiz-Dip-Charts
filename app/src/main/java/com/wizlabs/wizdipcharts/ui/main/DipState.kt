@@ -12,6 +12,7 @@ import com.wizlabs.wizdipcharts.Calibration
 import com.wizlabs.wizdipcharts.DipResult
 import com.wizlabs.wizdipcharts.Tank
 import com.wizlabs.wizdipcharts.data.StockEntry
+import com.wizlabs.wizdipcharts.engine.Favourites
 
 // Preference keys are unchanged since 1.x so upgrading users keep their tanks, products and dips.
 internal const val PREFS = "tankdip_prefs"
@@ -27,6 +28,8 @@ private const val KEY_FIRST_RUN_DONE = "first_run_done"
 private const val KEY_BIG_NUMBERS = "big_numbers"
 private const val KEY_THEME = "theme_mode"
 private const val KEY_LAST_SEEN_DAY = "last_seen_day"
+// New in 2.2.0
+private const val KEY_FAVOURITES = "favourite_chart_ids"
 
 /** All persisted app state, backed by SharedPreferences, observable by Compose. */
 class DipState(context: Context, val tanks: List<Tank>) {
@@ -35,6 +38,10 @@ class DipState(context: Context, val tanks: List<Tank>) {
     val selectedIds = mutableStateListOf<String>().apply { addAll(prefs.getStringSet(KEY_MY_CHARTS, emptySet()) ?: emptySet()) }
     val productNames = mutableStateMapOf<String, String>().apply {
         tanks.forEach { t -> put(t.id, prefs.getString(KEY_PRODUCT_PREFIX + t.id, "") ?: "") }
+    }
+    /** Starred tanks, shown first on the main screen, in Manage charts and in Find my chart. Stored in order of starring. */
+    val favouriteIds = mutableStateListOf<String>().apply {
+        addAll(Favourites.pruned((prefs.getString(KEY_FAVOURITES, "") ?: "").split(',').filter { it.isNotEmpty() }, tanks.map { it.id }.toSet()))
     }
     var chartsConfigured by mutableStateOf(prefs.getBoolean(KEY_MY_CHARTS_CONFIGURED, false))
         private set
@@ -61,9 +68,16 @@ class DipState(context: Context, val tanks: List<Tank>) {
     val visibleTanks: List<Tank>
         get() {
             val filtered = if (chartsConfigured && selectedIds.isNotEmpty()) tanks.filter { it.id in selectedIds } else tanks
-            return filtered.ifEmpty { tanks }
+            return Favourites.favouritesFirst(filtered.ifEmpty { tanks }, { it.id }, favouriteIds)
         }
     val tank: Tank get() = visibleTanks.firstOrNull { it.id == selectedChartId } ?: visibleTanks.first()
+
+    fun isFavourite(t: Tank) = t.id in favouriteIds
+    fun toggleFavourite(t: Tank) {
+        val next = Favourites.toggled(favouriteIds.toList(), t.id)
+        favouriteIds.clear(); favouriteIds.addAll(next)
+        prefs.edit().putString(KEY_FAVOURITES, next.joinToString(",")).apply()
+    }
 
     fun productOf(t: Tank) = productNames[t.id]?.trim().orEmpty()
     fun isSaved(t: Tank) = chartsConfigured && t.id in selectedIds

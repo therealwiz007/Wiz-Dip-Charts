@@ -35,6 +35,11 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -332,5 +337,21 @@ internal fun AppMark(size: Dp = 36.dp) {
             drawLine(Color(0xFFD4A048), Offset(w * 0.5f, h * 0.04f), Offset(w * 0.5f, h * 0.72f), w * 0.13f, StrokeCap.Round)
             drawLine(Color(0xFFFF8A00), Offset(w * 0.16f, h * 0.64f), Offset(w * 0.84f, h * 0.64f), s * 0.8f, StrokeCap.Round)
         }
+    }
+}
+
+/** Star toggle for a favourite tank: filled signal orange when on, muted when off. 48 dp target, announced as a toggle. */
+@Composable
+internal fun FavouriteStar(on: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
+    val pal = LocalPal.current
+    val tint by animateColorAsState(if (on) pal.primary else pal.muted.copy(alpha = 0.65f), tween(180), label = "star")
+    val scale by animateFloatAsState(if (on) 1.12f else 1f, spring(dampingRatio = 0.45f, stiffness = 500f), label = "starScale")
+    val label = androidx.compose.ui.res.stringResource(if (on) com.wizlabs.wizdipcharts.R.string.fav_remove else com.wizlabs.wizdipcharts.R.string.fav_add)
+    Box(
+        modifier.size(48.dp).clip(CircleShape).clickable(onClick = onToggle).semantics { contentDescription = label; role = Role.Switch; toggleableState = ToggleableState(on) },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(Icons.Default.Star, null, tint = tint, modifier = Modifier.size(24.dp).graphicsLayer { scaleX = scale; scaleY = scale })
+        if (!on) Box(Modifier.size(11.dp).background(pal.bg, CircleShape))
     }
 }

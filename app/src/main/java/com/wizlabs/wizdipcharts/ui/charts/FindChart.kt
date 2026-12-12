@@ -38,6 +38,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import com.wizlabs.wizdipcharts.engine.Favourites
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -102,6 +103,7 @@ internal fun FindChartScreen(
     tanks: List<Tank>,
     drop: androidx.compose.ui.graphics.Color,
     isSaved: (Tank) -> Boolean,
+    favourites: List<String> = emptyList(),
     onDismiss: () -> Unit,
     onRequest: (kl: Int?, at50: Double?, at100: Double?) -> Unit,
     onAdd: (Tank) -> Unit,
@@ -115,7 +117,11 @@ internal fun FindChartScreen(
     val readings = listOf(parseLitres(at50), parseLitres(at100))
     val ready = kl != null && readings.all { it != null }
     val results = remember(kl, at50, at100) {
-        if (!ready) emptyList() else Calibration.findMatches(tanks, kl!!, FIND_DIPS, readings.map { it!! })
+        if (!ready) emptyList() else Calibration.findMatches(tanks, kl!!, FIND_DIPS, readings.map { it!! }).let { found ->
+            // Starred tanks lead inside their own match tier (exact, close, different); the error order is never overridden.
+            fun tier(m: Calibration.ChartMatch) = if (m.error <= EXACT_L) 0 else if (m.error <= CLOSE_L) 1 else 2
+            found.groupBy(::tier).toSortedMap().values.flatMap { Favourites.favouritesFirst(it, { m -> m.tank.id }, favourites) }
+        }
     }
     var curiousKey by rememberSaveable { mutableStateOf(0) }
     var curious by remember { mutableStateOf(false) }

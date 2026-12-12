@@ -170,7 +170,7 @@ internal fun MainScreen(
         TopBar(actions, state.bigNumbers, state)
         if (yesterdayBanner) YesterdayBanner(onDismissBanner, actions.onOpenHistory, fuel)
         TankChipRow(state, stock, actions)
-        TankDetails(tank, actions, dipsy)
+        TankDetails(tank, actions, dipsy, state.isFavourite(tank)) { actions.onHaptic(); state.toggleFavourite(tank) }
     }
     val gauge: @Composable () -> Unit = {
         Column(
@@ -370,7 +370,7 @@ private fun TankChipRow(state: DipState, stock: List<StockEntry>, a: MainActions
 }
 
 @Composable
-private fun TankDetails(tank: Tank, a: MainActions, dipsy: @Composable () -> Unit) {
+private fun TankDetails(tank: Tank, a: MainActions, dipsy: @Composable () -> Unit, favourite: Boolean, onFavourite: () -> Unit) {
     val pal = LocalPal.current
     AnimatedContent(
         targetState = tank,
@@ -385,6 +385,7 @@ private fun TankDetails(tank: Tank, a: MainActions, dipsy: @Composable () -> Uni
                     Text("P1 ${t.p1Cm} cm · P2 ${t.p2Cm} cm · Max dip ${t.maxDipCm} cm", color = pal.muted, fontSize = 12.sp, maxLines = 2)
                 }
             }
+            FavouriteStar(favourite, onFavourite)
             IconButton(onClick = { a.onRename(t) }, modifier = Modifier.size(48.dp)) {
                 Icon(Icons.Default.Edit, "Edit product name", tint = pal.muted, modifier = Modifier.size(18.dp))
             }

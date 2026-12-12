@@ -1,4 +1,6 @@
 <resources>
     <string name="app_name">Wiz Dip Charts</string>
+    <string name="fav_add">Add to favourites</string>
+    <string name="fav_remove">Remove from favourites</string>
     <string name="app_short_description">Offline tank dip and calibration chart calculator</string>
 </resources>

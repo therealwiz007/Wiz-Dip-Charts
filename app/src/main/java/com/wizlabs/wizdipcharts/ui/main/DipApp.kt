@@ -265,12 +265,12 @@ private fun DipApp(state: DipState, history: StockHistory, startScreen: String?)
                 S.STOCK -> StockScreen(stock, drop, ::pop, { push(S.HISTORY) }, ::copy, ::shareText)
                 S.HISTORY -> HistoryScreen(history, remember(top, stock) { history.recent() }, drop, ::pop, ::copy, ::shareText)
                 S.MANAGE -> ManageChartsScreen(
-                    tanks, state.selectedIds.toList(), state.productNames, onDismiss = ::pop,
+                    tanks, state.selectedIds.toList(), state.productNames, state.favouriteIds.toList(), { t -> haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove); state.toggleFavourite(t) }, onDismiss = ::pop,
                     onFind = { push(S.FIND) },
                     onRequest = { kl -> requestSeed = ChartRequestSeed(kl, null, null) },
                     onSave = { ids -> state.saveCharts(ids); haptics.performHapticFeedback(HapticFeedbackType.LongPress); if (!state.firstRunDone) state.finishFirstRun(); reset(S.MAIN) },
                 )
-                S.FIND -> FindChartScreen(tanks, drop, isSaved = state::isSaved, onDismiss = ::pop, onRequest = { kl, a, b -> requestSeed = ChartRequestSeed(kl, a, b) }) { t ->
+                S.FIND -> FindChartScreen(tanks, drop, isSaved = state::isSaved, favourites = state.favouriteIds.toList(), onDismiss = ::pop, onRequest = { kl, a, b -> requestSeed = ChartRequestSeed(kl, a, b) }) { t ->
                     state.addChart(t); haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                 }
                 S.ABOUT -> AboutScreen(state, ::pop, { push(S.PRIVACY) }, { rateApp(context) },

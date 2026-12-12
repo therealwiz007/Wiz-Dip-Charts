@@ -1,6 +1,8 @@
 package com.wizlabs.wizdipcharts
 
+import android.content.Intent
 import android.os.Bundle
+import com.wizlabs.wizdipcharts.engine.AppRoute
 import android.view.MotionEvent
 import androidx.compose.runtime.CompositionLocalProvider
 import com.wizlabs.wizdipcharts.ui.motion.LocalWizFeel
@@ -28,7 +30,21 @@ import java.io.File
 internal class Loaded(val state: DipState, val start: String?)
 
 class MainActivity : ComponentActivity() {
-    private companion object { val loaded = MutableStateFlow<Loaded?>(null) }
+    private companion object {
+        val loaded = MutableStateFlow<Loaded?>(null)
+        /** A launcher shortcut or widget tap waiting to be shown by the app shell. */
+        val route = MutableStateFlow<AppRoute?>(null)
+    }
+
+    private fun handleRoute(i: Intent?) {
+        AppRoute.parse(i?.getStringExtra("route"), i?.getStringExtra("tank_id"))?.let { route.value = it }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleRoute(intent)
+    }
 
     private var update: WizUpdate? = null
     private var feel: WizFeel? = null
@@ -38,6 +54,7 @@ class MainActivity : ComponentActivity() {
         // Edge to edge before any content; DipRoot re-applies it with the app theme's bar icon colours.
         enableEdgeToEdge()
         feel = WizFeel(this) { window.decorView }
+        if (savedInstanceState == null) handleRoute(intent)
         AdsSetup.debug = BuildConfig.DEBUG
         WizAds.install(this, AdsSetup.config())
         val history = StockHistory(File(filesDir, "stock"))
@@ -53,7 +70,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             val data by loaded.collectAsState()
             val d = data
-            if (d == null) DipSkeleton() else CompositionLocalProvider(LocalWizFeel provides feel) { DipRoot(d.state, history, this, d.start) }
+            val pendingRoute by route.collectAsState()
+            if (d == null) DipSkeleton() else CompositionLocalProvider(LocalWizFeel provides feel) { DipRoot(d.state, history, this, d.start, pendingRoute, { route.value = null }) }
         }
         update = createWizUpdate(this)
     }

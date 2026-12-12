@@ -3,6 +3,7 @@ package com.wizlabs.wizdipcharts.ui.main
 import android.content.res.Configuration
 import androidx.compose.ui.res.stringResource
 import com.wizlabs.wizdipcharts.R
+import com.wizlabs.wizdipcharts.DipUi
 import com.wizlabs.wizdipcharts.ui.mascot.text
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -205,12 +206,12 @@ internal fun MainScreen(
                     if (!rev) {
                         DipInput(
                             stringResource(R.string.label_dip), stringResource(R.string.hint_max_dip, tank.maxDipCm), dipText, "cm", 7, forward is DipResult.Invalid || forward is DipResult.OutOfRange,
-                            if (state.bigNumbers) 1.5f else 1f, actions.onHideKeyboard,
+                            if (state.bigNumbers) 1.5f else 1f, actions.onHideKeyboard, DipUi.focusDip.intValue,
                         ) { state.setDip(tank, it) }
                     } else {
                         DipInput(
                             stringResource(R.string.label_volume), stringResource(R.string.hint_max_vol, volFmt0.format(capacity(tank))), volumeText, "L", 9, back is DipForVolumeResult.Invalid || back is DipForVolumeResult.OutOfRange,
-                            if (state.bigNumbers) 1.5f else 1f, actions.onHideKeyboard, onVolumeText,
+                            if (state.bigNumbers) 1.5f else 1f, actions.onHideKeyboard, 0, onVolumeText,
                         )
                     }
                 }

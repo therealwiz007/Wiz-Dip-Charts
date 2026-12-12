@@ -56,6 +56,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -172,8 +173,11 @@ internal fun SegmentedControl(options: List<String>, selectedIndex: Int, modifie
 @Composable
 internal fun DipInput(
     label: String, hint: String, value: String, unit: String, maxLength: Int, error: Boolean, scale: Float,
-    onDone: () -> Unit, onChange: (String) -> Unit,
+    onDone: () -> Unit, focusKey: Int = 0, onChange: (String) -> Unit,
 ) {
+    val requester = remember { androidx.compose.ui.focus.FocusRequester() }
+    val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+    LaunchedEffect(focusKey) { if (focusKey > 0) { delay(350); runCatching { requester.requestFocus() }; keyboard?.show() } }
     val pal = LocalPal.current
     var focused by remember { mutableStateOf(false) }
     val bg = animateColorAsState(if (focused) pal.surfaceHi else pal.surface, tween(200), label = "fieldBg")
@@ -202,7 +206,7 @@ internal fun DipInput(
                 keyboardActions = KeyboardActions(onDone = { onDone() }),
                 textStyle = DipType.dipInput.copy(fontSize = size, lineHeight = size * 1.1f, color = if (error) pal.bad else pal.text),
                 cursorBrush = SolidColor(pal.primary),
-                modifier = Modifier.weight(1f).onFocusChanged { focused = it.isFocused },
+                modifier = Modifier.weight(1f).focusRequester(requester).onFocusChanged { focused = it.isFocused },
                 decorationBox = { inner ->
                     Box {
                         if (value.isEmpty()) Text("0", color = pal.muted.copy(alpha = 0.5f), style = DipType.dipInput.copy(fontSize = size, lineHeight = size * 1.1f))
@@ -347,7 +351,7 @@ internal fun AppMark(size: Dp = 36.dp) {
 @Composable
 internal fun FavouriteStar(on: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
     val pal = LocalPal.current
-    val tint by animateColorAsState(if (on) pal.primary else pal.muted.copy(alpha = 0.65f), tween(180), label = "star")
+    val tint by animateColorAsState(if (on) pal.primary else pal.muted, tween(180), label = "star")
     val scale by animateFloatAsState(if (on) 1.12f else 1f, spring(dampingRatio = 0.45f, stiffness = 500f), label = "starScale")
     val label = androidx.compose.ui.res.stringResource(if (on) com.wizlabs.wizdipcharts.R.string.fav_remove else com.wizlabs.wizdipcharts.R.string.fav_add)
     Box(
@@ -355,7 +359,6 @@ internal fun FavouriteStar(on: Boolean, onToggle: () -> Unit, modifier: Modifier
         contentAlignment = Alignment.Center,
     ) {
         Icon(Icons.Default.Star, null, tint = tint, modifier = Modifier.size(24.dp).graphicsLayer { scaleX = scale; scaleY = scale })
-        if (!on) Box(Modifier.size(11.dp).background(pal.bg, CircleShape))
     }
 }
 

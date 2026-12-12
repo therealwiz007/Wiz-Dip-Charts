@@ -80,6 +80,7 @@ import com.wizlabs.wizdipcharts.DipUi
 import com.wizlabs.wizdipcharts.Tank
 import com.wizlabs.wizdipcharts.askForReview
 import com.wizlabs.wizdipcharts.data.StockHistory
+import com.wizlabs.wizdipcharts.engine.AppRoute
 import com.wizlabs.wizdipcharts.engine.DipsyBrain
 import com.wizlabs.wizdipcharts.engine.DipsyEvent
 import com.wizlabs.wizdipcharts.engine.Slot
@@ -139,7 +140,7 @@ internal fun DipSkeleton() {
 }
 
 @Composable
-internal fun DipRoot(state: DipState, history: StockHistory, activity: ComponentActivity, startScreen: String?) {
+internal fun DipRoot(state: DipState, history: StockHistory, activity: ComponentActivity, startScreen: String?, route: AppRoute?, onRouteHandled: () -> Unit) {
     DipTheme(state.themeMode) {
         val dark = isDipDark(state.themeMode)
         SideEffect { DipUi.dark = dark }
@@ -152,13 +153,13 @@ internal fun DipRoot(state: DipState, history: StockHistory, activity: Component
             onDispose { }
         }
         CappedFontScale {
-            CompositionLocalProvider(LocalBackPeek provides remember { BackPeek() }) { DipApp(state, history, startScreen) }
+            CompositionLocalProvider(LocalBackPeek provides remember { BackPeek() }) { DipApp(state, history, startScreen, route, onRouteHandled) }
         }
     }
 }
 
 @Composable
-private fun DipApp(state: DipState, history: StockHistory, startScreen: String?) {
+private fun DipApp(state: DipState, history: StockHistory, startScreen: String?, route: AppRoute?, onRouteHandled: () -> Unit) {
     val context = LocalContext.current
     val pal = LocalPal.current
     val feel = rememberWizFeel()
@@ -174,6 +175,17 @@ private fun DipApp(state: DipState, history: StockHistory, startScreen: String?)
     fun push(s: String) { stackText = "$stackText,$s" }
     fun pop() { if (stack.size > 1) stackText = stack.dropLast(1).joinToString(",") }
     fun reset(s: String) { stackText = s }
+
+    // Launcher shortcuts and widget taps: "New dip reading" focuses the dip box, "Stock" opens today's stock, a widget row opens its tank.
+    LaunchedEffect(route) {
+        val r = route ?: return@LaunchedEffect
+        if (state.firstRunDone) {
+            r.tankId?.let { id -> tanks.firstOrNull { it.id == id }?.let(state::selectTank) }
+            reset(S.MAIN)
+            if (r.name == AppRoute.STOCK) push(S.STOCK) else if (r.name == AppRoute.DIP) DipUi.focusDip.intValue++
+        }
+        onRouteHandled()
+    }
 
     var volumeText by rememberSaveable { mutableStateOf("") }
     var reverse by rememberSaveable { mutableStateOf(false) }

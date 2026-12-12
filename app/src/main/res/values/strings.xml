@@ -149,6 +149,13 @@
     <string name="selected_tank">Selected tank</string>
     <string name="rename_hint">e.g. Petrol, Diesel</string>
     <string name="later">Later</string>
+    <string name="widget_title">Tank stock</string>
+    <string name="widget_empty">Take a reading and it shows here.</string>
+    <string name="widget_desc">Last reading of your favourite tanks</string>
+    <string name="sc_dip">New dip reading</string>
+    <string name="sc_dip_long">New dip reading</string>
+    <string name="sc_stock">Stock</string>
+    <string name="sc_stock_long">Today\'s stock</string>
     <string name="report_title">Tank stock</string>
     <string name="line_setup">Let\'s set up your tanks.</string>
     <string name="line_out">That dip is above this tank\'s max.</string>

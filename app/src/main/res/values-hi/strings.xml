@@ -147,6 +147,13 @@
     <string name="selected_tank">चुना हुआ टैंक</string>
     <string name="rename_hint">जैसे Petrol, Diesel</string>
     <string name="later">बाद में</string>
+    <string name="widget_title">टैंक स्टॉक</string>
+    <string name="widget_empty">रीडिंग लें, वह यहाँ दिखेगी।</string>
+    <string name="widget_desc">आपके पसंदीदा टैंकों की आख़िरी रीडिंग</string>
+    <string name="sc_dip">नई डिप रीडिंग</string>
+    <string name="sc_dip_long">नई डिप रीडिंग</string>
+    <string name="sc_stock">स्टॉक</string>
+    <string name="sc_stock_long">आज का स्टॉक</string>
     <string name="report_title">टैंक स्टॉक</string>
     <string name="line_setup">चलिए आपके टैंक सेट करें।</string>
     <string name="line_out">यह डिप इस टैंक की अधिकतम सीमा से ऊपर है।</string>

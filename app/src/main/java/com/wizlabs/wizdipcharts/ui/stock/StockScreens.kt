@@ -162,7 +162,7 @@ internal fun StockScreen(entries: List<StockEntry>, drop: Color, onBack: () -> U
                 LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
                     item {
                         StockTable(entries, Modifier.enterStagger(0)); CopyShareRow({ onCopy(text) }, { onShare(shareStockTitle, text) })
-                        ActionButton(androidx.compose.ui.res.stringResource(com.wizlabs.wizdipcharts.R.string.sheet_button), Icons.Default.Share, true, primary = false, Modifier.fillMaxWidth().padding(top = 8.dp), onSheet)
+                        ActionButton(androidx.compose.ui.res.stringResource(com.wizlabs.wizdipcharts.R.string.sheet_button), Icons.Default.DateRange, true, primary = false, Modifier.fillMaxWidth().padding(top = 8.dp), onSheet)
                     }
                     item {
                         Text(stringResource(R.string.stock_saved_note), color = pal.muted, fontSize = 12.sp, modifier = Modifier.padding(top = 14.dp, start = 4.dp))

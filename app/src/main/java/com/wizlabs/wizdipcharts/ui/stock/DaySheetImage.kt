@@ -52,11 +52,11 @@ internal object DaySheetImage {
         val num = tp(38f, INK, bold); val foot = tp(26f, MUTED, semi); val brand = tp(32f, INK, bold)
         val colW = (W - 2 * M) / 4f
 
-        val perProduct = DaySheet.productTotals(rows).filter { rows.size > 1 }
+        val perProduct = DaySheet.productTotals(rows).filter { (name, _) -> rows.count { it.product.equals(name, true) } >= 2 }
         val footerText = ctx.getString(R.string.sheet_disclaimer) + "\n" + ctx.getString(R.string.sheet_not_affiliated)
         val footLayout = StaticLayout.Builder.obtain(footerText, 0, footerText.length, foot, (W - 2 * M).toInt()).setLineSpacing(4f, 1f).build()
 
-        val headerH = 190f; val rowH = 190f; val totalH = 150f
+        val headerH = 190f; val rowH = 214f; val totalH = 178f
         val extraTotals = perProduct.size + (if (rows.size > 1) 1 else 0)
         val h = (headerH + 40f + rows.size * rowH + 20f + extraTotals * totalH + 30f + footLayout.height + 150f).toInt()
 
@@ -74,11 +74,11 @@ internal object DaySheetImage {
             c.drawText(value, x, yy + 46f, if (emphasise) tp(42f, DEEP_ORANGE, bold) else num)
         }
         rows.forEach { r ->
-            p.color = SOFT; c.drawRoundRect(RectF(M - 12f, y, W - M + 12f, y + rowH - 16f), 22f, 22f, p)
+            p.color = SOFT; c.drawRoundRect(RectF(M - 12f, y, W - M + 12f, y + rowH - 24f), 22f, 22f, p)
             val name = r.product.ifEmpty { dash }
             c.drawText(TextUtils.ellipsize(name, prod, W - 2 * M - 24f, TextUtils.TruncateAt.END).toString(), M + 4f, y + 52f, prod)
             c.drawText(TextUtils.ellipsize(r.tankLabel, sub, W - 2 * M - 24f, TextUtils.TruncateAt.END).toString(), M + 4f, y + 90f, sub)
-            val yy = y + 136f
+            val yy = y + 142f
             numberCell(ctx.getString(R.string.col_opening), v(r.opening), M + 4f, yy)
             numberCell(ctx.getString(R.string.col_receipts), v(r.receipts), M + 4f + colW, yy)
             numberCell(ctx.getString(R.string.col_sales), v(r.sales), M + 4f + 2 * colW, yy)
@@ -88,8 +88,8 @@ internal object DaySheetImage {
         y += 20f
         fun totalRow(label: String, t: SheetTotals, hasOpening: Boolean) {
             p.color = LINE; c.drawRect(M, y, W - M, y + 3f, p)
-            c.drawText(label, M + 4f, y + 52f, prod)
-            val yy = y + 108f
+            c.drawText(label, M + 4f, y + 60f, prod)
+            val yy = y + 118f
             numberCell(ctx.getString(R.string.col_opening), if (hasOpening) n.format(t.opening) else "\u2013", M + 4f, yy)
             numberCell(ctx.getString(R.string.col_receipts), n.format(t.receipts), M + 4f + colW, yy)
             numberCell(ctx.getString(R.string.col_sales), n.format(t.sales), M + 4f + 2 * colW, yy)

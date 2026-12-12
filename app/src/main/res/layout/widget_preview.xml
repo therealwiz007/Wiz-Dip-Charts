@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/widget_title"
+        android:textColor="@color/w_muted"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:textAllCaps="true" />
+
+
+    <LinearLayout style="@style/WidgetRow">
+        <ImageView style="@style/WidgetDot" android:tint="#E86A00" />
+        <TextView style="@style/WidgetName" android:text="Petrol · 20 KL" />
+        <TextView style="@style/WidgetLitres" android:text="15,001 L" />
+        <TextView style="@style/WidgetTime" android:text="9:50 AM" />
+    </LinearLayout>
+    <LinearLayout style="@style/WidgetRow">
+        <ImageView style="@style/WidgetDot" android:tint="#1D4ED8" />
+        <TextView style="@style/WidgetName" android:text="Diesel · 20 KL" />
+        <TextView style="@style/WidgetLitres" android:text="12,025 L" />
+        <TextView style="@style/WidgetTime" android:text="9:10 AM" />
+    </LinearLayout>
+    <LinearLayout style="@style/WidgetRow">
+        <ImageView style="@style/WidgetDot" android:tint="#E86A00" />
+        <TextView style="@style/WidgetName" android:text="Premium · 15 KL" />
+        <TextView style="@style/WidgetLitres" android:text="7,999 L" />
+        <TextView style="@style/WidgetTime" android:text="8:30 AM" />
+    </LinearLayout>
+</LinearLayout>

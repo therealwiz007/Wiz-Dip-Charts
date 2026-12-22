@@ -18,7 +18,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import com.wizlabs.ads.WizAds
 import com.wizlabs.update.WizUpdate
 import com.wizlabs.wizdipcharts.data.StockHistory
@@ -52,7 +51,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Edge to edge before any content; DipRoot re-applies it with the app theme's bar icon colours.
-        enableEdgeToEdge()
+        WizEdgeToEdge.apply(this, (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES)
         feel = WizFeel(this) { window.decorView }
         if (savedInstanceState == null) handleRoute(intent)
         AdsSetup.debug = BuildConfig.DEBUG

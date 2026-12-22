@@ -12,8 +12,8 @@ android {
         applicationId = "com.wizlabs.wizdipcharts"
         minSdk = 24
         targetSdk = 36
-        versionCode = 13
-        versionName = "2.2.1"
+        versionCode = 14
+        versionName = "2.2.2"
         // Ship only English and Hindi resources (drops dozens of unused library translations).
         resourceConfigurations += listOf("en", "hi")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

@@ -1,3 +1,42 @@
+# Haiku release report: Wiz Dip Charts 2.2.2 (14)
+
+Date: 2026-12-23. App-side only: Store listing, Main store listing, Graphics, Screenshots, Store settings were not opened.
+
+## Result
+- SENT to Google Play review once: Production, release `14 (2.2.2)`, staged rollout 20 %, notes en-US + hi-IN ("Display fixes and stability.").
+- Publishing overview "Changes in review": one row, `Production / 14 (2.2.2) / Start staged rollout at 20%`.
+- Google review pending (typically up to 7 days). 12 (2.2.0) stays live until 14 is approved.
+
+## Live state read before the release (Play, Wiz Dev profile)
+- Production latest release 12 (2.2.0): 178 countries, 251 installs. Publishing overview: last published 2026-12-12, no changes in review.
+- versionCode 13 (2.2.1) was never uploaded: Production and the release list show 12 as the latest.
+- Production recommendations on 12 (2.2.0): "Edge-to-edge may not display for all users", "Your app uses deprecated APIs or parameters for edge-to-edge", and "Improve your app's memory and performance with R8 optimization". No "SDK outdated" item was shown.
+
+## Checks
+- Branch `fix/dip-charts-2.2.2` @ `861dd93`. `PRE_PUBLISH_CHECK_DipCharts.md`: all PASS; NOT TESTED rows 12, 13 are marked as such (no FAIL, no unmarked rows).
+- `gradle --offline :app:testDebugUnitTest :app:assembleRelease`: 109 unit tests, 0 failures, 0 errors (read from test XML). Unsigned release APK 1,590,086 B. lintVital skipped offline.
+- applicationId `com.wizlabs.wizdipcharts`, versionCode 14, versionName 2.2.2, targetSdk 36. No `enableEdgeToEdge` call in app code (only a comment).
+- Locked paths: `git diff main..fix/dip-charts-2.2.2 -- fastlane store-assets` = `changelogs/14.txt` (en-US, hi-IN) only.
+
+## Merge and CI
+- Merged `--no-ff` into `main` as `4b41b4d`, pushed once (`a5442ee..4b41b4d`).
+- CI run `51192934853` on `4b41b4d`: success.
+- AAB: `dist/ci/Wiz Dip Charts (2.2.2).aab`, 3,534,354 B (git-ignored, under the 10 MB single-upload limit). Signer `CN=Wiz Labs, OU=Wiz Labs, O=Wiz Labs, L=Ambala, ST=Haryana, C=IN`.
+- versionCode 14 was taken from `app/build.gradle.kts` on the merged commit. It was not read from the AAB manifest bytes.
+
+## Play Console steps (all verified on the page)
+- Production > Create new release > AAB uploaded > release name `14 (2.2.2)` (auto-filled) > notes en-US + hi-IN ("provided for 2 of 2") > Next > roll-out 20 % (50 installs targeted) > Save > Publishing overview > Submit 1 change for review > "Send 1 change for review?" > Send changes for review.
+- No rejection, policy flag or warning was shown at send. Quick checks were running at the last read.
+
+## Open items
+- After approval: check Publishing overview; 100 % is due 3 days after approval if vitals are clean (row in `growth/ROLLOUT_QUEUE.md`).
+- The edge-to-edge and R8 recommendations for 14 (2.2.2) appear only once it is live; the three items above are still listed on 12 (2.2.0). Re-read them after approval.
+- NOT TESTED (per PRE_PUBLISH_CHECK): API 26-29, TalkBack, tablet.
+
+---
+
+## Previous report
+
 # Haiku release report: Wiz Dip Charts 2.2.0 (12)
 
 Status: **Changes in review.** Publishing overview shows "Changes in review" with one row: Production, "12 (2.2.0)", "Start staged rollout at 20%". Sent once on 2026-12-12. Google review is pending (typically up to 7 days). 100 % is a later step (3 days after approval if vitals are clean).

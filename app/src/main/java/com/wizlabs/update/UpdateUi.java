@@ -22,6 +22,8 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.core.view.WindowInsetsCompat;
+
 /**
  * The update dialog and the "Restart" bar, built in code (no XML, no resources), so the same
  * source works in a Views app, a Compose app and a plain-Activity WebView app (plan 3.6).
@@ -165,7 +167,9 @@ final class UpdateUi {
         if (Build.VERSION.SDK_INT >= 30) {
             return in.getInsets(WindowInsets.Type.navigationBars() | WindowInsets.Type.ime()).bottom;
         }
-        return in.getSystemWindowInsetBottom();
+        // API 26-29: androidx.core reads the same values without the deprecated platform getter.
+        return WindowInsetsCompat.toWindowInsetsCompat(in).getInsets(
+                WindowInsetsCompat.Type.navigationBars() | WindowInsetsCompat.Type.ime()).bottom;
     }
 
     private boolean motionOn() {

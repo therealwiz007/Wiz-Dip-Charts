@@ -1,21 +1,25 @@
-# SONNET -> HAIKU handoff: Wiz Dip Charts 2.2.0 (12)
-
-- **Changes:** (1) perf: charts load off the main thread, skeleton, `reportFullyDrawn`, baseline profile, Dipsy and gauge wave go still 20 s after the last touch (`engine/DipsyIdle.kt`, `ui/mascot/DipsyWake.kt`). (2) Favourite tanks (`engine/Favourites.kt`, star on main, Manage charts, Find chart). (3) Day-end stock sheet shared as a PNG card (`engine/DaySheet.kt`, `ui/stock/DaySheet*.kt`, FileProvider). (4) strings.xml for all UI + Hindi (`values-hi`, machine translated), plurals, pseudo-locales in debug. (5) WizFeel sounds (15 OGG, OFF by default) + haptics, Sounds / Vibration / Show Dipsy switches (`engine/FeelPolicy.kt`, `ui/motion/WizFeel.kt`). (6) More Wiz apps screen + "Also by Wiz: Fuel Density" row. (7) Tank stock widget (RemoteViews), static shortcuts New dip reading + Stock, route handling, resume last tank. (8) wiz-update synced 1.0 -> 1.2. (9) changelog 12, README, privacy section 4b.
-- **Branch + SHA:** `feat/dip-charts-2.2.0` from main f27bb50. Last code/docs commit before this file: b21df04; exact tip = `git rev-parse origin/feat/dip-charts-2.2.0`.
-- **Diff:** `git diff --stat main...HEAD`: 100+ files, about 2,200 insertions (mostly Kotlin, strings, OGG, QA shots). Rerun the command for the live numbers.
-- **Assets:** new `app/src/main/res/raw/sfx_*.ogg` (15, 75,919 bytes), `drawable-nodpi/family_*.webp` (5), `store-assets/qa/2026-12-12/*.png` (20), `store-assets/POLICY_CHECK.md`, `fastlane/.../changelogs/12.txt` (en-US 267, hi-IN 268 chars). Nothing replaced or deleted in the store art; listing, icon, graphics and names untouched.
-- **App:** com.wizlabs.wizdipcharts, 2.2.0 (12), minSdk 24, target/compile 36, AGP 8.9.1, Kotlin 2.1.10.
-- **Signing:** CI secrets only (KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD); nothing signed with a release key locally (emulator runs used a debug re-sign).
-- **Build:** `gradle --offline --no-daemon :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease` PASS; unsigned release APK 1.52 MB (1,590,090 bytes), sounds 75,919 bytes (<=120 KB). `lintDebug`: NOT TESTED (offline cache lacks androidx.collection-jvm 1.4.0).
-- **Tests:** 109 pass, 0 fail (80 baseline + DipsyIdle 5, Favourites 4, DaySheet 7, FeelPolicy 7, WidgetData 6); GoldenCalibration unchanged.
-- **Performance (emulator wiz35 API 35, release, 5 runs median):** cold start verify-mode 625 ms (2.1.0) -> 593 ms; speed-profile 538 -> 588 ms; idle CPU 5.2 % -> 0.0 % of one core; PSS ~27 -> 29 MB. All under targets (<1000 ms, <=3 %).
-- **Emulator checklist (version check 2.2.0 / 12 after every install; shots in `store-assets/qa/2026-12-12/`):** PASS main with favourites (01, 02), stock (03), day-end sheet (04, 05), share sheet (06), sheet image (07), Settings (08, 09), More Wiz apps (10), widget (11), shortcut routes (12, 13), Hindi main + stock (14, 15), font 2.0 (16), update card (17), Dipsy OFF (18), Dipsy reaction (19), pseudo-locale (20). NOT TESTED: launcher long-press menu itself, jank, 10 min memory, API 26/36, RTL, tablet, TalkBack, real phone, font 1.3, sounds by ear.
-- **Acceptance:** handoff section 8 targets met; every NOT TESTED line carries its reason in `store-assets/PRE_PUBLISH_CHECK.md`.
-- **Permissions diff:** none (INTERNET, ACCESS_NETWORK_STATE; AD_ID removed as before). New components: FileProvider and widget receiver, both not exported.
-- **Data:** app collects and sends nothing; sheet image stays in cacheDir/share until shared by the user; widget prefs stay on the phone. Data safety: no change.
-- **Privacy:** root `privacy-policy.html` + `app/src/main/assets/privacy-policy.html` + `PRIVACY_POLICY.md` all updated (section 4b, Last updated 12 Dec 2026). Public URL https://therealwiz007.github.io/Wiz-Dip-Charts/ serves the root file after merge.
-- **Listing:** untouched (S8/S9 N/A). Changelogs `fastlane/metadata/android/{en-US,hi-IN}/changelogs/12.txt`.
-- **sound-kit/recipes.py functions added (file is outside this repo, not committed; preset `sound-kit/presets/dipcharts.json`, seed dipcharts-2.2.0, key G):** `_tock`, `_ting`, `d_toggle_on`, `d_toggle_off`, `d_pop`, `d_delete` (unused: no delete slot), `d_error`, `d_success`, `d_reading_done`, `d_voice`, `d_happy`, `d_surprised`, `d_worried`, `d_sleepy`, `d_dizzy`, `d_signature`.
-- **Known issues:** Hindi machine translated; sounds not auditioned by ear; widget uses RemoteViews (Glance not cached); bn/ta/te/mr NOT DONE (2.3.0); master wiz-update review gap (Opus); speed-profile cold start is about 50 ms slower than 2.1.0 (still 588 ms).
-- **Release:** Production, staged 20 %, release name `12 (2.2.0)`, notes from the changelog files above. Declarations: none new. Check Production track first: if 11 (2.1.0) is still in review or at 20 %, report to Opus before creating 12. Stop at "Changes in review". Standing chart-request rule: log in CHART_REQUESTS.md, no replies this release. Full prompt: `HAIKU_COPY_PASTE_PROMPT.md`.
-- **Decisions:** see STATUS.md "2.2.0 (12)" and `store-assets/POLICY_CHECK.md`.
+# SONNET_TO_HAIKU Wiz Dip Charts 2.2.2 (14)
+- Changes: edge-to-edge through the Wiz helper (no deprecated bar APIs); update card inset via WindowInsetsCompat (master wiz-update UpdateUi fixed + copied); | 15 | ChartRequest REQUEST_EMAIL = valvetecho77@gmail.com (ChartRequestTest) | PASS | test green |. No calculation/data/permission/listing/icon/name change.
+- Repo https://github.com/therealwiz007/Wiz-Dip-Charts · local D:/Claude Code/Wiz-Dip-Charts · branch fix/dip-charts-2.2.2 (base main @ a5442ee) · tip = `git log -1` of the branch · no merge done.
+- applicationId com.wizlabs.wizdipcharts · versionName 2.2.2 · versionCode 14 · compile/target SDK 36 · previous Play 2.2.1 (13) built, not uploaded (Haiku verifies); live 2.2.0 (12)
+- Signing: CI secrets KEYSTORE_BASE64/KEYSTORE_PASSWORD/KEY_ALIAS/KEY_PASSWORD (Common.jks); local release APK unsigned. Play gets the CI AAB: verify CN=Wiz Labs and versionCode 14.
+- Build: assembleDebug + assembleRelease PASS offline (lintVital excluded, lint-gradle not cached). Unsigned release APK 1,590,086 B. Tests 109 unit tests green (GoldenCalibration byte-identical).
+- Emulator: see PRE_PUBLISH_CHECK_DipCharts.md (shots `qa/2026-12-23/`). Not tested: API 26-29, TalkBack, tablet.
+- Diff stat main..HEAD:
+```
+ README.md                                          |  3 +-
+ STATUS.md                                          |  7 +++++
+ app/build.gradle.kts                               |  4 +--
+ app/src/main/java/com/wizlabs/update/UpdateUi.java |  6 +++-
+ .../java/com/wizlabs/wizdipcharts/MainActivity.kt  |  3 +-
+ .../java/com/wizlabs/wizdipcharts/WizEdgeToEdge.kt | 35 ++++++++++++++++++++++
+ .../com/wizlabs/wizdipcharts/ui/main/DipApp.kt     |  8 ++---
+ app/src/main/res/values/themes.xml                 |  2 +-
+ fastlane/metadata/android/en-US/changelogs/14.txt  |  1 +
+ fastlane/metadata/android/hi-IN/changelogs/14.txt  |  1 +
+ 10 files changed, 57 insertions(+), 13 deletions(-)
+```
+- Locked paths proof: `git diff --stat main..HEAD -- fastlane store-assets` = only changelogs/14.txt (en-US, hi-IN).
+- Release notes: fastlane/metadata/android/en-US/changelogs/14.txt and hi-IN (Display fixes and stability.)
+- Release instructions: Production, staged 20 %, name `14 (2.2.2)`, release notes only. Do NOT open Store listing, Graphics, Main store listing or Store settings.
+- Decisions: used helper in place of enableEdgeToEdge; FD setTextZoom(100) untouched (Opus review); QA shots + checklist placed outside store-assets (locked).

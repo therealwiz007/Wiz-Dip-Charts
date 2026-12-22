@@ -1,5 +1,12 @@
 # Wiz Dip Charts STATUS
 
+## 2026-12-23 - v2.2.2 (versionCode 14) branch fix/dip-charts-2.2.2 (base main a5442ee, contains 2.2.1 (13)), app-side only
+
+- Done: WizEdgeToEdge.kt (copy of the PDF Master helper) replaces enableEdgeToEdge in MainActivity and DipApp; master wiz-update UpdateUi fixed (WindowInsetsCompat) and copied here. REQUEST_EMAIL already valvetecho77 (ChartRequestTest green).
+- Kept: all calculations and data, R8 settings, no new permission. HARD LOCK respected: fastlane diff = changelogs/14.txt only (13.txt of 2.2.1 left as is, it was never uploaded); store-assets untouched.
+- Tests 109/109 green. Emulator wiz35 API 35 debug: dumpsys versionCode=14 versionName=2.2.2 (lastUpdateTime 2026-12-23 02:26:26); first-run + main screen light/dark, gesture + 3-button, fake update card clears the bar. Shots qa/2026-12-23/. NOT TESTED: API 24-29, TalkBack, tablet, keyboard sheets. Checklist PRE_PUBLISH_CHECK_DipCharts.md.
+- Decision: lintVitalRelease skipped offline (lint-gradle not cached).
+
 ## 2.2.0 (12) full release, 2026-12-12 (branch `feat/dip-charts-2.2.0` from main f27bb50)
 
 ### Drift

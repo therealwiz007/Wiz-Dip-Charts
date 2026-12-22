@@ -112,3 +112,10 @@ None. Check Play Console after review to verify 1.10 is live.
 | Date | Installs (dashboard) | Install base | Crash rate | ANR rate | Avg rating | Source / gaps |
 |---|---|---|---|---|---|---|
 | 2026-12-06 | 198 | 89.6% | 0.00% | n/a | 5.00 | Play dashboard cards, last 28 d; crash from latest release card. Not read: 7-day stats, store performance, rating count, 1-3 star, D1/D7/D30, utm share |
+
+## KPIs 2026-12-22 (Haiku pull)
+
+| Date | Production (live) | Alpha / closed | Review / publishing | Installs 28 d (card) | Device acq. 28 d | Conversion 90 d | Avg rating | Crash | ANR | Vitals recs | Gaps |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | 12 (2.2.0) install base 82.61 % since Dec 12 | Closed testing 1.0: 5 (1.7) 0.00 % | no unpublished changes | 205 | 283 (+335 %) | 63.12 % | 5.00 | dashboard n/a; vitals 0.00 % | vitals 0.00 % | 3: edge-to-edge display / deprecated edge-to-edge APIs / R8 | MAU 273 |
+

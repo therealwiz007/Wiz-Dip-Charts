@@ -18,7 +18,7 @@ Date: 2026-12-31. Done by the main session (Sonnet), not a Haiku subagent.
 - Each new language: feature graphic + 8 phone screenshots, order 01-08 confirmed. en-US, hi-IN and ko-KR graphics not changed.
 
 ## Open items
-- 100 % rollout due 2027-01-03 if vitals are clean.
+- Raised to 100 % on 2026-12-31 at the owner's request, without the 3-day vitals wait; Play shows "Available on Google Play". Check crashes and ANRs on 2027-01-03.
 - The nine new translations have NOT been read by native speakers (review sheets: `store-assets/translation-review/`).
 - NOT TESTED: day-sheet image, shared text, widget, large font, real phone.
 

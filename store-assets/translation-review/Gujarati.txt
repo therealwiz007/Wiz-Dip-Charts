@@ -1,0 +1,46 @@
+﻿Wiz Dip Charts: Gujarati translation check
+
+Please read the translation as a petrol pump worker would. Mark anything wrong, odd or hard to understand, and write how you would say it.
+Limits: title 30 characters, short description 80.
+
+===== GUJARATI =====
+Title: Wiz Dip Charts: પેટ્રોલ પંપ
+Short: પેટ્રોલ પંપ ટાંકીનો ડિપ ચાર્ટ: ડિપ cm થી લિટર, સ્ટોક, 10–70 KL
+
+ડિપ રોડના રીડિંગ પરથી થોડી સેકન્ડમાં ટાંકીનો સ્ટોક જાણો. ડિપ સેન્ટિમીટરમાં લખો અને ડિપ ચાર્ટ (dip chart) પરથી લિટર જુઓ. પેટ્રોલ પંપ ડીલર, મેનેજર અને સ્ટાફ માટે.
+
+એપમાં શું છે
+• 10, 15, 20, 50 અને 70 KL ટાંકીના 21 ડિપ ચાર્ટ
+• ડિપ પરથી લિટર: ટેન્ક ડિપ કેલ્ક્યુલેટર (tank dip calculator), દશાંશ પણ ચાલે
+• લિટર પરથી ડિપ: ટેન્કર ખાલી કરતાં પહેલાં અને પછી
+• તમારા કાગળના ચાર્ટના 50 cm અને 100 cm ના લિટર નાખી મેળ ખાતો ચાર્ટ શોધો
+• આજનો સ્ટોક: દરેક ઇંધણનો કુલ સરવાળો, કોપી કરો કે WhatsApp પર મોકલો
+• છેલ્લા 7 દિવસના સ્ટોક રિપોર્ટ
+• તડકામાં વાંચવા મોટા આંકડા
+
+એકાઉન્ટ કે લોગિન જરૂરી નથી. ડિપ અને સ્ટોકની વિગતો તમારા ફોનમાં જ રહે છે.
+
+એપ ગુજરાતી સહિત 11 ભાષાઓમાં છે.
+
+આ Wiz Labs ની સ્વતંત્ર એપ છે; IOCL, BPCL, HPCL કે અન્ય કોઈ ઓઇલ કંપની સાથે સંકળાયેલી નથી. સત્તાવાર નોંધ પહેલાં તમારી ટાંકીના માન્ય કેલિબ્રેશન ચાર્ટ સાથે સરખાવો.
+
+===== ENGLISH, FOR REFERENCE =====
+Title: Wiz Dip Charts: Petrol pump
+Short: Petrol pump tank dip chart: dip cm to litres, stock, 10-70 KL
+
+Know your tank stock in seconds from the dip rod reading. Enter the dip in centimetres and read litres from the dip chart. For petrol pump dealers, managers and staff.
+
+What the app has
+- 21 dip charts for 10, 15, 20, 50 and 70 KL tanks
+- Dip to litres: tank dip calculator, decimals work
+- Litres to dip: before and after unloading a tanker
+- Find the matching chart by entering the litres at 50 cm and 100 cm from your paper chart
+- Today's stock: total per product, copy it or send it on WhatsApp
+- Stock reports for the last 7 days
+- Big numbers for reading in bright light
+
+No account or login. Dip and stock details stay on your phone.
+
+The app is in 11 languages, including this one.
+
+An independent app by Wiz Labs, not linked to IOCL, BPCL, HPCL or any other oil company. Check against your tank's approved calibration chart before official records.

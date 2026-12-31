@@ -1,0 +1,580 @@
+{
+ "locale": "ko-KR",
+ "theme": {
+  "bgTop": "#2B3340",
+  "bgMid": "#171B22",
+  "bgBottom": "#0E1116",
+  "glow": "#5A2E05",
+  "accentHi": "#FFA94D",
+  "accent": "#FF8A00",
+  "accentLo": "#FF8A00",
+  "stroke": "#FF8A00",
+  "chipFill": "#33200A",
+  "chipStroke": "#C25700",
+  "chipText": "#FFC078",
+  "sub": "#D5DBE4",
+  "pillFill": "#EEF2F7",
+  "pillText": "#0F141B",
+  "tileFill": "#171B22",
+  "tileStroke": "#3A4556",
+  "rim": "#5B6B7F",
+  "glowStroke": "rgba(255,138,0,.28)",
+  "motif": "survey"
+ },
+ "feature": {
+  "eyebrow": "주유소 탱크 검척표",
+  "headline": [
+   "탱크 검척 cm를",
+   "바로 리터로"
+  ],
+  "subline": "10~70 KL 탱크용 검척표 21종.",
+  "chips": [
+   "재고 보고",
+   "검척표 찾기",
+   "계정 불필요"
+  ],
+  "icon": "../icon-512.png",
+  "cards": [
+   {
+    "raw": "raw/en-US/01.png",
+    "crop": [
+     45,
+     691,
+     990,
+     358
+    ],
+    "at": [
+     600,
+     44
+    ],
+    "width": 392,
+    "tilt": 0,
+    "radius": 21
+   },
+   {
+    "raw": "raw/en-US/01.png",
+    "crop": [
+     45,
+     1271,
+     990,
+     263
+    ],
+    "at": [
+     600,
+     196
+    ],
+    "width": 392,
+    "tilt": 0,
+    "radius": 21
+   },
+   {
+    "raw": "raw/en-US/01.png",
+    "crop": [
+     45,
+     1577,
+     990,
+     345
+    ],
+    "at": [
+     600,
+     314
+    ],
+    "width": 392,
+    "tilt": 0,
+    "radius": 21
+   }
+  ],
+  "lang": "ko"
+ },
+ "shots": [
+  {
+   "eyebrow": "주유소 탱크 검척표",
+   "headline": [
+    "탱크 검척 cm를",
+    "바로 리터로"
+   ],
+   "subline": [
+    "검척값을 입력하고 내 탱크의",
+    "검척표에서 리터를 확인하세요."
+   ],
+   "screen": "raw/en-US/05clean.png",
+   "cards": [
+    {
+     "raw": "raw/en-US/01.png",
+     "crop": [
+      45,
+      691,
+      990,
+      358
+     ],
+     "at": [
+      71,
+      846
+     ],
+     "width": 938,
+     "tilt": 0,
+     "radius": 51
+    },
+    {
+     "raw": "raw/en-US/01.png",
+     "crop": [
+      45,
+      1271,
+      990,
+      263
+     ],
+     "at": [
+      71,
+      1198
+     ],
+     "width": 938,
+     "tilt": 0,
+     "radius": 51
+    },
+    {
+     "raw": "raw/en-US/01.png",
+     "crop": [
+      45,
+      1577,
+      990,
+      345
+     ],
+     "at": [
+      71,
+      1460
+     ],
+     "width": 938,
+     "tilt": 0,
+     "radius": 51
+    }
+   ],
+   "pills": [
+    {
+     "icon": "tick",
+     "text": "계정 불필요",
+     "at": [
+      60,
+      1822
+     ],
+     "right": false
+    },
+    {
+     "icon": "file",
+     "text": "검척표 앱 내장",
+     "at": [
+      1020,
+      1822
+     ],
+     "right": true
+    }
+   ],
+   "fade": 1100,
+   "lang": "ko"
+  },
+  {
+   "eyebrow": "검척표 21종 · 10~70 KL",
+   "headline": [
+    "내 탱크에 맞는",
+    "검척표 찾기"
+   ],
+   "subline": [
+    "종이 검척표의 측정값 2개를 입력하면",
+    "앱이 일치하는 검척표를 찾아 줍니다."
+   ],
+   "screen": "raw/en-US/02clean.png",
+   "cards": [
+    {
+     "raw": "raw/en-US/02clean.png",
+     "crop": [
+      24,
+      573,
+      1032,
+      413
+     ],
+     "at": [
+      71,
+      852
+     ],
+     "width": 938,
+     "tilt": 0
+    },
+    {
+     "raw": "raw/en-US/02.png",
+     "crop": [
+      45,
+      1111,
+      990,
+      510
+     ],
+     "at": [
+      71,
+      1296
+     ],
+     "width": 938,
+     "tilt": 0,
+     "radius": 51
+    }
+   ],
+   "pills": [
+    {
+     "icon": "tick",
+     "text": "내 검척표와 꼭 대조하세요",
+     "at": [
+      60,
+      1808
+     ],
+     "right": false
+    }
+   ],
+   "fade": 1142,
+   "lang": "ko"
+  },
+  {
+   "eyebrow": "오늘의 재고 보고",
+   "headline": [
+    "모든 탱크 재고를",
+    "보고서 하나로"
+   ],
+   "subline": [
+    "탱크별 리터와 유종별 합계.",
+    "복사하거나 WhatsApp으로 공유하세요."
+   ],
+   "screen": "raw/en-US/03.png",
+   "cards": [
+    {
+     "raw": "raw/en-US/03.png",
+     "crop": [
+      45,
+      301,
+      990,
+      936
+     ],
+     "at": [
+      100,
+      852
+     ],
+     "width": 880,
+     "tilt": 0,
+     "radius": 48
+    },
+    {
+     "raw": "raw/en-US/03.png",
+     "crop": [
+      24,
+      1260,
+      1032,
+      166
+     ],
+     "at": [
+      100,
+      1699
+     ],
+     "width": 880,
+     "tilt": 0
+    }
+   ],
+   "pills": [],
+   "headlineMax": 1010,
+   "fade": 1599,
+   "lang": "ko"
+  },
+  {
+   "eyebrow": "올인원",
+   "headline": [
+    "탱크 검척에",
+    "필요한 모든 것"
+   ],
+   "subline": [
+    "주유소 사장, 관리자, 직원을 위한 앱.",
+    "검척표, 재고, 기록을 한곳에."
+   ],
+   "screen": "raw/en-US/01.png",
+   "cards": [],
+   "noPhone": true,
+   "tiles": [
+    [
+     "target",
+     "검척값 → 리터",
+     "87.4 같은 소수점 가능"
+    ],
+    [
+     "repeat",
+     "리터 → 검척값",
+     "하역 전과 후"
+    ],
+    [
+     "layers",
+     "검척표 21종",
+     "10·15·20·50·70 KL"
+    ],
+    [
+     "sheet",
+     "오늘의 재고",
+     "유종별 합계"
+    ],
+    [
+     "file",
+     "WhatsApp 보고",
+     "재고를 텍스트로 공유"
+    ],
+    [
+     "clock",
+     "재고 기록",
+     "최근 7일"
+    ],
+    [
+     "tile",
+     "남은 공간",
+     "채움 %와 여유 리터"
+    ],
+    [
+     "star",
+     "내 탱크",
+     "탱크별 이름 지정"
+    ]
+   ],
+   "pills": [
+    {
+     "icon": "tick",
+     "text": "계정 불필요",
+     "at": [
+      60,
+      1700
+     ],
+     "right": false
+    },
+    {
+     "icon": "file",
+     "text": "재고는 휴대폰에 저장",
+     "at": [
+      1020,
+      1700
+     ],
+     "right": true
+    }
+   ],
+   "lang": "ko"
+  },
+  {
+   "eyebrow": "리터 → 검척값",
+   "headline": [
+    "리터를 입력하면",
+    "검척값 확인"
+   ],
+   "subline": [
+    "탱크로리 하역 전후에 읽혀야 할",
+    "검척값을 확인하세요."
+   ],
+   "screen": "raw/en-US/05clean.png",
+   "cards": [
+    {
+     "raw": "raw/en-US/05clean.png",
+     "crop": [
+      45,
+      1094,
+      990,
+      132
+     ],
+     "at": [
+      71,
+      1108
+     ],
+     "width": 938,
+     "tilt": 0,
+     "radius": 51
+    },
+    {
+     "raw": "raw/en-US/05clean.png",
+     "crop": [
+      45,
+      1271,
+      990,
+      263
+     ],
+     "at": [
+      71,
+      1254
+     ],
+     "width": 938,
+     "tilt": 0,
+     "radius": 51
+    },
+    {
+     "raw": "raw/en-US/05clean.png",
+     "crop": [
+      45,
+      1577,
+      990,
+      345
+     ],
+     "at": [
+      71,
+      1518
+     ],
+     "width": 938,
+     "tilt": 0,
+     "radius": 51
+    }
+   ],
+   "pills": [],
+   "fade": 1148,
+   "lang": "ko"
+  },
+  {
+   "eyebrow": "내 검척표",
+   "headline": [
+    "내 탱크만 골라",
+    "원하는 이름으로"
+   ],
+   "subline": [
+    "주유소에서 쓰는 검척표를 고르고",
+    "탱크마다 유종 이름을 붙이세요."
+   ],
+   "screen": "raw/en-US/06.png",
+   "cards": [
+    {
+     "raw": "raw/en-US/06.png",
+     "crop": [
+      45,
+      789,
+      990,
+      383
+     ],
+     "at": [
+      115,
+      850
+     ],
+     "width": 850,
+     "tilt": 0,
+     "radius": 46
+    },
+    {
+     "raw": "raw/en-US/06.png",
+     "crop": [
+      45,
+      1199,
+      990,
+      383
+     ],
+     "at": [
+      115,
+      1192
+     ],
+     "width": 850,
+     "tilt": 0,
+     "radius": 46
+    },
+    {
+     "raw": "raw/en-US/06.png",
+     "crop": [
+      45,
+      1609,
+      990,
+      383
+     ],
+     "at": [
+      115,
+      1534
+     ],
+     "width": 850,
+     "tilt": 0,
+     "radius": 46
+    }
+   ],
+   "pills": [],
+   "fade": 1094,
+   "lang": "ko"
+  },
+  {
+   "eyebrow": "재고 기록",
+   "headline": [
+    "지난 7일",
+    "재고 돌아보기"
+   ],
+   "subline": [
+    "하루하루의 재고 보고서가 휴대폰에 저장됩니다.",
+    "날짜를 열어 다시 공유하세요."
+   ],
+   "screen": "raw/en-US/07.png",
+   "cards": [
+    {
+     "raw": "raw/en-US/07.png",
+     "crop": [
+      24,
+      279,
+      1032,
+      1072
+     ],
+     "at": [
+      90,
+      852
+     ],
+     "width": 900,
+     "tilt": 0
+    }
+   ],
+   "pills": [
+    {
+     "icon": "tick",
+     "text": "자동 저장",
+     "at": [
+      60,
+      1822
+     ],
+     "right": false
+    }
+   ],
+   "fade": 1702,
+   "lang": "ko"
+  },
+  {
+   "eyebrow": "큰 숫자",
+   "headline": [
+    "밝은 곳에서도",
+    "읽기 쉽게"
+   ],
+   "subline": [
+    "검척값과 리터를 1.5배 크게.",
+    "라이트·다크 테마."
+   ],
+   "screen": "raw/en-US/08dark.png",
+   "cards": [
+    {
+     "raw": "raw/en-US/08.png",
+     "crop": [
+      45,
+      1271,
+      990,
+      326
+     ],
+     "at": [
+      71,
+      1100
+     ],
+     "width": 938,
+     "tilt": 0,
+     "radius": 51
+    },
+    {
+     "raw": "raw/en-US/08.png",
+     "crop": [
+      45,
+      1640,
+      990,
+      425
+     ],
+     "at": [
+      71,
+      1424
+     ],
+     "width": 938,
+     "tilt": 0,
+     "radius": 51
+    }
+   ],
+   "pills": [],
+   "fade": 1324,
+   "lang": "ko"
+  }
+ ]
+}

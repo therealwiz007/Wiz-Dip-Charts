@@ -1,3 +1,31 @@
+# Haiku release report: Wiz Dip Charts 2.3.0 (15)
+
+Date: 2026-12-31. Done by the main session (Sonnet), not a Haiku subagent.
+
+## Result
+- SENT to Google Play review: 14 changes. Production `15 (2.3.0)` staged at 20 %; store listing: nine new languages added (bn-BD, mr-IN, te-IN, ta-IN, gu, ur, kn-IN, ml-IN, pa); en-US and hi-IN short and full descriptions changed.
+- Release notes in 12 of 12 languages (ko-KR note written at release time, not in `fastlane/metadata`).
+- Google quick checks were still running at the last read. Review pending; 2.2.2 (14) stays live until approval.
+
+## Build
+- Merged `--no-ff` into `main` as `a06cf3d`, pushed; CI built the signed AAB.
+- AAB: `dist/ci/Wiz Dip Charts (2.3.0) AAB/Wiz Dip Charts (2.3.0).aab`, 3,584,252 B. Signer `CN=Wiz Labs`. Play read it as 15 (2.3.0), target SDK 36, no supported devices dropped.
+- Play warning (1): no native debug symbols uploaded.
+
+## Checks
+- Unit tests passed locally and in CI. CI release APK installed on an API 35 emulator and opened in bn-BD and ur with no crash; other languages were not opened on the release build.
+- Listing text for all 11 imported languages matched the repo (checksum per field).
+- Each new language: feature graphic + 8 phone screenshots, order 01-08 confirmed. en-US, hi-IN and ko-KR graphics not changed.
+
+## Open items
+- 100 % rollout due 3 days after approval if vitals are clean.
+- The nine new translations have NOT been read by native speakers (review sheets: `store-assets/translation-review/`).
+- NOT TESTED: day-sheet image, shared text, widget, large font, real phone.
+
+---
+
+## Previous report
+
 # Haiku release report: Wiz Dip Charts 2.2.2 (14)
 
 Date: 2026-12-23. App-side only: Store listing, Main store listing, Graphics, Screenshots, Store settings were not opened.

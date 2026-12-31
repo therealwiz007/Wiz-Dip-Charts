@@ -1,5 +1,7 @@
 package com.wizlabs.wizdipcharts.ui.stock
 
+import com.wizlabs.wizdipcharts.engine.latinDigits
+import com.wizlabs.wizdipcharts.engine.numberFormat
 import android.text.format.DateFormat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -58,7 +60,6 @@ import com.wizlabs.wizdipcharts.ui.motion.backPeek
 import com.wizlabs.wizdipcharts.ui.motion.enterStagger
 import com.wizlabs.wizdipcharts.ui.theme.DipType
 import com.wizlabs.wizdipcharts.ui.theme.LocalPal
-import java.text.DecimalFormat
 import java.util.Date
 
 private val editsSaver = Saver<SnapshotStateMap<String, String>, ArrayList<String>>(
@@ -66,7 +67,7 @@ private val editsSaver = Saver<SnapshotStateMap<String, String>, ArrayList<Strin
     restore = { l -> mutableStateMapOf<String, String>().apply { for (i in 0 until l.size - 1 step 2) put(l[i], l[i + 1]) } },
 )
 
-private val plain = DecimalFormat("0.#")
+private val plain = numberFormat("0.#")
 
 /**
  * Day-end sheet: today's dips become closing stock, opening comes from the last saved earlier day, and the dealer types
@@ -82,7 +83,7 @@ internal fun DaySheetScreen(
     WizBackHandler("sheet", onBack = onBack)
     val edits = rememberSaveable(saver = editsSaver) { mutableStateMapOf<String, String>() }
     val rows = DaySheet.rows(entries, earlier, todayKey, edits)
-    val dateLabel = remember { DateFormat.getLongDateFormat(ctx).format(Date()) }
+    val dateLabel = remember { DateFormat.getLongDateFormat(ctx).format(Date()).latinDigits() }
 
     fun fieldText(r: SheetRow, key: String, value: Double?): String = edits["${r.tankId}|$key"] ?: value?.let { plain.format(it) }.orEmpty()
     fun fillSales() {
@@ -143,7 +144,7 @@ private fun SheetField(label: String, value: String, modifier: Modifier, onChang
         Text(label.uppercase(), color = pal.muted, fontSize = 10.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, letterSpacing = 0.5.sp, maxLines = 1)
         BasicTextField(
             value = value,
-            onValueChange = { new -> if (new.length <= 9 && new.all { it.isDigit() || it == '.' || it == ',' }) onChange(new) },
+            onValueChange = { raw -> val new = raw.latinDigits(); if (new.length <= 9 && new.all { it.isDigit() || it == '.' || it == ',' }) onChange(new) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
             textStyle = DipType.mono.copy(color = pal.text, fontSize = 18.sp),

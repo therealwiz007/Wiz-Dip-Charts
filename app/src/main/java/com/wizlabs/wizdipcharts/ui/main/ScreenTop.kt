@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -27,7 +27,7 @@ import com.wizlabs.wizdipcharts.ui.theme.LocalPal
 internal fun ScreenTop(title: String, subtitle: String?, onBack: () -> Unit, trailing: @Composable RowScope.() -> Unit = {}) {
     val pal = LocalPal.current
     Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) { Icon(Icons.Default.ArrowBack, stringResource(R.string.nav_back), tint = pal.text) }
+        IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.nav_back), tint = pal.text) }
         Column(Modifier.weight(1f).padding(start = 4.dp)) {
             Text(title, color = pal.text, style = DipType.h1)
             if (subtitle != null) Text(subtitle, color = pal.muted, fontSize = 13.sp)

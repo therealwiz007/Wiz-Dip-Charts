@@ -1,5 +1,7 @@
 package com.wizlabs.wizdipcharts.ui.charts
 
+import com.wizlabs.wizdipcharts.engine.latinDigits
+import com.wizlabs.wizdipcharts.engine.numberFormat
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.ui.res.stringResource
 import com.wizlabs.wizdipcharts.R
@@ -80,14 +82,13 @@ import com.wizlabs.wizdipcharts.ui.motion.pressClick
 import com.wizlabs.wizdipcharts.ui.theme.DipType
 import com.wizlabs.wizdipcharts.ui.theme.LocalPal
 import kotlinx.coroutines.delay
-import java.text.DecimalFormat
 import kotlin.math.abs
 
 /** The two dips a dealer reads off their own printed chart. */
 private val FIND_DIPS = listOf(50, 100)
 private const val EXACT_L = 1.0   // mean difference treated as the same chart
 private const val CLOSE_L = 10.0  // still worth a look
-private val litreFmt = DecimalFormat("#,##0.0")
+private val litreFmt = numberFormat("#,##0.0")
 
 /** Small "DW N/A" pill for charts whose source states no deadwood. */
 @Composable
@@ -216,7 +217,7 @@ private fun ReadingField(label: String, value: String, modifier: Modifier, onCha
         Row(verticalAlignment = Alignment.CenterVertically) {
             BasicTextField(
                 value = value,
-                onValueChange = { new -> if (new.length <= 9 && new.all { it.isDigit() || it == '.' || it == ',' }) onChange(new) },
+                onValueChange = { raw -> val new = raw.latinDigits(); if (new.length <= 9 && new.all { it.isDigit() || it == '.' || it == ',' }) onChange(new) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
                 textStyle = DipType.dipInput.copy(color = pal.text, fontSize = 26.sp, lineHeight = 30.sp),

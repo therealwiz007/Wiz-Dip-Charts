@@ -1,5 +1,6 @@
 package com.wizlabs.wizdipcharts.ui.stock
 
+import com.wizlabs.wizdipcharts.engine.latinDigits
 import android.text.format.DateUtils
 import androidx.compose.ui.res.stringResource
 import com.wizlabs.wizdipcharts.R
@@ -99,7 +100,7 @@ internal fun StockTable(entries: List<StockEntry>, modifier: Modifier = Modifier
                         )
                     }
                     Text(e.tankLabel, color = pal.muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text("${dipFmt.format(e.dip)} cm · ${timeFmt.format(Date(e.at))}", color = pal.muted, fontSize = 12.sp)
+                    Text("${dipFmt.format(e.dip)} cm · ${timeFmt.format(Date(e.at)).latinDigits()}", color = pal.muted, fontSize = 12.sp)
                 }
                 Text("${volFmt0.format(e.volume)} L", color = pal.text, style = DipType.mono.copy(fontSize = 18.sp), textAlign = TextAlign.End)
             }
@@ -179,7 +180,7 @@ private fun dayLabel(ctx: android.content.Context, day: String, history: StockHi
     if (day == today) return ctx.getString(R.string.today)
     if (day == yesterday) return ctx.getString(R.string.yesterday)
     val d = SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(day) ?: return day
-    return SimpleDateFormat("EEE, d MMM", Locale.getDefault()).format(d)
+    return SimpleDateFormat("EEE, d MMM", Locale.getDefault()).format(d).latinDigits()
 }
 
 /** Stock history (handoff 12.4): the last 7 saved days, tap for a read-only report you can share. */

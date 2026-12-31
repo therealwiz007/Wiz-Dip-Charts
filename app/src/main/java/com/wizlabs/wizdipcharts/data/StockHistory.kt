@@ -1,5 +1,6 @@
 package com.wizlabs.wizdipcharts.data
 
+import com.wizlabs.wizdipcharts.engine.latinDigits
 import java.io.File
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
@@ -50,7 +51,7 @@ object StockFormat {
                 totals.forEach { (p, l) -> append(labels.total(p)).append(": ").append(vol.format(l)).append(" L\n") }
             }
             append("\nWiz Dip Charts")
-        }
+        }.latinDigits()
     }
 }
 

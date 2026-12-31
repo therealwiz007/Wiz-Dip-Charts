@@ -1,5 +1,6 @@
 package com.wizlabs.wizdipcharts.ui.main
 
+import com.wizlabs.wizdipcharts.engine.numberFormat
 import android.content.res.Configuration
 import androidx.compose.ui.res.stringResource
 import com.wizlabs.wizdipcharts.R
@@ -90,11 +91,10 @@ import com.wizlabs.wizdipcharts.ui.motion.pressClick
 import com.wizlabs.wizdipcharts.ui.theme.DipType
 import com.wizlabs.wizdipcharts.ui.theme.LocalPal
 import kotlinx.coroutines.delay
-import java.text.DecimalFormat
 
-internal val volFmt = DecimalFormat("#,##0.0")
-internal val volFmt0 = DecimalFormat("#,##0")
-internal val dipFmt = DecimalFormat("0.0")
+internal val volFmt = numberFormat("#,##0.0")
+internal val volFmt0 = numberFormat("#,##0")
+internal val dipFmt = numberFormat("0.0")
 
 /** Everything the main screen needs from the app shell. */
 internal class MainActions(
@@ -129,6 +129,7 @@ internal fun MainScreen(
     actions: MainActions,
 ) {
     val pal = LocalPal.current
+    val context = androidx.compose.ui.platform.LocalContext.current
     val shareReadingTitle = stringResource(R.string.share_reading)
     val tank = state.tank
     val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
@@ -231,7 +232,7 @@ internal fun MainScreen(
                         space = ok?.let { capacity(tank) - it.netVolume },
                         tank = tank, big = state.bigNumbers,
                         onCopy = { ok?.let { actions.onCopy(volFmt.format(it.netVolume)) } },
-                        onShare = { ok?.let { actions.onShare(shareReadingTitle, "${tankLine(state, tank)}\nDip ${dipText.replace(',', '.')} cm = ${volFmt.format(it.netVolume)} L") } },
+                        onShare = { ok?.let { actions.onShare(shareReadingTitle, "${tankLine(state, tank)}\n${context.getString(R.string.share_dip_line, dipText.replace(',', '.'), volFmt.format(it.netVolume))}") } },
                     )
                 } else {
                     val ok = back as? DipForVolumeResult.Ok
@@ -248,7 +249,7 @@ internal fun MainScreen(
                         space = ok?.let { capacity(tank) - it.chartVolume },
                         tank = tank, big = state.bigNumbers,
                         onCopy = { ok?.let { actions.onCopy(dipFmt.format(it.dipCm)) } },
-                        onShare = { ok?.let { actions.onShare(shareReadingTitle, "${tankLine(state, tank)}\n${volFmt.format(it.chartVolume)} L = dip ${dipFmt.format(it.dipCm)} cm") } },
+                        onShare = { ok?.let { actions.onShare(shareReadingTitle, "${tankLine(state, tank)}\n${context.getString(R.string.share_vol_line, volFmt.format(it.chartVolume), dipFmt.format(it.dipCm))}") } },
                     )
                 }
             }
@@ -434,7 +435,7 @@ private fun ResultCard(
         }
         Row(Modifier.fillMaxWidth().padding(top = 8.dp).heightIn(min = 20.dp)) {
             if (fill != null && space != null) {
-                Text(stringResource(R.string.result_full, DecimalFormat("0").format((fill * 100).coerceIn(0f, 100f))), color = pal.text, style = DipType.h2.copy(fontSize = 15.sp), modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.result_full, numberFormat("0").format((fill * 100).coerceIn(0f, 100f))), color = pal.text, style = DipType.h2.copy(fontSize = 15.sp), modifier = Modifier.weight(1f))
                 Text(stringResource(R.string.result_space, volFmt0.format(space.coerceAtLeast(0.0))), color = pal.text, style = DipType.h2.copy(fontSize = 15.sp))
             } else {
                 Text(stringResource(R.string.result_waiting), color = pal.muted, fontSize = 13.sp)

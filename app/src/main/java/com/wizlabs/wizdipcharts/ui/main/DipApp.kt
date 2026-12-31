@@ -113,8 +113,6 @@ import kotlinx.coroutines.withContext
 private const val APP_ID = "com.wizlabs.wizdipcharts"
 private const val SHARE_LINK = "https://play.google.com/store/apps/details?id=$APP_ID"
 private const val SHARE_APP_LINK = "$SHARE_LINK&referrer=utm_source%3Dshare%26utm_medium%3Ddipcharts"
-private const val SHARE_APP_TEXT =
-    "Wiz Dip Charts: tank dip chart on your phone. Dip (cm) to litres for 10-70 KL tanks. टैंक डिप चार्ट ऐप। $SHARE_APP_LINK"
 
 /** Screens, as saved strings so the stack survives rotation. */
 private object S { const val MAIN = "main"; const val STOCK = "stock"; const val HISTORY = "history"; const val SHEET = "sheet"; const val MORE = "more"; const val MANAGE = "manage"
@@ -252,7 +250,7 @@ private fun DipApp(state: DipState, history: StockHistory, startScreen: String?,
     val actions = remember(state) {
         MainActions(
             onOpenStock = { push(S.STOCK) }, onOpenManage = { push(S.MANAGE) }, onOpenFind = { push(S.FIND) }, onOpenAbout = { push(S.ABOUT) },
-            onOpenHistory = { push(S.HISTORY) }, onShareApp = { shareIntent(context, context.getString(R.string.menu_share_app), SHARE_APP_TEXT) }, onRate = { rateApp(context) },
+            onOpenHistory = { push(S.HISTORY) }, onShareApp = { shareIntent(context, context.getString(R.string.menu_share_app), context.getString(R.string.share_app_text, SHARE_APP_LINK)) }, onRate = { rateApp(context) },
             onRename = { t -> renameId = t.id; renameValue = state.productOf(t) },
             onCopy = ::copy, onShare = ::shareText,
             onHaptic = { feel.tick() },
@@ -306,7 +304,7 @@ private fun DipApp(state: DipState, history: StockHistory, startScreen: String?,
                 S.ABOUT -> AboutScreen(state, ::pop, { push(S.PRIVACY) }, { rateApp(context) },
                     { startMailOrCopy(context, feedbackIntents(context)) { toast = it; toastKey++ } },
                     { requestSeed = ChartRequestSeed(null, null, null) },
-                    { shareIntent(context, context.getString(R.string.menu_share_app), SHARE_APP_TEXT) }, { push(S.MORE) })
+                    { shareIntent(context, context.getString(R.string.menu_share_app), context.getString(R.string.share_app_text, SHARE_APP_LINK)) }, { push(S.MORE) })
                 S.MORE -> MoreWizAppsScreen(::pop)
                 S.PRIVACY -> PrivacyScreen(::pop)
                 "emotions" -> EmotionSheet(drop)  // reachable only from the debug seed (`--es screen emotions`)

@@ -50,19 +50,19 @@
     <string name="mode_vol_to_dip">मात्रा → डिप</string>
     <string name="label_dip">डिप</string>
     <string name="label_volume">मात्रा</string>
-    <string name="hint_max_dip">अधिकतम %1$d cm</string>
+    <string name="hint_max_dip">अधिकतम %1$s cm</string>
     <string name="hint_max_vol">अधिकतम %1$s L</string>
     <string name="msg_enter_dip">मात्रा देखने के लिए डिप दर्ज करें</string>
     <string name="msg_enter_volume">डिप देखने के लिए मात्रा दर्ज करें</string>
     <string name="msg_invalid">सही संख्या दर्ज करें</string>
-    <string name="msg_dip_over">डिप इस टैंक की अधिकतम %1$d cm से ऊपर है</string>
+    <string name="msg_dip_over">डिप इस टैंक की अधिकतम %1$s cm से ऊपर है</string>
     <string name="msg_vol_over">टैंक की क्षमता %1$s L से अधिक</string>
     <string name="main_disclaimer">चार्ट की मात्रा जैसी छपी है वैसी ही दिखाई गई है। डेडवुड केवल जानकारी के लिए है, घटाया नहीं गया।</string>
     <string name="result_waiting">रीडिंग का इंतज़ार</string>
     <string name="result_full">%1$s%% भरा</string>
     <string name="result_space">खाली जगह %1$s L</string>
-    <string name="result_p1p2_max">P1 %1$d cm · P2 %2$d cm · अधिकतम डिप %3$d cm</string>
-    <string name="result_p1p2_dw">P1 %1$d cm · P2 %2$d cm · DW: %3$s</string>
+    <string name="result_p1p2_max">P1 %1$s cm · P2 %2$s cm · अधिकतम डिप %3$s cm</string>
+    <string name="result_p1p2_dw">P1 %1$s cm · P2 %2$s cm · DW: %3$s</string>
     <string name="dw_na">लागू नहीं</string>
     <string name="share_reading">रीडिंग शेयर करें</string>
     <string name="share_stock">स्टॉक शेयर करें</string>
@@ -80,7 +80,7 @@
     <string name="yesterday">कल</string>
     <string name="stock_history">स्टॉक इतिहास</string>
     <string name="read_only_report">केवल देखने वाली रिपोर्ट</string>
-    <string name="last_saved_days">पिछले %1$d सेव किए दिन</string>
+    <string name="last_saved_days">पिछले %1$s सेव किए दिन</string>
     <string name="no_saved_days">अभी कोई सेव किया दिन नहीं।</string>
     <string name="saved_days_hint">हर दिन का स्टॉक यहाँ अपने-आप सेव होता है।</string>
     <string name="about_big_sub">धूप में पढ़ने के लिए डिप बॉक्स और नतीजा 1.5× बड़ा</string>
@@ -93,11 +93,11 @@
     <string name="send_feedback">फ़ीडबैक भेजें</string>
     <string name="request_chart">डिप चार्ट का अनुरोध करें</string>
     <string name="share_this_app">यह ऐप शेयर करें</string>
-    <string name="about_version">संस्करण %1$s (%2$d)</string>
+    <string name="about_version">संस्करण %1$s (%2$s)</string>
     <string name="about_disclaimer">चार्ट उन्हीं स्रोतों के अनुसार दिखाए गए हैं जो हर चार्ट पर लिखे हैं। हमेशा अपने स्टेशन के कैलिब्रेशन चार्ट से मिलान करें।</string>
     <string name="save">सेव करें</string>
     <string name="manage_none">कोई नहीं चुना · सभी चार्ट दिखेंगे</string>
-    <string name="manage_picked">%1$d चुने गए। अपने आउटलेट के चार्ट चुनें और हर उत्पाद का नाम लिखें।</string>
+    <string name="manage_picked">%1$s चुने गए। अपने आउटलेट के चार्ट चुनें और हर उत्पाद का नाम लिखें।</string>
     <string name="all">सभी</string>
     <string name="manage_not_sure">पक्का नहीं कि आपका चार्ट कौन सा है?</string>
     <string name="manage_find_sub">दो रीडिंग से अपना चार्ट खोजें</string>
@@ -105,7 +105,7 @@
     <string name="manage_send_chart">हमें उसका चार्ट भेजें</string>
     <string name="manage_not_listed_desc">टैंक सूची में नहीं है? हमें उसका चार्ट भेजें</string>
     <string name="picked_suffix">, चुना गया</string>
-    <string name="manage_p1p2">P1 %1$d · P2 %2$d · अधिकतम डिप %3$d cm</string>
+    <string name="manage_p1p2">P1 %1$s · P2 %2$s · अधिकतम डिप %3$s cm</string>
     <string name="source_label">स्रोत: %1$s</string>
     <string name="product_hint">उत्पाद का नाम, जैसे Petrol</string>
     <string name="no_dw">DW नहीं</string>
@@ -117,7 +117,7 @@
     <string name="find_at100">डिप 100 cm पर</string>
     <string name="find_st_pick">शुरू करने के लिए टैंक का आकार चुनें।</string>
     <string name="find_st_enter">अपने चार्ट की दोनों रीडिंग लिखें।</string>
-    <string name="find_st_none_kl">%1$d KL के चार्ट अभी लाइब्रेरी में नहीं हैं।</string>
+    <string name="find_st_none_kl">%1$s KL के चार्ट अभी लाइब्रेरी में नहीं हैं।</string>
     <string name="find_st_exact">मिल गया। मेल खाता चार्ट मेरे चार्ट में जोड़ें।</string>
     <string name="find_st_close">करीब का मेल। रीडिंग जाँचें, फिर सबसे नज़दीकी चार्ट चुनें।</string>
     <string name="find_st_nomatch">इन रीडिंग से कोई चार्ट नहीं मिलता। संख्याएँ जाँचें, या हो सकता है चार्ट ऐप में अभी नहीं है।</string>
@@ -126,7 +126,7 @@
     <string name="tag_exact">बिल्कुल मेल</string>
     <string name="tag_close">करीब</string>
     <string name="tag_different">अलग चार्ट</string>
-    <string name="dip_at">डिप %1$d cm</string>
+    <string name="dip_at">डिप %1$s cm</string>
     <string name="same_as_yours">आपके जैसा ही</string>
     <string name="vs_yours">आपसे %1$s L</string>
     <string name="in_my_charts">मेरे चार्ट में</string>
@@ -163,15 +163,18 @@
     <string name="line_no_match">इन रीडिंग से कोई चार्ट नहीं मिलता।</string>
     <string name="line_yesterday">कल का स्टॉक सेव है।</string>
     <plurals name="tanks_dipped">
-        <item quantity="one">%1$d टैंक की डिप ली गई</item>
-        <item quantity="other">%1$d टैंक की डिप ली गई</item>
+        <item quantity="one">%1$s टैंक की डिप ली गई</item>
+        <item quantity="other">%1$s टैंक की डिप ली गई</item>
     </plurals>
     <plurals name="tanks_count">
-        <item quantity="one">%1$d टैंक</item>
-        <item quantity="other">%1$d टैंक</item>
+        <item quantity="one">%1$s टैंक</item>
+        <item quantity="other">%1$s टैंक</item>
     </plurals>
     <plurals name="tanks_added">
-        <item quantity="one">%1$d टैंक जोड़ा गया</item>
-        <item quantity="other">%1$d टैंक जोड़े गए</item>
+        <item quantity="one">%1$s टैंक जोड़ा गया</item>
+        <item quantity="other">%1$s टैंक जोड़े गए</item>
     </plurals>
+    <string name="share_dip_line">डिप %1$s cm = %2$s L</string>
+    <string name="share_vol_line">%1$s L = डिप %2$s cm</string>
+    <string name="share_app_text">Wiz Dip Charts: फ़ोन पर टैंक डिप चार्ट। 10-70 KL टैंक के लिए डिप (cm) से लीटर। %1$s</string>
 </resources>

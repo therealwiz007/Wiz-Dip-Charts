@@ -1,0 +1,571 @@
+{
+ "locale": "en-US",
+ "theme": {
+  "bgTop": "#2B3340",
+  "bgMid": "#171B22",
+  "bgBottom": "#0E1116",
+  "glow": "#5A2E05",
+  "accentHi": "#FFA94D",
+  "accent": "#FF8A00",
+  "accentLo": "#FF8A00",
+  "stroke": "#FF8A00",
+  "chipFill": "#33200A",
+  "chipStroke": "#C25700",
+  "chipText": "#FFC078",
+  "sub": "#D5DBE4",
+  "pillFill": "#EEF2F7",
+  "pillText": "#0F141B",
+  "tileFill": "#171B22",
+  "tileStroke": "#3A4556",
+  "rim": "#5B6B7F",
+  "glowStroke": "rgba(255,138,0,.28)",
+  "motif": "survey"
+ },
+ "feature": {
+  "eyebrow": "PETROL PUMP DIP CHART",
+  "headline": [
+   "Tank Dip in cm",
+   "to Litres"
+  ],
+  "subline": "21 dip charts for 10 to 70 KL tanks.",
+  "chips": [
+   "Stock report",
+   "Find my chart",
+   "No account"
+  ],
+  "icon": "../icon-512.png",
+  "cards": [
+   {
+    "raw": "raw/en-US/01.png",
+    "crop": [
+     45,
+     691,
+     990,
+     358
+    ],
+    "at": [
+     600,
+     44
+    ],
+    "width": 392,
+    "tilt": 0,
+    "radius": 21
+   },
+   {
+    "raw": "raw/en-US/01.png",
+    "crop": [
+     45,
+     1271,
+     990,
+     263
+    ],
+    "at": [
+     600,
+     196
+    ],
+    "width": 392,
+    "tilt": 0,
+    "radius": 21
+   },
+   {
+    "raw": "raw/en-US/01.png",
+    "crop": [
+     45,
+     1577,
+     990,
+     345
+    ],
+    "at": [
+     600,
+     314
+    ],
+    "width": 392,
+    "tilt": 0,
+    "radius": 21
+   }
+  ]
+ },
+ "shots": [
+  {
+   "eyebrow": "PETROL PUMP DIP CHART",
+   "headline": [
+    "Tank Dip in cm",
+    "to Litres"
+   ],
+   "subline": [
+    "Type the dip and read the litres",
+    "from your tank's dip chart."
+   ],
+   "screen": "raw/en-US/05clean.png",
+   "cards": [
+    {
+     "raw": "raw/en-US/01.png",
+     "crop": [
+      45,
+      691,
+      990,
+      358
+     ],
+     "at": [
+      71,
+      846
+     ],
+     "width": 938,
+     "tilt": 0,
+     "radius": 51
+    },
+    {
+     "raw": "raw/en-US/01.png",
+     "crop": [
+      45,
+      1271,
+      990,
+      263
+     ],
+     "at": [
+      71,
+      1198
+     ],
+     "width": 938,
+     "tilt": 0,
+     "radius": 51
+    },
+    {
+     "raw": "raw/en-US/01.png",
+     "crop": [
+      45,
+      1577,
+      990,
+      345
+     ],
+     "at": [
+      71,
+      1460
+     ],
+     "width": 938,
+     "tilt": 0,
+     "radius": 51
+    }
+   ],
+   "pills": [
+    {
+     "icon": "tick",
+     "text": "No account",
+     "at": [
+      60,
+      1822
+     ],
+     "right": false
+    },
+    {
+     "icon": "file",
+     "text": "Charts are in the app",
+     "at": [
+      1020,
+      1822
+     ],
+     "right": true
+    }
+   ],
+   "fade": 1100
+  },
+  {
+   "eyebrow": "21 CHARTS  ·  10 TO 70 KL",
+   "headline": [
+    "Find the Chart",
+    "for Your Tank"
+   ],
+   "subline": [
+    "Type 2 readings from your paper dip chart.",
+    "The app finds the matching chart."
+   ],
+   "screen": "raw/en-US/02clean.png",
+   "cards": [
+    {
+     "raw": "raw/en-US/02clean.png",
+     "crop": [
+      24,
+      573,
+      1032,
+      413
+     ],
+     "at": [
+      71,
+      852
+     ],
+     "width": 938,
+     "tilt": 0
+    },
+    {
+     "raw": "raw/en-US/02.png",
+     "crop": [
+      45,
+      1111,
+      990,
+      510
+     ],
+     "at": [
+      71,
+      1296
+     ],
+     "width": 938,
+     "tilt": 0,
+     "radius": 51
+    }
+   ],
+   "pills": [
+    {
+     "icon": "tick",
+     "text": "Check it with your own chart",
+     "at": [
+      60,
+      1808
+     ],
+     "right": false
+    }
+   ],
+   "fade": 1142
+  },
+  {
+   "eyebrow": "TODAY'S STOCK REPORT",
+   "headline": [
+    "Every Tank's Stock",
+    "in One Report"
+   ],
+   "subline": [
+    "Litres in each tank and a total per product.",
+    "Copy it or share it on WhatsApp."
+   ],
+   "screen": "raw/en-US/03.png",
+   "cards": [
+    {
+     "raw": "raw/en-US/03.png",
+     "crop": [
+      45,
+      301,
+      990,
+      936
+     ],
+     "at": [
+      100,
+      852
+     ],
+     "width": 880,
+     "tilt": 0,
+     "radius": 48
+    },
+    {
+     "raw": "raw/en-US/03.png",
+     "crop": [
+      24,
+      1260,
+      1032,
+      166
+     ],
+     "at": [
+      100,
+      1699
+     ],
+     "width": 880,
+     "tilt": 0
+    }
+   ],
+   "pills": [],
+   "headlineMax": 1010,
+   "fade": 1599
+  },
+  {
+   "eyebrow": "ALL IN ONE",
+   "headline": [
+    "All You Need",
+    "for Tank Dips"
+   ],
+   "subline": [
+    "For petrol pump dealers, managers and staff.",
+    "Charts, stock and history in one place."
+   ],
+   "screen": "raw/en-US/01.png",
+   "cards": [],
+   "noPhone": true,
+   "tiles": [
+    [
+     "target",
+     "Dip to litres",
+     "Decimals work, like 87.4"
+    ],
+    [
+     "repeat",
+     "Litres to dip",
+     "Before and after unloading"
+    ],
+    [
+     "layers",
+     "21 dip charts",
+     "10, 15, 20, 50 and 70 KL"
+    ],
+    [
+     "sheet",
+     "Today's stock",
+     "With totals per product"
+    ],
+    [
+     "file",
+     "WhatsApp report",
+     "Share your stock as text"
+    ],
+    [
+     "clock",
+     "Stock history",
+     "The last 7 days"
+    ],
+    [
+     "tile",
+     "Space left",
+     "% full and litres free"
+    ],
+    [
+     "star",
+     "Your own tanks",
+     "Name each one"
+    ]
+   ],
+   "pills": [
+    {
+     "icon": "tick",
+     "text": "No account",
+     "at": [
+      60,
+      1700
+     ],
+     "right": false
+    },
+    {
+     "icon": "file",
+     "text": "Stock saved on phone",
+     "at": [
+      1020,
+      1700
+     ],
+     "right": true
+    }
+   ]
+  },
+  {
+   "eyebrow": "LITRES TO DIP",
+   "headline": [
+    "Enter Litres,",
+    "Get the Dip"
+   ],
+   "subline": [
+    "See the dip you should read,",
+    "before and after a tanker unloads."
+   ],
+   "screen": "raw/en-US/05clean.png",
+   "cards": [
+    {
+     "raw": "raw/en-US/05clean.png",
+     "crop": [
+      45,
+      1094,
+      990,
+      132
+     ],
+     "at": [
+      71,
+      1108
+     ],
+     "width": 938,
+     "tilt": 0,
+     "radius": 51
+    },
+    {
+     "raw": "raw/en-US/05clean.png",
+     "crop": [
+      45,
+      1271,
+      990,
+      263
+     ],
+     "at": [
+      71,
+      1254
+     ],
+     "width": 938,
+     "tilt": 0,
+     "radius": 51
+    },
+    {
+     "raw": "raw/en-US/05clean.png",
+     "crop": [
+      45,
+      1577,
+      990,
+      345
+     ],
+     "at": [
+      71,
+      1518
+     ],
+     "width": 938,
+     "tilt": 0,
+     "radius": 51
+    }
+   ],
+   "pills": [],
+   "fade": 1148
+  },
+  {
+   "eyebrow": "MY CHARTS",
+   "headline": [
+    "Only Your Tanks,",
+    "Named Your Way"
+   ],
+   "subline": [
+    "Pick the charts used at your pump",
+    "and name the product in each tank."
+   ],
+   "screen": "raw/en-US/06.png",
+   "cards": [
+    {
+     "raw": "raw/en-US/06.png",
+     "crop": [
+      45,
+      789,
+      990,
+      383
+     ],
+     "at": [
+      115,
+      850
+     ],
+     "width": 850,
+     "tilt": 0,
+     "radius": 46
+    },
+    {
+     "raw": "raw/en-US/06.png",
+     "crop": [
+      45,
+      1199,
+      990,
+      383
+     ],
+     "at": [
+      115,
+      1192
+     ],
+     "width": 850,
+     "tilt": 0,
+     "radius": 46
+    },
+    {
+     "raw": "raw/en-US/06.png",
+     "crop": [
+      45,
+      1609,
+      990,
+      383
+     ],
+     "at": [
+      115,
+      1534
+     ],
+     "width": 850,
+     "tilt": 0,
+     "radius": 46
+    }
+   ],
+   "pills": [],
+   "fade": 1094
+  },
+  {
+   "eyebrow": "STOCK HISTORY",
+   "headline": [
+    "Look Back at",
+    "the Last 7 Days"
+   ],
+   "subline": [
+    "Each day's stock report is saved on your phone.",
+    "Open a day and share it again."
+   ],
+   "screen": "raw/en-US/07.png",
+   "cards": [
+    {
+     "raw": "raw/en-US/07.png",
+     "crop": [
+      24,
+      279,
+      1032,
+      1072
+     ],
+     "at": [
+      90,
+      852
+     ],
+     "width": 900,
+     "tilt": 0
+    }
+   ],
+   "pills": [
+    {
+     "icon": "tick",
+     "text": "Saved automatically",
+     "at": [
+      60,
+      1822
+     ],
+     "right": false
+    }
+   ],
+   "fade": 1702
+  },
+  {
+   "eyebrow": "BIG NUMBERS",
+   "headline": [
+    "Easy to Read",
+    "in Bright Light"
+   ],
+   "subline": [
+    "Dip and litres, 1.5 times larger.",
+    "Light and dark theme."
+   ],
+   "screen": "raw/en-US/08dark.png",
+   "cards": [
+    {
+     "raw": "raw/en-US/08.png",
+     "crop": [
+      45,
+      1271,
+      990,
+      326
+     ],
+     "at": [
+      71,
+      1100
+     ],
+     "width": 938,
+     "tilt": 0,
+     "radius": 51
+    },
+    {
+     "raw": "raw/en-US/08.png",
+     "crop": [
+      45,
+      1640,
+      990,
+      425
+     ],
+     "at": [
+      71,
+      1424
+     ],
+     "width": 938,
+     "tilt": 0,
+     "radius": 51
+    }
+   ],
+   "pills": [],
+   "fade": 1324
+  }
+ ]
+}

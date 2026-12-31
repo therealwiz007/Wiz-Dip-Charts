@@ -1,5 +1,7 @@
 package com.wizlabs.wizdipcharts.widget
 
+import com.wizlabs.wizdipcharts.engine.latinDigits
+import com.wizlabs.wizdipcharts.engine.numberFormat
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
@@ -21,7 +23,6 @@ import com.wizlabs.wizdipcharts.engine.WidgetData
 import com.wizlabs.wizdipcharts.engine.WidgetRow
 import com.wizlabs.wizdipcharts.ui.theme.DarkPal
 import com.wizlabs.wizdipcharts.ui.theme.LightPal
-import java.text.DecimalFormat
 import java.util.Date
 
 /**
@@ -80,7 +81,7 @@ class StockWidget : AppWidgetProvider() {
             val pal = if (night) DarkPal else LightPal
             val v = RemoteViews(context.packageName, R.layout.widget_stock)
             v.setOnClickPendingIntent(R.id.w_root, open(context, null, 0))
-            val n = DecimalFormat("#,##0")
+            val n = numberFormat("#,##0")
             val timeFmt = DateFormat.getTimeFormat(context)
             val dayFmt = DateFormat.getMediumDateFormat(context)
             v.setViewVisibility(R.id.w_empty, if (rows.isEmpty()) View.VISIBLE else View.GONE)
@@ -92,7 +93,7 @@ class StockWidget : AppWidgetProvider() {
                 v.setTextViewText(nameIds[i], r.product.ifEmpty { "${r.kl} KL" } + if (r.product.isNotEmpty()) " · ${r.kl} KL" else "")
                 v.setTextViewText(litreIds[i], n.format(r.litres) + " L")
                 val d = Date(r.at)
-                v.setTextViewText(timeIds[i], if (DateUtils.isToday(r.at)) timeFmt.format(d) else dayFmt.format(d))
+                v.setTextViewText(timeIds[i], (if (DateUtils.isToday(r.at)) timeFmt.format(d) else dayFmt.format(d)).latinDigits())
                 v.setOnClickPendingIntent(rowIds[i], open(context, AppRoute(AppRoute.TANK, r.tankId), 10 + i))
             }
             return v

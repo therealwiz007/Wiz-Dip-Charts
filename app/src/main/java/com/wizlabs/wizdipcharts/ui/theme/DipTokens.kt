@@ -1,5 +1,7 @@
 package com.wizlabs.wizdipcharts.ui.theme
 
+import androidx.compose.material3.Typography
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -56,14 +58,15 @@ val LocalPal = staticCompositionLocalOf { LightPal }
 val Barlow = FontFamily(Font(R.font.barlow_semibold, FontWeight.SemiBold), Font(R.font.barlow_bold, FontWeight.Bold))
 const val TNUM = "tnum"
 
+/** textDirection = Content: in Urdu a line like "20 KL - 210×600" must not be reordered by the right-to-left layout. */
 object DipType {
-    val result = TextStyle(fontFamily = Barlow, fontWeight = FontWeight.Bold, fontSize = 56.sp, lineHeight = 60.sp, fontFeatureSettings = TNUM)
-    val dipInput = TextStyle(fontFamily = Barlow, fontWeight = FontWeight.Bold, fontSize = 40.sp, lineHeight = 44.sp, fontFeatureSettings = TNUM)
-    val h1 = TextStyle(fontFamily = Barlow, fontWeight = FontWeight.Bold, fontSize = 22.sp, lineHeight = 28.sp)
-    val h2 = TextStyle(fontFamily = Barlow, fontWeight = FontWeight.SemiBold, fontSize = 17.sp, lineHeight = 22.sp)
-    val body = TextStyle(fontSize = 15.sp, lineHeight = 22.sp)
-    val label = TextStyle(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold)
-    val mono = TextStyle(fontFamily = Barlow, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, fontFeatureSettings = TNUM)
+    val result = TextStyle(textDirection = TextDirection.Content, fontFamily = Barlow, fontWeight = FontWeight.Bold, fontSize = 56.sp, lineHeight = 60.sp, fontFeatureSettings = TNUM)
+    val dipInput = TextStyle(textDirection = TextDirection.Content, fontFamily = Barlow, fontWeight = FontWeight.Bold, fontSize = 40.sp, lineHeight = 44.sp, fontFeatureSettings = TNUM)
+    val h1 = TextStyle(textDirection = TextDirection.Content, fontFamily = Barlow, fontWeight = FontWeight.Bold, fontSize = 22.sp, lineHeight = 28.sp)
+    val h2 = TextStyle(textDirection = TextDirection.Content, fontFamily = Barlow, fontWeight = FontWeight.SemiBold, fontSize = 17.sp, lineHeight = 22.sp)
+    val body = TextStyle(textDirection = TextDirection.Content, fontSize = 15.sp, lineHeight = 22.sp)
+    val label = TextStyle(textDirection = TextDirection.Content, fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold)
+    val mono = TextStyle(textDirection = TextDirection.Content, fontFamily = Barlow, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, fontFeatureSettings = TNUM)
 }
 
 /** 0 = follow system, 1 = light, 2 = dark. */
@@ -80,5 +83,10 @@ fun DipTheme(themeMode: Int, content: @Composable () -> Unit) {
         lightColorScheme(primary = p.primary, onPrimary = p.onPrimary, surface = p.surface, onSurface = p.text, background = p.bg,
             surfaceTint = Color.Transparent, surfaceContainer = p.surface, surfaceContainerHigh = p.surface, onSurfaceVariant = p.muted)
     }
-    CompositionLocalProvider(LocalPal provides p) { MaterialTheme(colorScheme = scheme, content = content) }
+    CompositionLocalProvider(LocalPal provides p) { MaterialTheme(colorScheme = scheme, typography = contentTypography, content = content) }
+}
+
+private val contentTypography = Typography().run {
+    fun TextStyle.c() = copy(textDirection = TextDirection.Content)
+    copy(bodyLarge = bodyLarge.c(), bodyMedium = bodyMedium.c(), bodySmall = bodySmall.c(), titleLarge = titleLarge.c(), titleMedium = titleMedium.c(), titleSmall = titleSmall.c(), labelLarge = labelLarge.c(), labelMedium = labelMedium.c(), labelSmall = labelSmall.c(), headlineSmall = headlineSmall.c())
 }

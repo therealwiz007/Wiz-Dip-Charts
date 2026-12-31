@@ -1,5 +1,6 @@
 package com.wizlabs.wizdipcharts.ui.stock
 
+import com.wizlabs.wizdipcharts.engine.numberFormat
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -19,7 +20,6 @@ import com.wizlabs.wizdipcharts.engine.SheetRow
 import com.wizlabs.wizdipcharts.engine.SheetTotals
 import com.wizlabs.wizdipcharts.engine.DaySheet
 import java.io.File
-import java.text.DecimalFormat
 
 /** Referrer-tagged Play link used on every share card (PLAN 12.6). */
 internal const val SHEET_PLAY_LINK =
@@ -43,7 +43,7 @@ internal object DaySheetImage {
         val bold = ResourcesCompat.getFont(ctx, R.font.barlow_bold) ?: Typeface.DEFAULT_BOLD
         val semi = ResourcesCompat.getFont(ctx, R.font.barlow_semibold) ?: Typeface.DEFAULT_BOLD
         fun tp(size: Float, color: Int, face: Typeface) = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textSize = size; this.color = color; typeface = face }
-        val n = DecimalFormat("#,##0")
+        val n = numberFormat("#,##0")
         fun v(x: Double?) = if (x == null) "\u2013" else n.format(x)
         val dash = ctx.getString(R.string.sheet_tank)
 

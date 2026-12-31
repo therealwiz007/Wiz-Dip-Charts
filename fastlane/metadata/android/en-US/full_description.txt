@@ -1,4 +1,4 @@
-Wiz Dip Charts turns a dip rod reading into tank stock in seconds. Type the dip in centimetres and read the volume in litres from the dip chart (calibration chart) of your underground tank. It is built for petrol pump dealers, managers, DSMs and supervisors who take dip readings every day for stock, DSR and tanker unloading.
+Wiz Dip Charts is a tank dip calculator that turns a dip rod reading into tank stock in seconds. Type the dip in centimetres and read the volume in litres from the dip chart (calibration chart) of your underground tank. It is built for petrol pump dealers, managers, DSMs and supervisors who take dip readings every day for stock, DSR and tanker unloading.
 
 Charts for IOCL, BPCL, HPCL-type petrol pump tanks
 Underground tanks at petrol pumps (Indian Oil, Bharat Petroleum, Hindustan Petroleum, Jio-bp, Nayara Energy and Shell type outlets) are horizontal cylinders, and most of their dip charts follow IS 2166. Wiz Dip Charts includes 21 charts with their sources:
@@ -33,6 +33,8 @@ Accuracy note
 The app reads values straight from the chart and interpolates between whole centimetres. Deadwood is shown as tank information and is not added or subtracted. Charts differ from tank to tank: always match the chart with the approved calibration chart for your tank before you use the numbers in official records.
 
 Wiz Dip Charts is an independent tool by Wiz Labs. It is not affiliated with, endorsed by or approved by IOCL, BPCL, HPCL, Jio-bp, Nayara Energy, Shell or any other oil company. Company names are used only to say which petrol pump tanks the charts are for. Always verify the numbers against your station's own calibration chart.
+
+App languages: English, Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Malayalam and Punjabi.
 
 Also from Wiz Labs: Wiz Fuel Density, for density at 15°C.
 

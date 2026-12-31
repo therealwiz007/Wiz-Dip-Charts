@@ -1,5 +1,6 @@
 package com.wizlabs.wizdipcharts.ui.main
 
+import com.wizlabs.wizdipcharts.engine.latinDigits
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.ui.res.stringResource
 import com.wizlabs.wizdipcharts.R
@@ -200,7 +201,7 @@ internal fun DipInput(
         Row(verticalAlignment = Alignment.CenterVertically) {
             BasicTextField(
                 value = value,
-                onValueChange = { new -> if (new.length <= maxLength && new.all { it.isDigit() || it == '.' || it == ',' }) onChange(new) },
+                onValueChange = { raw -> val new = raw.latinDigits(); if (new.length <= maxLength && new.all { it.isDigit() || it == '.' || it == ',' }) onChange(new) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { onDone() }),
@@ -326,10 +327,13 @@ internal fun MiniTank(fill: Float, color: Color) {
 @Composable
 internal fun Wordmark(product: String = "Dip Charts", size: TextUnit = 20.sp) {
     val pal = LocalPal.current
-    Row(verticalAlignment = Alignment.Bottom) {
-        Text("Wiz", color = pal.primaryInk, style = DipType.h1.copy(fontSize = size, lineHeight = size * 1.2f), maxLines = 1, softWrap = false)
-        Spacer(Modifier.width(5.dp))
-        Text(product, color = pal.text, style = DipType.h2.copy(fontSize = size, lineHeight = size * 1.2f), maxLines = 1, softWrap = false)
+    // The brand name always reads "Wiz Dip Charts", also in right-to-left languages.
+    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text("Wiz", color = pal.primaryInk, style = DipType.h1.copy(fontSize = size, lineHeight = size * 1.2f), maxLines = 1, softWrap = false)
+            Spacer(Modifier.width(5.dp))
+            Text(product, color = pal.text, style = DipType.h2.copy(fontSize = size, lineHeight = size * 1.2f), maxLines = 1, softWrap = false)
+        }
     }
 }
 
